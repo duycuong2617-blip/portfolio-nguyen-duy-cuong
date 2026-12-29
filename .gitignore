@@ -1,0 +1,12 @@
+# Keep raw original assignment archives safely on local disk & external backup;
+# do not push them to GitHub by default.
+/1/
+/*.docx
+/5.pdf
+/6.pdf
+
+# Temporary/system files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.tmp

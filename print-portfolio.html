@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio Kỹ thuật số — Nguyễn Duy Cường (25063062 · QHL4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 11mm 14mm 11mm 14mm;
+    }
+    @page :first {
+      margin: 0;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.5;
+      color: #10213A;
+      background: #FFFFFF;
+    }
+
+    h1, h2, h3, .serif { font-family: "Lora", Georgia, serif; color: #10213A; margin: 0; }
+    code, pre, .mono { font-family: "JetBrains Mono", monospace; }
+    a { color: #143359; text-decoration: none; }
+    p { margin: 0 0 6pt; color: #243449; }
+    ul, ol { margin: 0 0 6pt; padding-left: 16pt; color: #243449; }
+    li { margin-bottom: 2.5pt; }
+    code { font-size: 7.4pt; background: #F2EEE5; border: 0.6pt solid #D9D0C1; border-radius: 2.5pt; padding: 0.3pt 2.2pt; }
+
+    /* Cover */
+    .cover {
+      width: 210mm;
+      height: 297mm;
+      background: #10213A;
+      color: #F2EFE8;
+      padding: 20mm 18mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      page-break-after: always;
+    }
+    .cover-border {
+      position: absolute;
+      inset: 8mm;
+      border: 1.2pt solid #B88F3C;
+      pointer-events: none;
+    }
+    .cover-top {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DFBE7B;
+      border-bottom: 0.8pt solid rgba(223, 190, 123, 0.4);
+      padding-bottom: 5mm;
+    }
+    .cover-main { padding: 8mm 0; }
+    .cover-kicker {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8pt;
+      color: #DFBE7B;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4mm;
+    }
+    .cover-main h1 {
+      font-size: 30pt;
+      line-height: 1.16;
+      color: #FFFFFF;
+      margin-bottom: 5mm;
+    }
+    .cover-sub {
+      font-size: 11.5pt;
+      line-height: 1.55;
+      color: #D2DAE6;
+      max-width: 155mm;
+      margin-bottom: 8mm;
+    }
+    .cover-img-wrap {
+      border: 1.5pt solid #B88F3C;
+      border-radius: 6pt;
+      overflow: hidden;
+      background: #FAF8F3;
+      margin-bottom: 4mm;
+    }
+    .cover-img-wrap img { width: 100%; height: 74mm; object-fit: cover; object-position: 68% center; display: block; }
+    .cover-img-cap {
+      padding: 2mm 4mm;
+      font-size: 7.2pt;
+      color: #526071;
+      background: #FAF8F3;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cover-meta {
+      background: rgba(255, 255, 255, 0.06);
+      border: 0.8pt solid rgba(223, 190, 123, 0.35);
+      border-radius: 6pt;
+      padding: 6mm 7mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm 8mm;
+      font-size: 9pt;
+    }
+    .cover-meta strong { color: #DFBE7B; display: block; font-family: "JetBrains Mono", monospace; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1pt; }
+    .cover-meta span { color: #FFFFFF; }
+    .cover-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 8pt;
+      color: #CBD5E1;
+      border-top: 0.8pt solid rgba(223, 190, 123, 0.4);
+      padding-top: 4mm;
+    }
+    .cover-foot a { color: #DFBE7B; }
+
+    /* Sections & explicit running header/footer for exact pagination */
+    .page-break { page-break-before: always; break-before: page; }
+    .a4-sheet {
+      height: 271mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 6.7pt;
+      letter-spacing: 0.06em;
+      color: #526071;
+      border-bottom: 0.5pt solid #D9D0C1;
+      padding-bottom: 1.8mm;
+      margin-bottom: 3.5mm;
+    }
+    .pf-body { flex: 1; }
+    .pf-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.2pt;
+      color: #526071;
+      border-top: 0.5pt solid #D9D0C1;
+      padding-top: 2mm;
+      margin-top: 3mm;
+    }
+    .pf-foot .pg-num {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      color: #10213A;
+    }
+    .chapter-head {
+      border-bottom: 1.5pt solid #10213A;
+      padding-bottom: 3mm;
+      margin-bottom: 4.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8mm;
+    }
+    .chapter-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: #8A651E;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 1mm;
+    }
+    .chapter-head h2 { font-size: 16pt; line-height: 1.2; }
+    .score-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.5pt;
+      font-weight: 600;
+      background: #F6EFE0;
+      color: #7F5C17;
+      border: 0.8pt solid #B88F3C;
+      border-radius: 4pt;
+      padding: 2pt 6pt;
+      white-space: nowrap;
+    }
+
+    h3 { font-size: 10.6pt; margin: 4mm 0 2mm; color: #143359; }
+    .note-box {
+      background: #FAF8F3;
+      border: 0.7pt solid #D9D0C1;
+      border-left: 2.5pt solid #B88F3C;
+      border-radius: 3pt;
+      padding: 2.8mm 3.6mm;
+      margin: 2.5mm 0 3.5mm;
+      font-size: 8.2pt;
+      break-inside: avoid;
+    }
+    .note-box.warn { background: #FDF1DF; border-color: #E7C998; border-left-color: #8A4D0B; }
+    .note-box.danger { background: #FBEAEA; border-color: #E5B4B6; border-left-color: #9B2226; }
+    .note-box strong.lbl { display: block; font-family: "JetBrains Mono", monospace; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.06em; color: #7F5C17; margin-bottom: 1mm; }
+    .note-box.warn strong.lbl { color: #834709; }
+    .note-box.danger strong.lbl { color: #9B2226; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 3.5mm; font-size: 7.9pt; }
+    th, td { border: 0.6pt solid #D5CCC0; padding: 1.8mm 2.3mm; text-align: left; vertical-align: top; }
+    thead th { background: #10213A; color: #FAF8F3; font-family: "JetBrains Mono", monospace; font-size: 6.9pt; letter-spacing: 0.04em; text-transform: uppercase; }
+    tbody tr:nth-child(even) td { background: #FAF8F3; }
+    tr { break-inside: avoid; }
+
+    /* Badges */
+    .b { display: inline-block; padding: 0.6pt 4pt; border-radius: 99pt; font-size: 6.8pt; font-weight: 700; white-space: nowrap; }
+    .b-ok { background: #E6F3EE; color: #155E4B; border: 0.5pt solid #B2D8CB; }
+    .b-warn { background: #FDF1DF; color: #834709; border: 0.5pt solid #E7C998; }
+    .b-bad { background: #FBEAEA; color: #9B2226; border: 0.5pt solid #E5B4B6; }
+    .b-info { background: #E8F1F9; color: #1A4B7C; border: 0.5pt solid #B7CEE5; }
+
+    /* Grids */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 2.5mm 0; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2.5mm 0; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 2.5mm 0; }
+    .card {
+      background: #FAF8F3;
+      border: 0.7pt solid #D9D0C1;
+      border-radius: 4pt;
+      padding: 2.8mm 3.2mm;
+      break-inside: avoid;
+      font-size: 8.1pt;
+    }
+    .card h4 { font-family: "Be Vietnam Pro", sans-serif; font-size: 8.5pt; color: #10213A; margin: 0 0 1.2mm; }
+
+    /* Figures */
+    figure { margin: 2mm 0; border: 0.7pt solid #D5CCC0; border-radius: 4pt; overflow: hidden; break-inside: avoid; background: #FFFFFF; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { background: #F2EEE5; padding: 1.5mm 2.5mm; font-size: 7.2pt; color: #334155; border-top: 0.6pt solid #D5CCC0; }
+
+    /* TOC */
+    .toc-table td { padding: 2.6mm 3mm; font-size: 9pt; border: none; border-bottom: 0.6pt dotted #C9BFAF; }
+    .toc-table tr:nth-child(even) td { background: transparent; }
+
+    /* Reconstructed Infographics */
+    .ig-green { background: #F4F1E8; border: 1.2pt solid #2B5946; border-radius: 5pt; overflow: hidden; break-inside: avoid; margin: 2.5mm 0; }
+    .ig-green-h { background: #1F3D31; color: #FFFFFF; padding: 3mm 4mm; }
+    .ig-green-h small { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; color: #D8B979; text-transform: uppercase; letter-spacing: 0.08em; }
+    .ig-green-h h4 { font-family: "Lora", serif; font-size: 11pt; color: #FFFFFF; margin: 1mm 0 0; }
+    .ig-green-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; padding: 3mm; }
+    .ig-green-c { background: #FFFFFF; border: 0.6pt solid #CFD8D2; border-top: 2.2pt solid #2B5946; border-radius: 3pt; padding: 2.2mm; font-size: 7.3pt; }
+    .ig-green-c b { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; color: #8A5A2B; display: block; }
+    .ig-green-f { padding: 1.8mm 4mm; background: #E4EBE6; font-family: "Lora", serif; font-style: italic; font-size: 7.8pt; color: #1F3D31; }
+
+    .ig-eth { background: #10213A; color: #F2EFE8; border: 1.2pt solid #B88F3C; border-radius: 5pt; overflow: hidden; break-inside: avoid; margin: 2.5mm 0; }
+    .ig-eth-h { padding: 3mm 4mm; border-bottom: 0.6pt solid rgba(223,190,123,0.4); }
+    .ig-eth-h h4 { font-family: "Lora", serif; font-size: 10.6pt; color: #FFFFFF; margin: 1mm 0 0; }
+    .ig-eth-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; padding: 3mm; }
+    .ig-eth-c { background: rgba(255,255,255,0.07); border: 0.6pt solid rgba(223,190,123,0.3); border-radius: 3pt; padding: 2.2mm; font-size: 7.3pt; color: #D2DAE6; }
+    .ig-eth-c b { font-family: "JetBrains Mono", monospace; font-size: 6.6pt; color: #DFBE7B; display: block; margin-bottom: 0.6mm; }
+    .ig-eth-c strong { color: #FFFFFF; display: block; margin-bottom: 0.5mm; font-size: 7.8pt; }
+    .ig-eth-f { padding: 1.8mm 4mm; background: rgba(0,0,0,0.25); color: #DFBE7B; font-family: "Lora", serif; font-style: italic; font-size: 7.8pt; text-align: center; }
+
+    .poster-mini { background: #F4EFE5; border: 1.2pt solid #B88F3C; border-radius: 5pt; overflow: hidden; break-inside: avoid; margin-top: 2.5mm; }
+    .poster-mini-h { display: grid; grid-template-columns: 1.2fr 0.8fr; background: #0F2925; color: #FFFFFF; }
+    .poster-mini-h > div { padding: 3mm 4mm; }
+    .poster-mini-h h4 { font-family: "Lora", serif; font-size: 10.4pt; color: #FFFFFF; margin: 0 0 1mm; }
+    .poster-mini-h img { width: 100%; height: 26mm; object-fit: cover; display: block; }
+    .poster-mini-g { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8mm; padding: 2.2mm; }
+    .poster-mini-i { background: #FFFFFF; border: 0.5pt solid #DFD7C6; border-top: 2pt solid #0F2925; border-radius: 2pt; padding: 1.6mm; font-size: 6.8pt; }
+    .poster-mini-i b { font-family: "JetBrains Mono", monospace; color: #8A651E; display: block; }
+
+    .b1-grid figure img { height: 35mm; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; background: #FFFFFF; }
+    .b1-grid figcaption { padding: 1.1mm 2mm; font-size: 6.8pt; line-height: 1.28; }
+    .compact-page table { font-size: 7.35pt; margin: 1.8mm 0 2.5mm; }
+    .compact-page th, .compact-page td { padding: 1.3mm 2mm; line-height: 1.32; }
+    .compact-page h3 { margin: 2.8mm 0 1.3mm; font-size: 9.8pt; }
+    .compact-page .card { padding: 2.1mm 2.8mm; }
+    .compact-page .note-box { padding: 2.1mm 3mm; margin: 2mm 0 0; font-size: 7.5pt; line-height: 1.4; }
+    .compact-page ol { font-size: 7pt; line-height: 1.35; margin: 0 0 2.5mm; }
+    .compact-page ol li { margin-bottom: 1.3pt; }
+    .pre-mini {
+      background: #FAF8F3;
+      border: 0.6pt solid #D9D0C1;
+      border-radius: 3pt;
+      padding: 2mm 2.5mm;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 6.9pt;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      margin: 1.2mm 0 2mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER -->
+  <section class="cover">
+    <div class="cover-border"></div>
+    <div class="cover-top">Trường Đại học Luật — Đại học Quốc gia Hà Nội · Học phần VNU1001</div>
+    <div class="cover-main">
+      <span class="cover-kicker">Hồ sơ năng lực học thuật · Digital Portfolio 2026</span>
+      <h1>Portfolio Kỹ thuật số<br />&amp; Ứng dụng Trí tuệ nhân tạo</h1>
+      <p class="cover-sub">Tổng hợp đầy đủ 6 bài tập thực hành dựa trên 41 trang báo cáo gốc và 10 ảnh minh chứng Windows File Explorer — phân tách minh bạch giữa minh chứng trực tiếp, nội dung báo cáo tự thuật và kiểm chứng độc lập.</p>
+      <div class="cover-img-wrap">
+        <img src="assets/opt/hero-banner.webp" alt="Minh họa biên tập cân công lý và trụ đá" />
+        <div class="cover-img-cap">
+          <span>Business Law · LegalTech · Responsible AI</span>
+          <span>Minh họa biên tập có hỗ trợ AI</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cover-meta">
+        <div><strong>Sinh viên thực hiện</strong><span>Nguyễn Duy Cường</span></div>
+        <div><strong>Mã số sinh viên / Lớp</strong><span>25063062 · Lớp QHL4</span></div>
+        <div><strong>Chuyên ngành</strong><span>Luật Kinh doanh</span></div>
+        <div><strong>Định hướng nghề nghiệp</strong><span>Luật sư tư vấn doanh nghiệp</span></div>
+        <div><strong>Đơn vị đào tạo</strong><span>Trường Đại học Luật – ĐHQGHN</span></div>
+        <div><strong>Ngày hoàn thiện bản PDF</strong><span>29/12/2026</span></div>
+      </div>
+      <div class="cover-foot" style="margin-top:5mm;">
+        <span>Website trực tuyến: <a href="https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/">duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/</a></span>
+        <span>Modern Legal Editorial Edition</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: INTRO & TOC -->
+  <section class="a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Mở đầu &amp; Điều hướng</span><h2>Giới thiệu &amp; Mục lục Portfolio</h2></div>
+      <span class="score-tag">Bản A4 độc lập</span>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h4>Hồ sơ sinh viên</h4>
+        <p><strong>Nguyễn Duy Cường</strong> — MSSV <code>25063062</code> · Lớp <strong>QHL4</strong> (học phần <code>VNU1001</code>), ngành <strong>Luật Kinh doanh</strong>, Trường Đại học Luật – ĐHQGHN. Định hướng: <strong>Luật sư tư vấn doanh nghiệp &amp; hợp đồng thương mại</strong>. Thói quen rèn luyện: Tập Gym và tích lũy kỷ luật dài hạn.</p>
+      </div>
+      <div class="card">
+        <h4>Triết lý học tập</h4>
+        <p style="font-style:italic; font-family:'Lora',serif;">“Trong phòng Gym, không thể nâng tạ nặng khi kỹ thuật còn sai lệch. Trong nghề Luật và khi ứng dụng AI cũng vậy: dữ liệu sạch, điều luật chuẩn xác và đạo đức nghề nghiệp luôn phải đi trước tốc độ.”</p>
+      </div>
+    </div>
+
+    <h3>Mục lục</h3>
+    <table class="toc-table">
+      <tbody>
+        <tr><td><strong>01. Bài tập 1 — Quản lý tệp tin &amp; thư mục khoa học</strong></td><td>Nguồn: 10 ảnh thực hành gốc (<code>1/</code>) · <strong>Tr. 3</strong></td><td style="text-align:right; width:55pt;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>02. Bài tập 2 — Tìm kiếm &amp; đánh giá thông tin (Remote Work)</strong></td><td>Nguồn: <code>2.docx</code> (7 trang, 12 nguồn) · <strong>Tr. 4</strong></td><td style="text-align:right;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>03. Bài tập 3 — Viết Prompt hiệu quả (3 tác vụ × 9 Prompt)</strong></td><td>Nguồn: <code>3.docx</code> (10 trang) + mở rộng LTM 2005 · <strong>Tr. 5</strong></td><td style="text-align:right;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>04. Bài tập 4 — Hợp tác trực tuyến &amp; Dự án nhóm</strong></td><td>Nguồn: <code>4.docx</code> + ảnh Meet &amp; Video <code>Nhóm 19</code> · <strong>Tr. 6</strong></td><td style="text-align:right;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>05. Bài tập 5 — Sáng tạo nội dung số với AI (Tiêu dùng xanh)</strong></td><td>Nguồn: <code>5.pdf</code> (9 trang) + Poster bổ sung · <strong>Tr. 7</strong></td><td style="text-align:right;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>06. Bài tập 6 — Sử dụng AI có trách nhiệm</strong></td><td>Nguồn: <code>6.pdf</code> (8 trang) + Luật 2022–2025 · <strong>Tr. 8</strong></td><td style="text-align:right;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>07. Tổng kết, Lộ trình &amp; Tự đánh giá Rubric trung thực</strong></td><td>Đánh giá toàn diện 8 tiêu chí · <strong>Tr. 9</strong></td><td style="text-align:right;"><strong>1.0 điểm</strong></td></tr>
+        <tr><td><strong>08. Tài liệu tham khảo &amp; Minh bạch sử dụng AI</strong></td><td>VBPL đã xác minh &amp; AI Disclosure · <strong>Tr. 9</strong></td><td style="text-align:right;">—</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Hệ thống nguồn dữ liệu gốc &amp; Trạng thái xác minh</h3>
+    <div class="g4">
+      <div class="card"><h4><span class="b b-ok">Minh chứng gốc</span></h4><p>10 ảnh <code>1/</code>, ảnh Google Meet 12/11/2026 và link Video <code>Nhóm 19</code> (<code>HTTP 200</code>).</p></div>
+      <div class="card"><h4><span class="b b-info">Báo cáo tự thuật</span></h4><p>Toàn bộ 41 trang từ <code>2.docx</code>, <code>3.docx</code>, <code>4.docx</code>, <code>5.pdf</code>, <code>6.pdf</code> (đính kèm PDF riêng trên web).</p></div>
+      <div class="card"><h4><span class="b b-ok">Đã kiểm chứng</span></h4><p>BLDS 2015, BLHS 2015, BLLĐ 2019, LTM 2005, Luật SHTT 2022, các luật số 2025 &amp; UEH QĐ 4002.</p></div>
+      <div class="card"><h4><span class="b b-warn">Minh bạch lỗ hổng</span></h4><p>Ghi rõ các sai lệch nguồn Bài 2, 3 link <code>404</code> Bài 4, thiếu ảnh gốc ở Bài 3/5/6 — không tạo giả.</p></div>
+    </div>
+
+    <div class="note-box">
+      <strong class="lbl">Website đa trang &amp; Bộ báo cáo PDF đính kèm</strong>
+      Xem đầy đủ nội dung tương tác (cây thư mục, công cụ tạo tên tệp, lọc nguồn, phòng thử nghiệm 9 Prompt, Kanban) tại: <a href="https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/">https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/</a><br />
+      <em>(Bản nâng cấp được lưu tại nhánh Git riêng <code>upgrade/academic-portfolio</code> trước khi hợp nhất lên <code>main</code>.)</em>
+    </div>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 2 / 9</span></div>
+  </section>
+
+  <!-- PAGE 3: BÀI 1 -->
+  <section class="page-break a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Bài tập 1 · Mục 1.4 · Nguồn: Thư mục 1/ (10 ảnh PNG gốc)</span><h2>Quản lý tệp tin và thư mục khoa học</h2></div>
+      <span class="score-tag">Tiêu chí 2 · 1.0đ</span>
+    </div>
+
+    <p style="font-size:8.4pt; margin-bottom:3pt;">Chuỗi <strong>10 ảnh chụp Windows File Explorer ngày 17/10/2026 (12:53 – 13:03)</strong> chứng minh đầy đủ vòng đời quản lý tệp cơ bản: tạo thư mục gốc → tạo tệp → đổi tên → tạo thư mục con → di chuyển → xóa thường → xác nhận xóa vĩnh viễn → tìm kiếm &amp; xem Properties trong Recycle Bin → khôi phục thành công.</p>
+
+    <div class="g2 b1-grid" style="gap:2.8mm; margin:2mm 0;">
+      <figure><img src="assets/bai1/step-01-tao-thu-muc.webp" alt="Bước 1 tạo thư mục" /><figcaption><strong>Bước 1 (12:53 PM):</strong> Tạo <code>D:\ThucHanh_NguyenDuyCuong</code> (đã ẩn 3 thư mục khác trên ổ D).</figcaption></figure>
+      <figure><img src="assets/bai1/step-06-di-chuyen-vao-tailieu.webp" alt="Bước 6 di chuyển" /><figcaption><strong>Bước 6 (12:58 PM):</strong> Chuyển <code>DiChuyen.txt.</code> vào <code>TaiLieu</code> cùng <code>GhiChuQuanTrong.txt.</code>.</figcaption></figure>
+      <figure><img src="assets/bai1/step-08-xoa-vinh-vien.webp" alt="Bước 8 xóa vĩnh viễn" /><figcaption><strong>Bước 8 (12:59 PM):</strong> Hộp thoại xác nhận xóa vĩnh viễn <code>DiChuyen.txt.</code> (0 bytes).</figcaption></figure>
+      <figure><img src="assets/bai1/step-09-recycle-bin-properties.webp" alt="Bước 9 Recycle Bin" /><figcaption><strong>Bước 9 (1:02 PM):</strong> Recycle Bin → Properties <code>GhiChuQuanTrong.txt.</code> (Origin: <code>TaiLieu</code>, nút Restore).</figcaption></figure>
+    </div>
+
+    <div class="note-box warn" style="padding:2.2mm 3.2mm; margin:2mm 0 2.5mm; font-size:7.8pt;">
+      <strong class="lbl">Phân tích kỹ thuật từ ảnh chụp gốc</strong>
+      (1) <strong>Dấu chấm thừa <code>.txt.</code>:</strong> Ở Bước 7, menu WinRAR hiển thị <code>"GhiChuQuanTrong.txt..rar"</code> — cho thấy do Windows ẩn phần mở rộng tệp nên khi đặt tên đã gõ thừa dấu chấm. Bài học: luôn bật <em>View → File name extensions</em>. (2) <strong>Tệp 0 KB:</strong> Hai tệp thực hành đều rỗng <code>0 bytes</code>. (3) <strong>Bước 10 (1:03 PM):</strong> Đã khôi phục thành công về đúng <code>TaiLieu</code>.
+    </div>
+
+    <div class="g2" style="gap:3mm; margin:1.5mm 0;">
+      <div>
+        <h3 style="margin:2mm 0 1.4mm; font-size:9.8pt;">Quy chuẩn đặt tên ISO 8601 đề xuất</h3>
+        <table style="font-size:7.4pt; margin:1mm 0;">
+          <thead><tr><th>Thành phần</th><th>Ví dụ</th><th>Ý nghĩa</th></tr></thead>
+          <tbody>
+            <tr><td><code>YYYYMMDD</code></td><td><code>20261017</code></td><td>Sắp xếp đúng thứ tự thời gian trên mọi OS.</td></tr>
+            <tr><td><code>MaMon/VB</code></td><td><code>VNU1001</code>, <code>VBPL</code></td><td>Lọc nhanh theo học phần / văn bản luật.</td></tr>
+            <tr><td><code>Loai</code></td><td><code>BT</code>, <code>DA</code>, <code>TL</code>, <code>HD</code></td><td>Tách đề bài, tài liệu gốc, sản phẩm cuối.</td></tr>
+            <tr><td><code>NoiDung</code></td><td><code>HopDongThuongMai</code></td><td>Không dấu, <code>PascalCase</code>, tránh lỗi URL/LMS.</td></tr>
+            <tr><td><code>vX.Y</code></td><td><code>v1.0</code>, <code>FINAL</code></td><td>Kiểm soát phiên bản, không ghi đè bản nháp.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin:2mm 0 1.4mm; font-size:9.8pt;">Cây đề xuất 3 cấp &amp; Sao lưu 3-2-1</h3>
+        <pre class="pre-mini" style="font-size:6.8pt; line-height:1.38;">D:\DaiHoc_LuatKinhDoanh\
+├── 00_HoSoCaNhan\
+├── 01_MonHoc_2026_HK1\VNU1001_...\
+├── 02_VanBanPhapLuat_Goc\
+├── 03_DuAn_MootCourt_NghienCuu\
+├── 04_PhatTrienBanThan_Gym\
+└── 99_LuuTru_Archive\</pre>
+        <p style="font-size:7.3pt; line-height:1.38; margin:1.5mm 0 0;"><strong>Sao lưu 3-2-1 (đề xuất):</strong> 3 bản sao · 2 phương tiện khác loại (SSD + ổ rời) · 1 bản ngoại vi/đám mây (Drive/OneDrive). <em>Không nêu số giây tiết kiệm vì chưa có phép đo thực tế.</em></p>
+      </div>
+    </div>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 3 / 9</span></div>
+  </section>
+
+  <!-- PAGE 4: BÀI 2 -->
+  <section class="page-break a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Bài tập 2 · Mục 2.4 · Nguồn: 2.docx (7 trang, 12 nguồn)</span><h2>Tìm kiếm &amp; đánh giá thông tin (Remote Work)</h2></div>
+      <span class="score-tag">Tiêu chí 3 · 1.0đ</span>
+    </div>
+
+    <div class="g2">
+      <div>
+        <p><strong>Chủ đề:</strong> Quyền lợi và nghĩa vụ pháp lý của người lao động khi làm việc từ xa theo pháp luật lao động Việt Nam (phạm vi 2019–2026, trọng tâm BLLĐ 45/2019/QH14 Đ.14, Đ.21 và NĐ 145/2020/NĐ-CP).</p>
+        <p><strong>8 toán tử sử dụng trong 4 truy vấn mẫu:</strong></p>
+        <ul style="font-size:7.6pt;">
+          <li><code>"làm việc từ xa" "Bộ luật Lao động 2019" site:gov.vn</code></li>
+          <li><code>intitle:"làm việc từ xa" "pháp luật lao động" filetype:pdf</code></li>
+          <li><code>("remote work" OR "telework" OR "hybrid work") "Vietnam labor law"</code></li>
+          <li><code>"làm việc từ xa" "quyền lợi người lao động" after:2021-01-01 -"tuyển dụng"</code></li>
+        </ul>
+        <p style="font-size:7.6pt; color:#526071;"><em>Đã gỡ bỏ biểu đồ % lọc nhiễu của web cũ vì không có số liệu đo lường thực tế trong <code>2.docx</code>.</em></p>
+      </div>
+      <figure><img src="assets/opt/evidence-bai2-report.webp" alt="Trang 1 báo cáo 2.docx" style="max-height:46mm; object-fit:cover; object-position:top;" /><figcaption><strong>Hình 2.1:</strong> Trang 1/7 báo cáo gốc <code>2.docx</code> (chưa có họ tên/MSSV ở trang đầu).</figcaption></figure>
+    </div>
+
+    <div class="note-box danger">
+      <strong class="lbl">Kiểm chứng độc lập — Phát hiện quan trọng trong 2.docx</strong>
+      (1) <strong>Microsoft Academic</strong> đã ngừng hoạt động từ <strong>31/12/2021</strong>. (2) Tên miền <code>phuoc-partners.com</code> sai (domain thật: <strong><code>phuoc-partner.com</code></strong>). (3) Đính chính NXB sách #7 (<strong>NXB Tư pháp</strong>), #8 (<strong>NXB Công an nhân dân</strong>) và số kỳ #5 (số 390 là <strong>10/2020</strong>). (4) Nguồn #6 (<em>Mark Lim 2024, AJLS 11(1)</em>) và #3 (<em>Luật học 6(277)</em>) <strong>không khớp mục lục thật</strong>; #1, #2, #4, #11 chưa xác minh được trực tuyến.
+    </div>
+
+    <h3>Tổng hợp 12 nguồn trong <code>2.docx</code> &amp; Trạng thái xác minh độc lập</h3>
+    <table>
+      <thead><tr><th>STT</th><th>Tài liệu theo báo cáo gốc</th><th>Loại</th><th>Kiểm chứng độc lập</th></tr></thead>
+      <tbody>
+        <tr><td>9</td><td><strong>BLLĐ 45/2019/QH14 &amp; NĐ 145/2020/NĐ-CP</strong></td><td>VBPL gốc</td><td><span class="b b-ok">Đã xác minh</span> Đ.14, Đ.21 chính xác</td></tr>
+        <tr><td>10</td><td><strong>ILO (2021)</strong> <em>Working from home: From invisibility to decent work</em></td><td>Nguồn mở QT</td><td><span class="b b-ok">Đã xác minh</span> Báo cáo thật</td></tr>
+        <tr><td>7</td><td>Nguyễn Hữu Chí &amp; Nguyễn Văn Bình (2021) — <em>Bình luận BLLĐ 2019</em></td><td>Sách</td><td><span class="b b-warn">Sai NXB</span> Thực tế: NXB Tư pháp</td></tr>
+        <tr><td>8</td><td>ĐH Luật Hà Nội (2022) — <em>Giáo trình Luật Lao động VN</em></td><td>Giáo trình</td><td><span class="b b-warn">Sai NXB</span> Thực tế: NXB CAND (2 tập)</td></tr>
+        <tr><td>12</td><td>LS. Nguyễn Hữu Phước (2023) — <em>Quản lý pháp lý làm việc từ xa</em></td><td>Nguồn mở VN</td><td><span class="b b-bad">Sai URL</span> Đúng: <code>phuoc-partner.com</code></td></tr>
+        <tr><td>6</td><td>Mark Lim (2024) — <em>AJLS</em>, 11(1), pp. 78–95</td><td>Bài báo QT</td><td><span class="b b-bad">Không khớp</span> 11(1) là số China</td></tr>
+        <tr><td>3</td><td>Trần Văn Nam (2023) — <em>Luật học</em>, 6(277), tr. 50–62</td><td>Bài báo VN</td><td><span class="b b-bad">Không khớp</span> Mục lục 6(277) khác</td></tr>
+        <tr><td>5</td><td>Đỗ Ngân Bình (2021) — <em>NN&amp;PL</em>, 8(390), tr. 34–42</td><td>Bài báo VN</td><td><span class="b b-warn">Sai số kỳ</span> Số 390 là 10/2020</td></tr>
+        <tr><td>1, 2, 4, 11</td><td>Nguyễn Thị Hoa (2022), Lê Thị Châu (2023), Phạm Minh Tuấn (2022), Bùi Sỹ Lợi (2022)</td><td>Bài báo / Kỷ yếu</td><td><span class="b b-warn">Chưa xác minh</span> Cần đối chiếu bản PDF/in</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:7.6pt;"><strong>Nguồn bổ sung đã xác minh (tách riêng):</strong> Luật BVDLCN <code>91/2025/QH15</code>, NĐ <code>356/2025/NĐ-CP</code> (hiệu lực 01/01/2026), bài viết chính thức tại <code>phuoc-partner.com</code>.</p>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 4 / 9</span></div>
+  </section>
+
+  <!-- PAGE 5: BÀI 3 -->
+  <section class="page-break a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Bài tập 3 · Nguồn: 3.docx (10 trang) + Mở rộng LTM 2005</span><h2>Viết Prompt hiệu quả (3 tác vụ × 9 Prompt gốc)</h2></div>
+      <span class="score-tag">Tiêu chí 4 · 1.0đ</span>
+    </div>
+
+    <p>Khôi phục trọn vẹn <strong>3 tác vụ học tập Luật học × 3 phiên bản (Cơ bản / Cải tiến / Nâng cao)</strong> từ <code>3.docx</code>. Lưu ý: báo cáo gốc chưa kèm ảnh chụp hội thoại AI thật và ngày chạy cụ thể; Prompt Engineering <em>giảm rủi ro ảo giác</em> chứ không loại bỏ hoàn toàn.</p>
+
+    <h3>Tóm lược 3 tác vụ chính &amp; Prompt Nâng cao tiêu biểu</h3>
+    <table>
+      <thead><tr><th>Tác vụ</th><th>Cơ sở pháp lý (đã xác minh)</th><th>Tiến hóa Prompt (Cơ bản → Cải tiến → Nâng cao)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tóm tắt học liệu</strong><br />Nguồn nguy hiểm cao độ</td><td><strong>Đ.601 BLDS 2015</strong> (trách nhiệm cả khi không có lỗi; 2 ngoại lệ)</td><td>1.1: Tóm tắt chung → 1.2: 3 gạch đầu dòng &lt;150 từ → <strong>1.3: Role Giảng viên + CoT 3 bước + Cornell Note + câu ghi nhớ &lt;30 từ + cấm suy diễn</strong>.</td></tr>
+        <tr><td><strong>2. Giải thích khái niệm</strong><br />2 loại lỗi Hình sự</td><td><strong>K2 Đ.10 &amp; K1 Đ.11 BLHS 2015</strong> (đều thấy trước, khác ý chí)</td><td>2.1: Nêu khác nhau → 2.2: Lý trí/Ý chí + ví dụ rời → <strong>2.3: Feynman + CoT + 1 kịch bản gốc (bẫy chuột) biến đổi 2 hướng + Few-Shot + câu hỏi tự vấn</strong>.</td></tr>
+        <tr><td><strong>3. Bộ câu hỏi ôn tập</strong><br />GDDS vô hiệu</td><td><strong>Đ.21, Đ.122–133, Đ.125, Đ.129 BLDS 2015</strong> (ngoại lệ ≥ 2/3 nghĩa vụ)</td><td>3.1: 5 câu tự luận mở → 3.2: 2 TN + 2 Đ/S cơ bản → <strong>3.3: Thang Bloom + phương án nhiễu theo lỗi tư duy + Few-Shot mẫu Nhận định trường Luật</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="g2">
+      <div class="card">
+        <h4>Bảng so sánh chất lượng (theo <code>3.docx</code>)</h4>
+        <table>
+          <thead><tr><th>Tiêu chí</th><th>Cơ bản</th><th>Cải tiến</th><th>Nâng cao</th></tr></thead>
+          <tbody>
+            <tr><td>Thuật ngữ</td><td>Diễn nôm</td><td>Khá chuẩn</td><td>Chuẩn học thuật</td></tr>
+            <tr><td>Cấu trúc</td><td>Đoạn liền</td><td>Gạch đầu dòng</td><td>Cornell / Bảng / Bloom</td></tr>
+            <tr><td>Chiều sâu</td><td>Bề mặt</td><td>Đủ ý chính</td><td>Sắc bén, phản biện</td></tr>
+            <tr><td>Ảo giác AI</td><td>Dễ suy diễn</td><td>Đỡ hơn</td><td>Giảm mạnh*</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Khung nguyên tắc S-C-A-L-E (<code>3.docx</code>)</h4>
+        <ul style="font-size:7.6pt;">
+          <li><strong>S — Specific Role &amp; Context:</strong> Gán vai &amp; trình độ người học.</li>
+          <li><strong>C — Chain of Reasoning:</strong> Tách các bước suy luận tuần tự.</li>
+          <li><strong>A — Anchor with Examples:</strong> Đưa 1 mẫu Few-Shot chuẩn.</li>
+          <li><strong>L — Limit &amp; Constraints:</strong> Giới hạn nguồn, độ dài, phủ định.</li>
+          <li><strong>E — Evaluation &amp; Iteration:</strong> Kiểm chứng luật gốc, tinh chỉnh lặp.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong class="lbl">Ví dụ mở rộng bổ sung (tách biệt với 3.docx): Luật Thương mại 2005</strong>
+      Phân tích <strong>Đ.301</strong> (trần phạt 8% tính trên <em>phần nghĩa vụ bị vi phạm</em> — ví dụ hợp đồng 1 tỷ giao thiếu 20% → phạt tối đa 16 triệu, không phải 80 triệu; lưu ý ngoại lệ giám định sai <strong>Đ.266</strong>), <strong>Đ.302–304</strong> (bồi thường thiệt hại) và <strong>Đ.307</strong> (áp dụng đồng thời khi có thỏa thuận phạt). Toàn văn cả 9+2 Prompt xem tại <code>projects/bai-3.html</code>.
+    </div>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 5 / 9</span></div>
+  </section>
+
+  <!-- PAGE 6: BÀI 4 -->
+  <section class="page-break a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Bài tập 4 · Nguồn: 4.docx + Minh chứng trực tiếp Nhóm 19 · QHL4</span><h2>Hợp tác trực tuyến &amp; quản trị dự án nhóm</h2></div>
+      <span class="score-tag">Tiêu chí 5 · 1.0đ</span>
+    </div>
+
+    <div class="note-box warn">
+      <strong class="lbl">Phân tách trung thực 2 nguồn dữ liệu của Bài 4</strong>
+      <strong>(A) Báo cáo cá nhân <code>4.docx</code> (ký 10/11/2026)</strong> còn placeholder <code>[Tên đề tài dự án nhóm]</code> và chưa nhúng 9 ảnh Trello/Discord/Docs — nên các con số (100%, 4 lần/tuần, 14 lượt Discord, Power-Up/Webhook) là <em>tự thuật chưa xác minh bằng ảnh</em>. <strong>(B) Minh chứng trực tiếp <code>Nhóm 19 · QHL4</code></strong> gồm ảnh Google Meet 12/11/2026 và Video 07:47 (<code>HTTP 200</code>); 3 link Drive/Docs khác đang trả <code>HTTP 404</code>.
+    </div>
+
+    <h3>(A) Hệ sinh thái 4 công cụ &amp; Phân quyền RBAC (theo <code>4.docx</code>)</h3>
+    <table>
+      <thead><tr><th>Công cụ</th><th>Vai trò &amp; Tính năng</th><th>Điểm mạnh / Hạn chế</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trello</strong></td><td>Kanban 4 cột, 5 tác vụ tuần, Checklist, Label, Due Date, Power-Up Drive*</td><td>Trực quan, nhắc hạn / Bản miễn phí giới hạn tự động hóa &amp; Gantt.</td></tr>
+        <tr><td><strong>Google Docs</strong></td><td>Outline, <em>Suggesting Mode</em>, <code>@mention</code>, <em>Version History</em></td><td>Minh bạch đóng góp / Dàn trang kém linh hoạt hơn desktop.</td></tr>
+        <tr><td><strong>Google Drive</strong></td><td>Cây 3 cấp <code>01_</code>–<code>05_</code>, phân quyền <code>Viewer/Commenter/Editor</code></td><td>Quản lý quyền chi tiết / Dễ rối nếu tải sai thư mục.</td></tr>
+        <tr><td><strong>Discord</strong></td><td>Kênh <code>#thong-bao</code>, <code>#thao-luan</code>, <code>#tai-lieu</code>, <code>#tien-do</code>; Thread; Webhook*</td><td>Tách chủ đề rõ / Tin dễ trôi, dễ ngợp thông báo.</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:7.9pt;"><strong>3 thách thức &amp; giải pháp (<code>4.docx</code>):</strong> (1) Trôi tin → quy tắc <em>“Đúng kênh – Đúng mục đích”</em> + Pin/Thread; (2) Xung đột sửa chung → chỉ <em>Editing</em> trong phần mình, còn lại <em>Suggesting</em> + 3 checkpoint (Ngày 2, 4, 6); (3) Lộn xộn phiên bản → chuẩn đặt tên + siết quyền + lưu bản cũ vào <code>05_LuuTru_BanCu_Archive</code>.</p>
+
+    <h3>(B) Minh chứng trực tiếp dự án Video <code>Nhóm 19 · QHL4</code></h3>
+    <div class="g2" style="align-items:start;">
+      <figure><img src="assets/opt/evidence-bai4-meet-clean.webp" alt="Ảnh Google Meet nhóm QHL4 ngày 12/11/2026" /><figcaption><strong>Hình 4.1:</strong> Họp Google Meet 22:12 ngày 12/11/2026 (5 SV; đã ẩn mã phòng &amp; Zalo). Lưu ý: cả 5 tắt mic/cam khi chụp.</figcaption></figure>
+      <div>
+        <table>
+          <thead><tr><th>Thành viên</th><th>MSSV</th><th>Phần việc</th></tr></thead>
+          <tbody>
+            <tr><td>Vũ Ngọc Diệp</td><td><code>25063065</code></td><td>Điều phối, P1</td></tr>
+            <tr><td>Nguyễn Thị Khánh Chi</td><td><code>25063057</code></td><td>Tra cứu/HĐ, P2</td></tr>
+            <tr><td>Nguyễn Huy Dũng</td><td><code>25063069</code></td><td>Prompt, P3</td></tr>
+            <tr><td>Lê Thế Cường</td><td><code>25063061</code></td><td>Lợi ích/Thách thức, P4</td></tr>
+            <tr><td><strong>Nguyễn Duy Cường</strong></td><td><code>25063062</code></td><td><strong>Kết luận &amp; Định hướng, P5</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:7.5pt;"><strong>Link Video (<code>HTTP 200</code>):</strong> <a href="https://drive.google.com/file/d/1WGAnrti5B0h424XMDHwG-BF3KCPYiV4H/view?usp=sharing">drive.google.com/.../1WGAnrti...</a><br /><strong>3 link lỗi <code>404</code>:</strong> Folder Drive, Kịch bản Docs, Báo cáo Docs.</p>
+      </div>
+    </div>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 6 / 9</span></div>
+  </section>
+
+  <!-- PAGE 7: BÀI 5 -->
+  <section class="page-break a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Bài tập 5 · Nguồn: 5.pdf (9 trang, 20/11/2026) + Poster bổ sung</span><h2>Sáng tạo nội dung số với AI (Tiêu dùng xanh)</h2></div>
+      <span class="score-tag">Tiêu chí 6 · 1.0đ</span>
+    </div>
+
+    <p><strong>Đề tài chính thức (<code>5.pdf</code>):</strong> <em>“Tiêu dùng xanh ở giới trẻ đô thị Việt Nam — Từ ‘trào lưu sống ảo’ đến thói quen bền vững”</em>. Kết hợp 4 công cụ: <strong>ChatGPT (GPT-4o)</strong>, <strong>Google Gemini</strong>, <strong>DALL-E 3</strong> và <strong>Canva AI (Magic Design &amp; Magic Grab)</strong>. Tác giả phản biện nghịch lý <em>“FOMO xanh”</em> &amp; <em>Greenwashing</em> (đổi bao bì giấy kraft tăng giá 30–50%) và đề xuất quy tắc <strong>“3 câu hỏi – 72 giờ”</strong>.</p>
+
+    <div class="ig-green">
+      <div class="ig-green-h">
+        <small>Infographic 4 bước · Tái dựng HTML/CSS từ chữ tr.6 của 5.pdf (không phải ảnh gốc Canva AI)</small>
+        <h4>SỐNG XANH KHÔNG TỐN KÉM — 4 BƯỚC THỰC CHẤT CHO SINH VIÊN</h4>
+      </div>
+      <div class="ig-green-g">
+        <div class="ig-green-c"><b>BƯỚC 01</b>Dùng hết đồ sẵn có; không mua thêm bình/túi vì xu hướng.</div>
+        <div class="ig-green-c"><b>BƯỚC 02</b>Quy tắc 2 giây: bỏ chọn đũa/thìa nhựa khi đặt đồ ăn.</div>
+        <div class="ig-green-c"><b>BƯỚC 03</b>Chờ 72 giờ; hỏi 3 câu trước khi chốt đơn thời trang nhanh.</div>
+        <div class="ig-green-c"><b>BƯỚC 04</b>Trao đổi giáo trình, đồ cũ; phân loại chai nhựa &amp; giấy vụn.</div>
+      </div>
+      <div class="ig-green-f">“Sống xanh không phải là mua thêm đồ ‘xanh’ — mà là bớt đi những thứ không cần thiết.”</div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h4>Tiến hóa Prompt DALL-E 3 (3A → 3B)</h4>
+        <p style="font-size:7.3pt;"><strong>3A (lỗi chữ, bối cảnh chung chung):</strong> <em>“Draw a picture of Vietnamese students doing green living in Hanoi...”</em></p>
+        <p style="font-size:7.3pt;"><strong>3B (tối ưu):</strong> <em>“Editorial flat vector illustration in warm olive green, terracotta, and cream tones... no text, no watermark, 16:9.”</em></p>
+      </div>
+      <div class="card">
+        <h4>Tỷ trọng ước tính &amp; Đạo đức AI</h4>
+        <p style="font-size:7.5pt;"><strong>~35% AI / ~65% Cá nhân</strong> <em>(tự ước tính trong <code>5.pdf</code>, không phải đo độc lập)</em>: giữ cấu trúc ChatGPT, chi tiết VN của Gemini, tự viết lại &gt;1.100 từ tránh “văn mẫu AI”; ý thức <strong>dấu chân carbon &amp; nước</strong> của trung tâm dữ liệu AI.</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong class="lbl">Quy trình phối hợp 4 công cụ trong 5.pdf</strong>
+      <strong>GPT-4o</strong> lập cấu trúc &amp; góc phản biện → <strong>Google Gemini</strong> bổ sung bối cảnh đô thị Việt Nam (TikTok Shop, Shopee, FOMO xanh) → <strong>DALL-E 3</strong> tạo minh họa đồng nhất bảng màu (sau khi tối ưu Prompt 3A→3B) → <strong>Canva AI</strong> dàn trang infographic (bản PDF gốc chừa khung trống ở tr.6; bản trên đây là tái dựng HTML/CSS).
+    </div>
+
+    <h3>Sản phẩm bổ sung ngoài báo cáo chính thức: Poster Rà soát Hợp đồng</h3>
+    <div class="poster-mini">
+      <div class="poster-mini-h">
+        <div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:#F0CA7A;text-transform:uppercase;">Bổ sung từ web cũ · Luật Kinh doanh · Tách tranh AI &amp; typography HTML/CSS</span>
+          <h4>5 Điểm Cốt Lõi Khi Rà Soát Hợp Đồng Thương Mại</h4>
+          <p style="color:#D8E4E1;font-size:7.2pt;margin:0;">Cẩm nang pháp lý số cho Startup — minh họa có hỗ trợ AI (đã bổ sung Đ.307).</p>
+        </div>
+        <img src="assets/opt/contract-review-art.webp" alt="Minh họa hợp đồng thương mại" />
+      </div>
+      <div class="poster-mini-g">
+        <div class="poster-mini-i"><b>01</b>Thẩm quyền ký &amp; ủy quyền.</div>
+        <div class="poster-mini-i"><b>02</b>Phạm vi &amp; nghiệm thu.</div>
+        <div class="poster-mini-i"><b>03</b>Thanh toán, VAT &amp; lãi chậm.</div>
+        <div class="poster-mini-i"><b>04</b>Trần phạt 8% (Đ.301), Đ.302 &amp; Đ.307.</div>
+        <div class="poster-mini-i"><b>05</b>NDA, bất khả kháng &amp; tranh chấp.</div>
+      </div>
+    </div>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 7 / 9</span></div>
+  </section>
+
+  <!-- PAGE 8: BÀI 6 -->
+  <section class="page-break a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Bài tập 6 · Nguồn: 6.pdf (8 trang, 20/11/2026) + Luật VN 2022–2025</span><h2>Sử dụng AI có trách nhiệm trong học tập</h2></div>
+      <span class="score-tag">Tiêu chí 7 · 1.0đ</span>
+    </div>
+
+    <h3>1. So sánh chính sách AI tại 3 đại học lớn (đã kiểm chứng trạng thái văn bản)</h3>
+    <table>
+      <thead><tr><th>Trường</th><th>Trạng thái xác minh</th><th>Đặc trưng cốt lõi</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ĐHQGHN (VNU)</strong></td><td><span class="b b-info">Định hướng chung</span></td><td>Tích hợp khung năng lực số; chi tiết ngưỡng AI giao trường thành viên/đề cương môn học.</td></tr>
+        <tr><td><strong>HUST</strong></td><td><span class="b b-info">Định hướng &amp; khuyến cáo</span></td><td>Tách rõ phần AI hỗ trợ (gợi ý, gỡ lỗi) và phần tự làm; chống đạo văn mã nguồn/báo cáo.</td></tr>
+        <tr><td><strong>UEH</strong></td><td><span class="b b-ok">Quyết định chính thức</span></td><td><strong>QĐ 4002/QĐ-ĐHKT-NCPTGKTC (18/12/2025)</strong>: cấm AI làm bài thi độc lập, bắt buộc khai báo, rà soát Turnitin.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. Nhiệm vụ học tập: Quyền tác giả tác phẩm có AI &amp; Khai báo APA 7</h3>
+    <p style="font-size:8pt;">Dùng Google Gemini (20/11/2026) tóm tắt 2 xu hướng quốc tế (<strong>USCO Hoa Kỳ</strong> yêu cầu tác giả là con người; <strong>UK CDPA 1988 s.9(3)</strong> bảo hộ tác phẩm máy tính 50 năm theo s.12(7)), sau đó sinh viên tự tra cứu bổ sung <strong>Khoản 1 Điều 12a &amp; Khoản 3 Điều 14 Luật SHTT sửa đổi 07/2022/QH15</strong> và đề xuất 3 tiêu chí cho <em>tác phẩm lai</em> (AI-assisted works). Khai báo APA 7: <em>Google. (2026). Gemini [Mô hình ngôn ngữ lớn].</em></p>
+
+    <div class="note-box">
+      <strong class="lbl">Cập nhật hiệu lực pháp lý Việt Nam 2025–2026</strong>
+      <strong>Nghị định 13/2023/NĐ-CP đã hết hiệu lực từ 01/01/2026</strong>, thay thế bởi <strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15</strong> (26/06/2025) và <strong>Nghị định 356/2025/NĐ-CP</strong> (31/12/2025). Song song: <strong>Luật CNCN số 71/2025/QH15</strong> (hiệu lực 01/01/2026) và <strong>Luật Trí tuệ nhân tạo 134/2025/QH15</strong> (ban hành 10/12/2025, hiệu lực 01/03/2026).
+    </div>
+
+    <h3>3. Infographic 6 nguyên tắc (tái dựng từ thuyết minh tr.8 của <code>6.pdf</code>)</h3>
+    <div class="ig-eth">
+      <div class="ig-eth-h">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:#DFBE7B;letter-spacing:0.1em;text-transform:uppercase;">Tái dựng HTML/CSS · Ảnh gốc trang 8 trong 6.pdf lỗi không tải được</span>
+        <h4>Sử dụng AI có trách nhiệm — 6 Nguyên tắc cốt lõi cho sinh viên Luật</h4>
+      </div>
+      <div class="ig-eth-g">
+        <div class="ig-eth-c"><b>01</b><strong>Tư duy trước, AI sau</strong>Dành 15–20 phút phác thảo trước khi mở AI.</div>
+        <div class="ig-eth-c"><b>02</b><strong>Kiểm chứng nguồn gốc</strong>Đối chiếu vbpl.vn, số kỳ &amp; DOI; tránh ảo giác.</div>
+        <div class="ig-eth-c"><b>03</b><strong>Không sao chép thô</strong>Đánh giá → Phản biện → Viết lại cá nhân.</div>
+        <div class="ig-eth-c"><b>04</b><strong>Minh bạch khai báo</strong>Lưu prompt, trích dẫn chuẩn APA/IEEE.</div>
+        <div class="ig-eth-c"><b>05</b><strong>Bảo mật &amp; Bản quyền</strong>Ẩn danh NDA, dữ liệu (Luật 91 &amp; NĐ 356/2025).</div>
+        <div class="ig-eth-c"><b>06</b><strong>Học sâu, tự chủ</strong>Con người chịu trách nhiệm cuối cùng.</div>
+      </div>
+      <div class="ig-eth-f">“AI là công cụ hỗ trợ — Trách nhiệm học thuật thuộc về chính bạn.”</div>
+    </div>
+    <p style="font-size:7.8pt;"><strong>Vòng xoáy đạo đức (<code>6.pdf</code> Mục 3.4):</strong> Gian lận học thuật → vi phạm SHTT/trích dẫn giả → giảm tải nhận thức &amp; ảo tưởng năng lực → suy giảm kỹ năng nghiên cứu → tiếp tục lệ thuộc AI.</p>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 8 / 9</span></div>
+  </section>
+
+  <!-- PAGE 9: TỔNG KẾT, RUBRIC, THAM KHẢO & AI DISCLOSURE -->
+  <section class="page-break compact-page a4-sheet">
+    <div class="pf-body">
+    <div class="pf-head"><span>PORTFOLIO KỸ THUẬT SỐ · VNU1001 · LỚP QHL4</span><span>NGUYỄN DUY CƯỜNG · 25063062</span></div>
+    <div class="chapter-head">
+      <div><span class="chapter-kicker">Tổng kết · Rubric · Tham khảo · Minh bạch AI</span><h2>Đánh giá bản thân &amp; Cam kết học thuật</h2></div>
+      <span class="score-tag">Tiêu chí 8 · 1.0đ</span>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h4>Liên hệ nghề Luật sư doanh nghiệp</h4>
+        <p style="font-size:7.8pt;">ISO 8601 giúp quản trị phiên bản hợp đồng; toán tử tìm kiếm giúp xác minh hiệu lực luật; <code>S-C-A-L-E</code> hỗ trợ phản biện lập luận; RBAC &amp; Suggesting bảo vệ bảo mật NDA khi soạn thảo chung; hiểu biết Luật 91/2025 &amp; 134/2025 đặt nền móng tuân thủ AI cho doanh nghiệp.</p>
+      </div>
+      <div class="card">
+        <h4>Lộ trình phát triển (ngắn → trung → dài)</h4>
+        <p style="font-size:7.8pt;"><strong>Ngắn hạn:</strong> Dùng Zotero kiểm soát DOI/NXB, luôn bật đuôi tệp &amp; sao lưu 3-2-1.<br /><strong>Trung hạn:</strong> Moot Court, thực tập, lưu chuẩn minh chứng Version History/Kanban.<br /><strong>Dài hạn:</strong> Luật sư doanh nghiệp am hiểu hợp đồng, dữ liệu &amp; AI compliance.</p>
+      </div>
+    </div>
+
+    <h3>Bảng tự đối chiếu Rubric trung thực (8 tiêu chí / 10 điểm)</h3>
+    <table>
+      <thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Minh chứng &amp; Đánh giá trung thực</th><th>Khoảng trống còn lưu ý</th></tr></thead>
+      <tbody>
+        <tr><td>1. Thiết kế &amp; cấu trúc</td><td>3.0</td><td>Đa trang Modern Legal Editorial, Light/Dark WCAG AA, WebP, SVG, PDF A4.</td><td>Chưa kiểm trên điện thoại thật của GV.</td></tr>
+        <tr><td>2. Bài 1 (Quản lý tệp)</td><td>1.0</td><td>10 ảnh gốc + bài học <code>.txt.</code> + cây đề xuất + công cụ tạo tên tệp.</td><td>Tệp thực hành gốc 0 KB.</td></tr>
+        <tr><td>3. Bài 2 (Tìm kiếm)</td><td>1.0</td><td>PDF 7 trang, 8 toán tử, CRAAP + xác minh độc lập 12 nguồn.</td><td><code>2.docx</code> gốc sai NXB/số kỳ/URL &amp; Microsoft Academic.</td></tr>
+        <tr><td>4. Bài 3 (Prompt)</td><td>1.0</td><td>Đủ 3 tác vụ × 9 Prompt gốc, S-C-A-L-E, mở rộng LTM 2005.</td><td>Chưa có ảnh chụp hội thoại AI thật.</td></tr>
+        <tr><td>5. Bài 4 (Hợp tác)</td><td>1.0</td><td><code>4.docx</code> + ảnh Meet 12/11 + Video <code>Nhóm 19</code> (<code>200 OK</code>).</td><td>3/4 link Drive/Docs bị 404; thiếu 9 ảnh Trello/Discord.</td></tr>
+        <tr><td>6. Bài 5 (Sáng tạo AI)</td><td>1.0</td><td>Bài <em>Tiêu dùng xanh</em>, 3A/3B, V1→V2, infographic tái dựng + Poster.</td><td>Thiếu ảnh DALL-E 3 &amp; Canva AI gốc.</td></tr>
+        <tr><td>7. Bài 6 (AI trách nhiệm)</td><td>1.0</td><td>So sánh 3 trường (UEH QĐ 4002), SHTT, APA 7, 6 nguyên tắc, NĐ 356/2025.</td><td>Tr.8 <code>6.pdf</code> gốc lỗi ảnh infographic.</td></tr>
+        <tr><td>8. Tổng kết</td><td>1.0</td><td>Phản tư gắn 6 báo cáo thật, lộ trình &amp; minh bạch AI đầy đủ.</td><td>Tự đánh giá chủ quan, không tự nhận 10/10.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tài liệu tham khảo chính (đã xác minh độc lập)</h3>
+    <ol>
+      <li>Quốc hội (2005). <em>Luật Thương mại số 36/2005/QH11</em> (Đ.266, 301, 302–304, 307).</li>
+      <li>Quốc hội (2015). <em>Bộ luật Dân sự số 91/2015/QH13</em> (Đ.21, 122–133, 125, 129, 601).</li>
+      <li>Quốc hội (2015). <em>Bộ luật Hình sự số 100/2015/QH13</em>, sđbs 2017 (K2 Đ.10, K1 Đ.11).</li>
+      <li>Quốc hội (2019). <em>Bộ luật Lao động số 45/2019/QH14</em> &amp; Chính phủ (2020) <em>Nghị định 145/2020/NĐ-CP</em>.</li>
+      <li>Quốc hội (2022). <em>Luật sửa đổi, bổ sung Luật Sở hữu trí tuệ số 07/2022/QH15</em> (K1 Đ.12a, K3 Đ.14).</li>
+      <li>Quốc hội (2025). <em>Luật CNCN số 71/2025/QH15</em>; <em>Luật BVDLCN 91/2025/QH15</em>; <em>Luật AI 134/2025/QH15</em>.</li>
+      <li>Chính phủ (2025). <em>Nghị định số 356/2025/NĐ-CP</em> (31/12/2025, hiệu lực 01/01/2026 — thay thế NĐ 13/2023/NĐ-CP).</li>
+      <li>ILO (2021). <em>Working from home: From invisibility to decent work</em>. Geneva: ILO.</li>
+      <li>UEH (2025). <em>Quyết định số 4002/QĐ-ĐHKT-NCPTGKTC ngày 18/12/2025</em> về đạo văn &amp; AI.</li>
+      <li>UK Parliament (1988). <em>Copyright, Designs and Patents Act 1988</em>, s.9(3) &amp; s.12(7).</li>
+    </ol>
+
+    <div class="note-box">
+      <strong class="lbl">Tuyên bố minh bạch sử dụng AI cho Portfolio này</strong>
+      Toàn bộ minh chứng gốc (<code>1/</code>, <code>2.docx</code>, <code>3.docx</code>, <code>4.docx</code>, <code>5.pdf</code>, <code>6.pdf</code>, ảnh Meet, Video <code>Nhóm 19</code>) là tài liệu thực tế của sinh viên. Quá trình thiết kế lại website đa trang, kiểm tra liên kết/pháp lý/trích dẫn, tối ưu ảnh, dựng lại 2 infographic HTML/CSS và xuất PDF A4 được thực hiện với sự hỗ trợ của <strong>công cụ lập trình AI (coding agent)</strong> trên nhánh riêng <code>upgrade/academic-portfolio</code>. Hai ảnh <code>hero-banner.jpg</code> &amp; <code>contract-review-art.jpg</code> có hỗ trợ AI tạo ảnh. Không tạo giả bất kỳ minh chứng, nguồn tham khảo hay kết quả kiểm thử nào.<br />
+      <strong>Liên kết website:</strong> <a href="https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/">https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/</a>
+    </div>
+    </div>
+    <div class="pf-foot"><span>Trường Đại học Luật — Đại học Quốc gia Hà Nội</span><span class="pg-num">Trang 9 / 9</span></div>
+  </section>
+</body>
+</html>
