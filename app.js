@@ -279,6 +279,25 @@
     });
   });
 
+  // Bài 2: Filter 12 sources by rank
+  const rankBtns = $$(".rank-btn");
+  const sourceRows = $$(".source-row");
+  rankBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const r = btn.dataset.rank;
+      rankBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      sourceRows.forEach((row) => {
+        const show = r === "all" || row.dataset.rankGroup === r;
+        row.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
+  // Ensure bibliography opens cleanly before print
+  window.addEventListener("beforeprint", () => {
+    $$("details.bib-box").forEach((d) => d.setAttribute("open", "open"));
+  });
+
   // Bài 3: Prompt comparison mode
   const pTabs = $$("[data-prompt-mode]");
   const pCompare = $("#promptCompare");
