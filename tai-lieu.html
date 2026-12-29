@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tài liệu gốc &amp; Tham khảo — Nguyễn Duy Cường (25063062)</title>
-  <meta name="description" content="Trung tâm tải Portfolio PDF A4, 5 báo cáo PDF gốc (41 trang), danh mục văn bản pháp luật &amp; tài liệu tham khảo đã kiểm chứng và kiểm kê liên kết." />
-  <meta name="theme-color" content="#10213A" />
+  <title>Tài liệu PDF &amp; Tham khảo — Nguyễn Duy Cường</title>
+  <meta name="description" content="Trung tâm tải PDF Portfolio A4 độc lập (9 trang), 5 báo cáo PDF gốc (41 trang) và danh mục văn bản pháp luật đã xác minh." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,163 +17,86 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark" aria-hidden="true">NDC</span>
-        <span class="brand-text"><strong>Nguyễn Duy Cường</strong><span>25063062 · Lớp QHL4</span></span>
-      </a>
+      <a href="index.html" class="brand"><span class="brand-mark">NDC</span><span class="brand-text"><strong>Nguyễn Duy Cường</strong><span>25063062 · QHL4</span></span></a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="projects/bai-1.html" class="nav-link">Bài 1</a></li>
-          <li><a href="projects/bai-2.html" class="nav-link">Bài 2</a></li>
-          <li><a href="projects/bai-3.html" class="nav-link">Bài 3</a></li>
-          <li><a href="projects/bai-4.html" class="nav-link">Bài 4</a></li>
-          <li><a href="projects/bai-5.html" class="nav-link">Bài 5</a></li>
-          <li><a href="projects/bai-6.html" class="nav-link">Bài 6</a></li>
+          <li><a href="projects/bai-1.html" class="nav-link">01 Explorer</a></li>
+          <li><a href="projects/bai-2.html" class="nav-link">02 Research</a></li>
+          <li><a href="projects/bai-3.html" class="nav-link">03 Prompts</a></li>
+          <li><a href="projects/bai-4.html" class="nav-link">04 Workspace</a></li>
+          <li><a href="projects/bai-5.html" class="nav-link">05 Studio</a></li>
+          <li><a href="projects/bai-6.html" class="nav-link">06 Ethics</a></li>
           <li><a href="tong-ket.html" class="nav-link">Tổng kết</a></li>
-          <li><a href="tai-lieu.html" class="nav-link" aria-current="page">Tài liệu</a></li>
+          <li><a href="tai-lieu.html" class="nav-link" aria-current="page">PDF</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn no-print" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang giao diện tối"></button>
-        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf no-print" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="btn-pdf-label">PDF A4</span>
-        </a>
-        <button type="button" class="icon-btn menu-toggle no-print" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu điều hướng">
-          <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+        <button type="button" class="cmd-trigger js-open-cmd" aria-label="Mở tìm nhanh"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="cmd-label">Tìm</span><span class="cmd-kbd">⌘K</span></button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
+        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF A4</span></a>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="breadcrumbs"><a href="index.html">Trang chủ</a> / <span>Tài liệu &amp; Tham khảo</span></div>
-        <div class="page-hero-grid">
-          <div>
-            <span class="kicker">Trung tâm Tài liệu</span>
-            <h1>Báo cáo PDF, Văn bản pháp luật &amp; Tham khảo</h1>
-            <p class="page-subtitle">Toàn bộ ấn phẩm PDF A4 để giảng viên xem trực tiếp trên trình duyệt hoặc tải về lưu trữ, cùng danh mục nguồn pháp lý đã kiểm chứng.</p>
-          </div>
-          <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" target="_blank" rel="noopener" class="btn btn-primary">Mở PDF Portfolio A4 ↗</a>
+  <main id="main" class="container">
+    <section class="lab-hero">
+      <div class="lab-hero-box" data-reveal>
+        <div>
+          <span class="eyebrow">Trung tâm nộp bài · PDF Archive</span>
+          <h1>Hồ sơ PDF &amp; Tài liệu gốc</h1>
+          <p class="lab-lead">Website tương tác phục vụ khám phá nhanh; toàn bộ ấn phẩm PDF A4 và <strong>41 trang báo cáo gốc</strong> nằm gọn tại đây.</p>
         </div>
+        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic">Mở PDF Portfolio A4 ↗</a>
       </div>
     </section>
 
-    <div class="container doc-layout">
-      <aside class="toc" aria-label="Mục lục trang">
-        <div class="toc-title">Mục lục</div>
-        <ol>
-          <li><a href="#pdf-portfolio">1. PDF Portfolio A4 hoàn chỉnh</a></li>
-          <li><a href="#bao-cao-goc">2. 5 Báo cáo gốc (41 trang)</a></li>
-          <li><a href="#vbpl">3. Văn bản pháp luật đã kiểm chứng</a></li>
-          <li><a href="#quoc-te">4. Nguồn quốc tế &amp; trường đại học</a></li>
-          <li><a href="#checklist">5. Checklist trước khi nộp bài</a></li>
-        </ol>
-      </aside>
+    <div class="lab-main">
+      <section class="lab-section" data-reveal>
+        <div class="res-grid">
+          <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" target="_blank" rel="noopener" class="res-card spotlight"><div><span class="chip chip-amber">Bản nộp chính</span><h3 style="margin:6px 0 2px;">Portfolio A4 độc lập</h3><small style="color:var(--ink-muted);">9 trang · đánh số Trang 2–9 · chữ chọn/tìm được</small></div><span class="chip chip-ok">3.5 MB ↗</span></a>
+          <a href="docs/bao-cao-bai-2-remote-work.pdf" target="_blank" rel="noopener" class="res-card spotlight"><div><span class="chip">Bài 2 · 2.docx</span><h3 style="margin:6px 0 2px;">Remote Work (7 trang)</h3><small style="color:var(--ink-muted);">Chuyển đổi LibreOffice giữ nguyên bản gốc</small></div><span class="chip chip-cyan">219 KB ↗</span></a>
+          <a href="docs/bao-cao-bai-3-prompt-engineering.pdf" target="_blank" rel="noopener" class="res-card spotlight"><div><span class="chip">Bài 3 · 3.docx</span><h3 style="margin:6px 0 2px;">Prompt Engineering (10 trang)</h3><small style="color:var(--ink-muted);">3 tác vụ × 9 Prompt gốc + S-C-A-L-E</small></div><span class="chip chip-cyan">157 KB ↗</span></a>
+          <a href="docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" target="_blank" rel="noopener" class="res-card spotlight"><div><span class="chip">Bài 4 · 4.docx</span><h3 style="margin:6px 0 2px;">Hợp tác trực tuyến (7 trang)</h3><small style="color:var(--ink-muted);">Báo cáo cá nhân tự thuật Trello/Docs/Drive/Discord</small></div><span class="chip chip-cyan">255 KB ↗</span></a>
+          <a href="docs/bao-cao-bai-5-tieu-dung-xanh.pdf" target="_blank" rel="noopener" class="res-card spotlight"><div><span class="chip">Bài 5 · 5.pdf</span><h3 style="margin:6px 0 2px;">Tiêu dùng xanh (9 trang)</h3><small style="color:var(--ink-muted);">GPT-4o, Gemini, DALL-E 3, Canva AI</small></div><span class="chip chip-cyan">960 KB ↗</span></a>
+          <a href="docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" target="_blank" rel="noopener" class="res-card spotlight"><div><span class="chip">Bài 6 · 6.pdf</span><h3 style="margin:6px 0 2px;">AI có trách nhiệm (8 trang)</h3><small style="color:var(--ink-muted);">ĐHQGHN/HUST/UEH, SHTT, 6 nguyên tắc</small></div><span class="chip chip-cyan">806 KB ↗</span></a>
+        </div>
+      </section>
 
-      <article class="doc-content prose">
-        <section class="doc-section" id="pdf-portfolio">
-          <h2><span class="sec-num">01</span>Bản PDF Portfolio A4 (đọc độc lập với website)</h2>
-          <div class="card">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-              <div>
-                <span class="badge badge-brass">Sản phẩm nộp giảng viên</span>
-                <h3 style="margin-top:8px;">Portfolio-NguyenDuyCuong-25063062-QHL4.pdf</h3>
-                <p style="font-size:0.9rem;">Bố cục khổ A4 đồng bộ phong cách Modern Legal Editorial gồm trang bìa, mục lục, tóm tắt &amp; minh chứng tiêu biểu của cả 6 bài tập, infographic tái dựng, tổng kết, rubric trung thực, tài liệu tham khảo, tuyên bố minh bạch AI và URL website. Có đánh số trang, chữ chọn/tìm kiếm được và hỗ trợ liên kết.</p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Xem trực tuyến ↗</a>
-                <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" download class="btn btn-secondary btn-sm">Tải PDF</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="doc-section" id="bao-cao-goc">
-          <h2><span class="sec-num">02</span>5 Báo cáo PDF chuyển đổi từ tài liệu gốc (41 trang)</h2>
-          <p style="font-size:0.88rem;">Các tệp <code>2.docx</code>, <code>3.docx</code>, <code>4.docx</code> được giữ nguyên gốc và xuất bản đọc thử bằng LibreOffice để giảng viên mở trực tiếp trên trình duyệt; <code>5.pdf</code> và <code>6.pdf</code> là bản sao nguyên trạng.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Bài tập</th><th>Tên tệp PDF</th><th class="nowrap">Số trang</th><th>Ghi chú kiểm tra</th><th class="nowrap">Truy cập</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Bài 2</strong></td><td><code>bao-cao-bai-2-remote-work.pdf</code></td><td class="nowrap">7 trang</td><td>Đề tài Remote Work; lưu ý đính chính nguồn tại <a href="projects/bai-2.html#bang-nguon">Bài 2</a>.</td><td class="nowrap"><a href="docs/bao-cao-bai-2-remote-work.pdf" target="_blank" rel="noopener">Mở ↗</a></td></tr>
-                <tr><td><strong>Bài 3</strong></td><td><code>bao-cao-bai-3-prompt-engineering.pdf</code></td><td class="nowrap">10 trang</td><td>3 tác vụ × 9 Prompt gốc, bảng 5 tiêu chí, S-C-A-L-E.</td><td class="nowrap"><a href="docs/bao-cao-bai-3-prompt-engineering.pdf" target="_blank" rel="noopener">Mở ↗</a></td></tr>
-                <tr><td><strong>Bài 4</strong></td><td><code>bao-cao-bai-4-hop-tac-truc-tuyen.pdf</code></td><td class="nowrap">7 trang</td><td>Tự thuật 4 công cụ; bản gốc còn placeholder &amp; thiếu ảnh <em>Hình 1–9</em>.</td><td class="nowrap"><a href="docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" target="_blank" rel="noopener">Mở ↗</a></td></tr>
-                <tr><td><strong>Bài 5</strong></td><td><code>bao-cao-bai-5-tieu-dung-xanh.pdf</code></td><td class="nowrap">9 trang</td><td>Bản gốc <code>5.pdf</code>; tr.6 là khung chờ ảnh Canva AI.</td><td class="nowrap"><a href="docs/bao-cao-bai-5-tieu-dung-xanh.pdf" target="_blank" rel="noopener">Mở ↗</a></td></tr>
-                <tr><td><strong>Bài 6</strong></td><td><code>bao-cao-bai-6-ai-co-trach-nhiem.pdf</code></td><td class="nowrap">8 trang</td><td>Bản gốc <code>6.pdf</code>; tr.8 lỗi hiển thị ảnh Infographic.</td><td class="nowrap"><a href="docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" target="_blank" rel="noopener">Mở ↗</a></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="font-size:0.84rem; color:var(--ink-muted);"><em>Lưu ý quyền riêng tư: Các tệp PDF trên chỉ chứa tên, MSSV, lớp học phần vốn đã công khai trong Portfolio và không chứa số điện thoại, địa chỉ nhà, CCCD hay token bí mật.</em></p>
-        </section>
-
-        <section class="doc-section" id="vbpl">
-          <h2><span class="sec-num">03</span>Văn bản quy phạm pháp luật Việt Nam (đã xác minh)</h2>
-          <ol>
-            <li>Quốc hội (2005). <em>Luật Thương mại số 36/2005/QH11</em> — Điều 266, 301, 302–304, 307 (bài tập mở rộng Bài 3 &amp; Poster Bài 5).</li>
-            <li>Quốc hội (2015). <em>Bộ luật Dân sự số 91/2015/QH13</em> — Điều 21, 122–133, 125, 129, 601 (Bài 3).</li>
-            <li>Quốc hội (2015). <em>Bộ luật Hình sự số 100/2015/QH13</em> (sửa đổi, bổ sung 2017) — Khoản 2 Điều 10, Khoản 1 Điều 11 (Bài 3).</li>
-            <li>Quốc hội (2019). <em>Bộ luật Lao động số 45/2019/QH14</em> — Điều 14, Điều 21 (Bài 2).</li>
-            <li>Chính phủ (2020). <em>Nghị định số 145/2020/NĐ-CP</em> hướng dẫn thi hành Bộ luật Lao động (Bài 2).</li>
-            <li>Quốc hội (2022). <em>Luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ số 07/2022/QH15</em> — Khoản 1 Điều 12a, Khoản 3 Điều 14 (Bài 6).</li>
-            <li>Quốc hội (2025). <em>Luật Công nghiệp công nghệ số số 71/2025/QH15</em> (14/06/2025, hiệu lực 01/01/2026) (Bài 6).</li>
-            <li>Quốc hội (2025). <em>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</em> (26/06/2025, hiệu lực 01/01/2026) (Bài 2, Bài 6).</li>
-            <li>Chính phủ (2025). <em>Nghị định số 356/2025/NĐ-CP</em> (31/12/2025, hiệu lực 01/01/2026) — <strong>thay thế Nghị định 13/2023/NĐ-CP</strong> (Bài 2, Bài 6).</li>
-            <li>Quốc hội (2025). <em>Luật Trí tuệ nhân tạo số 134/2025/QH15</em> (10/12/2025, hiệu lực 01/03/2026) (Bài 6).</li>
+      <section class="lab-section" data-reveal>
+        <details class="glass-disclosure" open>
+          <summary>Danh mục văn bản pháp luật &amp; nguồn chính thống đã xác minh</summary>
+          <ol style="font-size:0.86rem; line-height:1.7; padding-left:20px; color:var(--ink-2);">
+            <li>Quốc hội (2005). <em>Luật Thương mại số 36/2005/QH11</em> (Đ.266, 301, 302–304, 307).</li>
+            <li>Quốc hội (2015). <em>Bộ luật Dân sự số 91/2015/QH13</em> (Đ.21, 122–133, 125, 129, 601).</li>
+            <li>Quốc hội (2015). <em>Bộ luật Hình sự số 100/2015/QH13</em>, sđbs 2017 (K2 Đ.10, K1 Đ.11).</li>
+            <li>Quốc hội (2019). <em>Bộ luật Lao động số 45/2019/QH14</em> &amp; <em>NĐ 145/2020/NĐ-CP</em>.</li>
+            <li>Quốc hội (2022). <em>Luật sửa đổi Luật Sở hữu trí tuệ số 07/2022/QH15</em> (K1 Đ.12a, K3 Đ.14).</li>
+            <li>Quốc hội (2025). <em>Luật CNCN số 71/2025/QH15</em>; <em>Luật BVDLCN 91/2025/QH15</em>; <em>Luật AI 134/2025/QH15</em>.</li>
+            <li>Chính phủ (2025). <em>Nghị định số 356/2025/NĐ-CP</em> (31/12/2025, hiệu lực 01/01/2026 — thay thế NĐ 13/2023/NĐ-CP).</li>
+            <li>ILO (2021). <em>Working from home: From invisibility to decent work</em>. Geneva: ILO.</li>
+            <li>UEH (2025). <em>Quyết định số 4002/QĐ-ĐHKT-NCPTGKTC ngày 18/12/2025</em> về đạo văn &amp; AI.</li>
+            <li>UK Parliament (1988). <em>Copyright, Designs and Patents Act 1988</em>, s.9(3) &amp; s.12(7).</li>
           </ol>
-        </section>
+        </details>
 
-        <section class="doc-section" id="quoc-te">
-          <h2><span class="sec-num">04</span>Nguồn quốc tế, chính sách đại học &amp; nguồn mở đã kiểm chứng</h2>
-          <ul>
-            <li>International Labour Organization (ILO) (2021). <em>Working from home: From invisibility to decent work</em>. Geneva: International Labour Office.</li>
-            <li>Đại học Kinh tế TP.HCM (UEH) (2025). <em>Quyết định số 4002/QĐ-ĐHKT-NCPTGKTC ngày 18/12/2025</em> về kiểm soát, xử lý đạo văn và sử dụng AI trong sản phẩm học thuật.</li>
-            <li>United Kingdom Parliament (1988). <em>Copyright, Designs and Patents Act 1988</em>, Section 9(3) &amp; Section 12(7).</li>
-            <li>U.S. Copyright Office (USCO). Hướng dẫn yêu cầu tác giả là con người (<em>human authorship</em>).</li>
-            <li>Phuoc &amp; Partners (tên miền chính thức). <a href="https://phuoc-partner.com/vi/xay-dung-chinh-sach-lam-viec-tu-xa-chia-khoa-lam-viec-hieu-qua/" target="_blank" rel="noopener noreferrer">Xây dựng chính sách làm việc từ xa</a> (<code>phuoc-partner.com</code>).</li>
-            <li>Google (2026). <em>Gemini</em> [Mô hình ngôn ngữ lớn], truy cập ngày 20/11/2026 (trích trong <code>6.pdf</code>).</li>
-            <li><em>Danh mục 12 nguồn gốc của <code>2.docx</code> (kèm trạng thái kiểm chứng từng mục) được giữ riêng tại <a href="projects/bai-2.html#bang-nguon">Bài 2 — Mục 05</a>.</em></li>
+        <details class="glass-disclosure">
+          <summary>Checklist trước khi nộp bài (khôi phục từ lịch sử commit 8a0f87f8)</summary>
+          <ul style="font-size:0.86rem; line-height:1.7; padding-left:20px; color:var(--ink-2);">
+            <li>Kiểm tra 3/4 liên kết Drive/Docs Bài 4 đang <code>HTTP 404</code> (xem <code>MISSING-EVIDENCE.md</code>).</li>
+            <li>Rà soát đính chính trực tiếp <code>2.docx</code> (bỏ MS Academic, sửa URL/NXB/số kỳ, thêm Họ tên/MSSV).</li>
+            <li>Bổ sung ảnh hội thoại AI thật (Bài 3), ảnh gốc DALL-E 3/Canva (Bài 5) &amp; Infographic tr.8 (Bài 6) nếu còn lưu.</li>
+            <li>Mở thử website trên điện thoại thật và kiểm tra bản PDF Portfolio A4 trước khi gửi giảng viên.</li>
           </ul>
-        </section>
-
-        <section class="doc-section" id="checklist">
-          <h2><span class="sec-num">05</span>Checklist hoàn thiện trước khi nộp giảng viên</h2>
-          <p>(Khôi phục từ mục <em>VI. Hình thức nộp bài</em> trong lịch sử Git <code>8a0f87f8</code> và cập nhật theo thực tế hiện tại.)</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Hạng mục</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
-              <tbody>
-                <tr><td>Thông tin cá nhân (Nguyễn Duy Cường · <code>25063062</code> · <code>QHL4</code>)</td><td><span class="badge badge-ok">Đạt</span></td><td>Đồng bộ trên mọi trang &amp; PDF A4.</td></tr>
-                <tr><td>Khai thác đầy đủ <code>1/</code>, <code>2.docx</code>, <code>3.docx</code>, <code>4.docx</code>, <code>5.pdf</code>, <code>6.pdf</code></td><td><span class="badge badge-ok">Đạt</span></td><td>Đã đọc đủ 10 ảnh + 41 trang báo cáo.</td></tr>
-                <tr><td>Xuất bản PDF Portfolio A4 độc lập + 5 báo cáo PDF</td><td><span class="badge badge-ok">Đạt</span></td><td>Kiểm tra từng trang bằng render ảnh.</td></tr>
-                <tr><td>3 liên kết Drive/Docs Bài 4 (Folder, Kịch bản, Báo cáo)</td><td><span class="badge badge-danger">Chờ sinh viên</span></td><td>Đang trả <code>HTTP 404</code> — xem <code>MISSING-EVIDENCE.md</code>.</td></tr>
-                <tr><td>Đính chính nguồn Bài 2, output AI Bài 3, ảnh gốc Bài 5–6</td><td><span class="badge badge-warn">Chờ sinh viên</span></td><td>Đã ghi nhận chi tiết trong <code>MISSING-EVIDENCE.md</code>.</td></tr>
-                <tr><td>Nghiệm thu nhánh <code>upgrade/academic-portfolio</code> trước khi merge <code>main</code></td><td><span class="badge badge-info">Chờ duyệt</span></td><td>Không tự ý merge đè production.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <nav class="pager" aria-label="Điều hướng">
-          <a href="tong-ket.html"><small>← Trước đó</small><strong>Tổng kết &amp; Rubric</strong></a>
-          <a href="index.html" class="next"><small>Về đầu →</small><strong>Trang chủ Portfolio</strong></a>
-        </nav>
-      </article>
+        </details>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top:none; padding-top:0;">
-        <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
-        <span><a href="index.html">Trang chủ</a> · <a href="tong-ket.html">Tổng kết</a></span>
-      </div>
-    </div>
+    <div class="container footer-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="index.html">Trang chủ</a> · <a href="tong-ket.html">Tổng kết</a></span></div>
   </footer>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>

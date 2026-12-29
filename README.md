@@ -1,68 +1,47 @@
-# Portfolio Kỹ thuật số — Nguyễn Duy Cường
+# Creative Digital Portfolio & AI — Nguyễn Duy Cường
 
-- **Họ và tên:** Nguyễn Duy Cường
-- **Mã sinh viên:** `25063062`
-- **Lớp:** `QHL4`
+- **Sinh viên:** Nguyễn Duy Cường (`MSSV: 25063062` · Lớp `QHL4`)
 - **Học phần:** `VNU1001` — Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
 - **Chuyên ngành:** Luật Kinh doanh — Trường Đại học Luật, Đại học Quốc gia Hà Nội
-- **Website trực tuyến (GitHub Pages):** https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/
+- **Live site (bản gốc `main`):** https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/
 
-> **Ghi chú nhánh nâng cấp:** Phiên bản nâng cấp toàn diện **Modern Legal Editorial** nằm trên nhánh riêng `upgrade/academic-portfolio`. Nhánh `main` vẫn được giữ nguyên tại commit `c44a737` cho đến khi được nghiệm thu.
+## Các nhánh Git hiện có (bảo toàn 3 mốc an toàn)
 
-## Cấu trúc dự án
+| Nhánh | Tag sao lưu | Mô tả |
+|---|---|---|
+| `main` @ `c44a737` | `backup-pre-upgrade-20261229-225356` | Phiên bản gốc ban đầu |
+| `upgrade/academic-portfolio` @ `53b5c39` | `checkpoint-v1-20261229-232211` | **V1** — *Modern Legal Editorial* |
+| **`redesign/v2-creative-ai`** *(hiện tại)* | — | **V2** — *Creative Digital Portfolio × AI Technology* (6 ứng dụng tương tác, `-77.4%` chữ mặc định) |
 
-```text
-portfolio-nguyen-duy-cuong/
-├── index.html                  # Trang chủ giới thiệu, điều hướng 6 bài tập & tổng quan xác minh
-├── projects/
-│   ├── bai-1.html              # Quản lý tệp tin & thư mục (10 ảnh thực hành gốc, cây 3 cấp, công cụ đặt tên)
-│   ├── bai-2.html              # Tìm kiếm & đánh giá thông tin (8 toán tử, 12 nguồn & kiểm chứng độc lập)
-│   ├── bai-3.html              # Viết Prompt hiệu quả (3 tác vụ × 9 Prompt gốc + mở rộng LTM 2005)
-│   ├── bai-4.html              # Hợp tác trực tuyến (phân tách 4.docx & minh chứng trực tiếp Nhóm 19)
-│   ├── bai-5.html              # Sáng tạo nội dung số với AI (Tiêu dùng xanh + Poster bổ sung)
-│   └── bai-6.html              # Sử dụng AI có trách nhiệm (3 trường, SHTT, 6 nguyên tắc, luật 2025)
-├── tong-ket.html               # Tổng kết, lộ trình, tự đối chiếu Rubric & Minh bạch AI
-├── tai-lieu.html               # Trung tâm tải PDF Portfolio A4, 5 báo cáo PDF gốc & checklist
-├── print-portfolio.html        # Nguồn dàn trang xuất bản PDF Portfolio A4 (9 trang)
-├── styles.css                  # Design System Modern Legal Editorial (Light/Dark WCAG AA + print)
-├── app.js                      # Tương tác thuần JS (theme, TOC spy, builder, filter, tabs, modal, accordion)
-├── assets/
-│   ├── favicon.svg             # Biểu tượng cân công lý SVG
-│   ├── opt/                    # Ảnh biên tập & minh chứng đã tối ưu WebP / làm mờ thông tin riêng tư
-│   └── bai1/                   # 10 ảnh thực hành Bài 1 dẫn xuất WebP (đã cắt taskbar)
-├── docs/                       # PDF Portfolio A4 (9 trang) + 5 PDF báo cáo chuyển đổi (41 trang)
-├── .nojekyll                   # Đảm bảo GitHub Pages phục vụ tệp tĩnh nguyên bản
-└── [Báo cáo nghiệm thu]        # BACKUP-REPORT.md, ROLLBACK.md, SOURCE-INVENTORY.md,
-                                # RUBRIC-MATRIX.md, UPGRADE-REPORT.md, TEST-REPORT.md, MISSING-EVIDENCE.md
-```
+## Trải nghiệm số V2
 
-*(Các tài liệu thô gốc `1/`, `2.docx`, `3.docx`, `4.docx`, `5.pdf`, `6.pdf` được giữ nguyên vẹn cục bộ và trong bản backup bên ngoài repository; không đẩy mặc định lên GitHub công khai.)*
+- `index.html` — Hero nền động neural mesh + Bento Grid 12 cột + Command Palette (`⌘K`) + Dark/Light Mode.
+- `projects/bai-1.html` — **Interactive File Explorer** (10 ảnh thật `1/`, filmstrip, ISO 8601 builder).
+- `projects/bai-2.html` — **Digital Research Lab** (trình ghép 8 toán tử, lọc 12 nguồn & kiểm chứng độc lập).
+- `projects/bai-3.html` — **AI Prompt Playground** (mô phỏng AI Chat Studio 3×9 Prompt gốc, Diff 3 cột, `S-C-A-L-E`).
+- `projects/bai-4.html` — **Collaboration Workspace** (Kanban, Timeline 7 ngày, SVG động 4 công cụ, `Nhóm 19`).
+- `projects/bai-5.html` — **AI Creative Studio** (*Tiêu dùng xanh*, Infographic tái dựng, `3A↔3B`, `V1↔V2`, Poster bổ sung).
+- `projects/bai-6.html` — **Responsible AI Experience** (Decision Wizard 3 bước, Mini Quiz 5 câu bổ sung, Luật 2025).
+- `tong-ket.html` — Hành trình 6 kỹ năng, lộ trình 3 giai đoạn, Rubric trung thực & AI Disclosure.
+- `tai-lieu.html` — Trung tâm tải **PDF Portfolio A4 (9 trang)** & **5 báo cáo PDF gốc (41 trang)**.
 
-## Xem trước cục bộ (Local Preview)
+## Xem trước cục bộ
 
 ```bash
-cd portfolio-nguyen-duy-cuong
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Sau đó mở trình duyệt tại `http://127.0.0.1:4173/`.
+Mở `http://127.0.0.1:4173/` (nhấn `⌘K` hoặc `Ctrl+K` để điều hướng nhanh).
 
-## Xuất lại PDF Portfolio A4
+## Rollback về V1 hoặc phiên bản gốc
 
-Mở `http://127.0.0.1:4173/print-portfolio.html` bằng trình duyệt (khuyến nghị Firefox/Chrome), chọn **In / Lưu thành PDF**:
-- Khổ giấy: **A4**, Lề: **0 mm** (file HTML đã tự căn lề và đánh số `Trang 2 / 9` → `Trang 9 / 9`).
-- Bật **Background graphics (Đồ họa nền)**.
-- Tắt tiêu đề/chân trang mặc định của trình duyệt (*Headers and footers*).
-- Lưu đè tại `docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf` (trên bản tự động đã xuất sẵn 9 trang bằng Firefox headless Marionette `WebDriver:Print`).
+Xem [ROLLBACK.md](ROLLBACK.md) hoặc chạy dry-run:
 
-## Triển khai GitHub Pages
+```bash
+bash rollback.sh --target v1
+bash rollback.sh --target original
+```
 
-1. Nghiệm thu xong nhánh `upgrade/academic-portfolio`.
-2. Kiểm tra kỹ danh sách tệp không chứa thông tin riêng tư (`git status`, `git diff --name-status`).
-3. Hợp nhất vào `main` và bật **Settings → Pages → Source: Deploy from a branch (`main` / `/root`)**.
-4. Tất cả đường dẫn trong mã nguồn đều là đường dẫn tương đối nên hoạt động đúng trên cả local lẫn GitHub Pages project site.
+## Báo cáo đi kèm
 
-## Bảo trì & Sao lưu
-
-- Trước khi chỉnh sửa lớn, xem hướng dẫn khôi phục tại [ROLLBACK.md](ROLLBACK.md).
-- Khi sinh viên bổ sung minh chứng gốc (xem [MISSING-EVIDENCE.md](MISSING-EVIDENCE.md)), ưu tiên nén ảnh WebP sắc nét, ẩn thông tin cá nhân không cần thiết, cập nhật liên kết trong `projects/bai-*.html` và xuất lại PDF.
+[REDESIGN-REPORT.md](REDESIGN-REPORT.md) · [TEST-REPORT.md](TEST-REPORT.md) · [RUBRIC-MATRIX.md](RUBRIC-MATRIX.md) · [MISSING-EVIDENCE.md](MISSING-EVIDENCE.md) · [SOURCE-INVENTORY.md](SOURCE-INVENTORY.md) · [UPGRADE-REPORT.md](UPGRADE-REPORT.md) · [BACKUP-REPORT.md](BACKUP-REPORT.md)

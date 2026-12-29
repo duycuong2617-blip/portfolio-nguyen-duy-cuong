@@ -1,84 +1,55 @@
-# HƯỚNG DẪN ROLLBACK — PORTFOLIO NGUYỄN DUY CƯỜNG
+# HƯỚNG DẪN ROLLBACK (`ROLLBACK.md`)
 
-## Thông tin điểm phục hồi
+Tài liệu này hỗ trợ khôi phục an toàn về **một trong hai mốc** mà không xóa dữ liệu hiện tại:
+1. **Phiên bản gốc (`original`)** — trạng thái repository trước toàn bộ quá trình nâng cấp (`main` @ `c44a737`).
+2. **Phiên bản V1 (`v1`)** — bản *Modern Legal Editorial* đã hoàn thành & kiểm thử (`upgrade/academic-portfolio` @ `53b5c39`).
 
-| Mục | Giá trị |
-|---|---|
-| Đường dẫn repository | `/home/hai/portfolio-nguyen-duy-cuong` |
-| Đường dẫn backup đầy đủ | `/home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356` |
-| Thời gian tạo backup | `2026-12-29 22:53:56 +07:00` |
-| Nhánh ban đầu | `main` (giữ nguyên, không sửa, không merge) |
-| Commit HEAD ban đầu | `c44a7378f1ad15bfc3ed9605058d023e557e1e2a` |
-| Git tag phục hồi cục bộ | `backup-pre-upgrade-20261229-225356` |
-| Nhánh nâng cấp | `upgrade/academic-portfolio` |
-| Kết quả xác minh backup | 55/55 tệp, 5.7M, `diff -rq` sạch, SHA-256 khớp 100% (xem [BACKUP-REPORT.md](file:///home/hai/portfolio-nguyen-duy-cuong/BACKUP-REPORT.md)) |
+## Thông tin các mốc sao lưu
 
----
+| Mốc | Đường dẫn backup (bên ngoài repo) | Nhánh / Commit | Git tag cục bộ | Dung lượng |
+|---|---|---|---|---|
+| **Original** | `/home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356` | `main` @ `c44a7378f1ad15bfc3ed9605058d023e557e1e2a` | `backup-pre-upgrade-20261229-225356` | `5.7M` (`55` tệp) |
+| **V1** | `/home/hai/portfolio-nguyen-duy-cuong-backup-v1-20261229-232211` | `upgrade/academic-portfolio` @ `53b5c39c3145fa74332e4d4f178d25a2aa239f17` | `checkpoint-v1-20261229-232211` | `18M` (`153` tệp) |
 
-## Cách 1 — Dùng script an toàn `rollback.sh`
+- **Repository hiện tại:** `/home/hai/portfolio-nguyen-duy-cuong`
+- **Nhánh đang triển khai V2:** `redesign/v2-creative-ai`
+- **Nguyên tắc an toàn:** Không xóa hai thư mục backup trên, không xóa lịch sử Git, không force-push.
 
-Mặc định script **chỉ chạy dry-run** (không thay đổi dữ liệu):
-
-```bash
-bash /home/hai/portfolio-nguyen-duy-cuong/rollback.sh
-```
-
-Khi thực sự muốn phục hồi **toàn bộ** repository từ backup (script sẽ **đổi tên** thư mục hiện tại sang `portfolio-nguyen-duy-cuong-before-rollback-YYYYMMDD-HHMMSS` để bảo toàn phiên bản nâng cấp, không xóa dữ liệu):
-
-```bash
-bash /home/hai/portfolio-nguyen-duy-cuong/rollback.sh --confirm-restore
-```
-
-> **Lưu ý:** Sau khi phục hồi, script không tự động `git push` hay thay đổi remote.
-
----
-
-## Cách 2 — Phục hồi thủ công toàn bộ dự án
-
-```bash
-REPO="/home/hai/portfolio-nguyen-duy-cuong"
-BACKUP="/home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356"
-STAMP="$(date +%Y%m%d-%H%M%S)"
-
-mv "$REPO" "${REPO}-before-rollback-${STAMP}"
-rsync -aHAX --numeric-ids "$BACKUP/" "$REPO/"
-```
-
----
-
-## Cách 3 — Chỉ phục hồi một số tệp cụ thể
-
-```bash
-BACKUP="/home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356"
-REPO="/home/hai/portfolio-nguyen-duy-cuong"
-
-# Ví dụ chỉ khôi phục index.html và styles.css:
-cp -p "$BACKUP/index.html" "$REPO/index.html"
-cp -p "$BACKUP/styles.css" "$REPO/styles.css"
-```
-
----
-
-## Cách 4 — Quay lại phiên bản Git trước nâng cấp (giữ nguyên nhánh nâng cấp)
+## 1. Xem kế hoạch rollback (dry-run mặc định — KHÔNG sửa tệp)
 
 ```bash
 cd /home/hai/portfolio-nguyen-duy-cuong
-git status
-# Quay về nhánh main nguyên trạng ban đầu:
-git checkout main
-# Hoặc xem snapshot từ tag cục bộ (detached HEAD, chỉ đọc):
-git checkout backup-pre-upgrade-20261229-225356
+bash rollback.sh                    # dry-run về V1 (mặc định)
+bash rollback.sh --target v1        # dry-run về V1
+bash rollback.sh --target original  # dry-run về phiên bản gốc
 ```
 
-Nếu muốn tạo một nhánh mới từ trạng thái gốc:
+## 2. Khôi phục toàn bộ bằng script (đổi tên bản hiện tại trước khi khôi phục)
 
 ```bash
-git checkout -b restore/pre-upgrade backup-pre-upgrade-20261229-225356
+# Quay lại phiên bản V1 (Modern Legal Editorial):
+bash rollback.sh --target v1 --confirm-restore
+
+# Quay lại phiên bản gốc trước khi nâng cấp:
+bash rollback.sh --target original --confirm-restore
 ```
 
----
+Script sẽ đổi tên `/home/hai/portfolio-nguyen-duy-cuong` thành `...-before-rollback-YYYYMMDD-HHMMSS`, sao chép nguyên trạng từ backup bằng `rsync -aHAX --numeric-ids`, xác minh số lượng tệp & commit `HEAD`, và **không bao giờ tự động `git push`**.
 
-## Lưu ý bảo mật
+## 3. Chỉ quay lại nhanh bằng Git (giữ nguyên các tệp gốc untracked/ignored)
 
-- Không đẩy thư mục backup `/home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356` lên GitHub.
-- Không xóa bản backup cho đến khi nghiệm thu xong hoàn toàn website, PDF và nhánh `main`.
+```bash
+cd /home/hai/portfolio-nguyen-duy-cuong
+git checkout upgrade/academic-portfolio   # xem lại V1
+git checkout main                         # xem lại phiên bản gốc
+```
+
+## 4. Chỉ khôi phục một hoặc vài tệp riêng lẻ
+
+```bash
+# Từ V1:
+cp /home/hai/portfolio-nguyen-duy-cuong-backup-v1-20261229-232211/styles.css /home/hai/portfolio-nguyen-duy-cuong/styles.css
+
+# Từ Original:
+cp /home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356/index.html /home/hai/portfolio-nguyen-duy-cuong/index.html
+```
