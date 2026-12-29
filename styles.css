@@ -1374,6 +1374,25 @@ tbody tr.highlight-row td { background: rgba(245, 185, 66, 0.08); }
 }
 .copy-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
+.findings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+.finding-card { padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); font-size: 0.83rem; color: var(--text-secondary); }
+.finding-card h4 { font-size: 0.9rem; color: var(--text-primary); margin-bottom: 5px; display: flex; align-items: center; gap: 7px; }
+.finding-card h4 i { color: var(--cyan); font-size: 0.86rem; }
+
+.rank-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.rank-btn { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.rank-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.rank-btn.active { background: var(--grad-primary); color: #fff; border-color: transparent; }
+
+.source-row.is-hidden { display: none; }
+
+.bib-box { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-subtle); padding: 12px 16px; }
+.bib-box summary { cursor: pointer; font-size: 0.86rem; font-weight: 700; color: var(--text-primary); list-style: none; display: flex; align-items: center; gap: 8px; }
+.bib-box summary::-webkit-details-marker { display: none; }
+.bib-box summary i { color: var(--cyan); }
+.bib-list { margin-top: 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 0.78rem; color: var(--text-secondary); }
+.bib-list li { line-height: 1.5; }
+
 /* Bar Chart */
 .bar-row {
   display: grid;
@@ -1713,7 +1732,7 @@ tbody tr.highlight-row td { background: rgba(245, 185, 66, 0.08); }
   .hamburger { display: grid; }
   .nav-actions .btn-primary span { display: none; }
   .hero-stats, .skills-grid, .projects-grid, .workflow-grid, .reflection-grid,
-  .two-col, .three-col, .query-grid, .resource-grid, .prompt-compare, .kanban-grid, .builder-grid, .poster-grid, .pipeline-steps {
+  .two-col, .three-col, .query-grid, .resource-grid, .prompt-compare, .kanban-grid, .builder-grid, .poster-grid, .pipeline-steps, .findings-grid {
     grid-template-columns: 1fr;
   }
   .bar-row { grid-template-columns: 1fr; gap: 4px; }
@@ -1743,7 +1762,9 @@ tbody tr.highlight-row td { background: rgba(245, 185, 66, 0.08); }
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .dossier-article.is-hidden { display: block !important; }
+  .dossier-article.is-hidden, .source-row.is-hidden { display: block !important; }
+  tr.source-row.is-hidden { display: table-row !important; }
+  details.bib-box .bib-list { display: grid !important; }
   .dossier-article { page-break-before: always; break-before: page; }
   .tree-node.collapsed > ul { display: block !important; }
   .acc-item .acc-body { display: block !important; }
