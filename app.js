@@ -1,15 +1,30 @@
 /* ==========================================================
-   Portfolio Kỹ thuật số — Nguyễn Duy Cường
-   Interactive behaviors (vanilla JS, zero dependencies)
+   Portfolio Kỹ thuật số — Nguyễn Duy Cường (25063062 · QHL4)
+   Interactive features: particles, typing, scroll reveal,
+   theme toggle, filters, filename builder, modals, PDF export
    ========================================================== */
 
 (function () {
   "use strict";
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  // Toast helper
+  // Quick Loader hide
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const loader = $("#loader");
+      if (loader) loader.classList.add("hidden");
+    }, 350);
+  });
+
+  // Fallback hide loader even if slow CDN
+  setTimeout(() => {
+    const loader = $("#loader");
+    if (loader) loader.classList.add("hidden");
+  }, 1800);
+
+  // Toast
   let toastTimer = null;
   function showToast(msg) {
     const el = $("#toast");
@@ -20,210 +35,243 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
-  // Theme toggle (Light / Dark reading mode)
-  const themeBtn = $("#themeToggle");
-  const savedTheme = localStorage.getItem("ndc_theme");
-  if (savedTheme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    updateThemeIcon("dark");
-  }
-
-  function updateThemeIcon(theme) {
-    if (!themeBtn) return;
-    themeBtn.setAttribute("aria-label", theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
-    themeBtn.innerHTML = theme === "dark"
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  }
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("ndc_theme", next);
-      updateThemeIcon(next);
-    });
-  }
-
-  // Mobile Menu
-  const mobileBtn = $("#mobileMenuBtn");
-  const navLinks = $("#navLinks");
-  if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-    });
-    $$("a", navLinks).forEach((link) => {
-      link.addEventListener("click", () => navLinks.classList.remove("open"));
-    });
-  }
-
-  // Scroll Progress & Back to Top & Active Nav
-  const progressBar = $("#scrollProgress");
-  const backToTop = $("#backToTop");
-  const sections = ["gioi-thieu", "du-an", "tong-ket"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  function onScroll() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressBar && docHeight > 0) {
-      progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + "%";
-    }
-    if (backToTop) {
-      backToTop.classList.toggle("visible", scrollTop > 420);
-    }
-
-    let currentId = sections[0] ? sections[0].id : "";
-    for (const sec of sections) {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 140) currentId = sec.id;
-    }
-    $$(".nav-link").forEach((link) => {
-      const target = link.getAttribute("href");
-      link.classList.toggle("active", target === "#" + currentId);
-    });
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if (backToTop) {
-    backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  // Export PDF button
-  $$(".js-print-pdf").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      // Ensure all projects & accordions are open for printing
-      $$(".project-article").forEach((a) => a.classList.remove("is-hidden"));
-      $$(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
-      showToast("Đang mở hộp thoại in — chọn 'Lưu dưới dạng PDF' nhé!");
-      setTimeout(() => window.print(), 350);
-    });
-  });
-
-  // Project Filter Bar (Trang Dự án)
-  const filterBtns = $$(".filter-btn");
-  const projectArticles = $$(".project-article");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      projectArticles.forEach((art) => {
-        const show = filter === "all" || art.dataset.project === filter;
-        art.classList.toggle("is-hidden", !show);
-      });
-    });
-  });
-
-  // Smooth jump from Overview Cards (reset filter first if hidden)
-  $$(".overview-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      projectArticles.forEach((a) => a.classList.remove("is-hidden"));
-      filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
-    });
-  });
-
-  // Bài 1: Folder Tree Expand / Collapse
-  $$(".tree-folder-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const node = btn.closest(".tree-node");
-      if (node) node.classList.toggle("collapsed");
-    });
-  });
-
-  const expandAllBtn = $("#treeExpandAll");
-  const collapseAllBtn = $("#treeCollapseAll");
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener("click", () => {
-      $$(".tree-node").forEach((n) => n.classList.remove("collapsed"));
-    });
-  }
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener("click", () => {
-      $$(".tree-node").forEach((n, idx) => {
-        if (idx > 0) n.classList.add("collapsed");
-      });
-    });
-  }
-
-  // Bài 1: Interactive Filename Builder
-  const fnDate = $("#fnDate");
-  const fnCourse = $("#fnCourse");
-  const fnType = $("#fnType");
-  const fnTopic = $("#fnTopic");
-  const fnVersion = $("#fnVersion");
-  const fnExt = $("#fnExt");
-  const fnResult = $("#fnResult");
-  const fnCopy = $("#fnCopy");
-
-  function stripVietnamese(str) {
-    return str
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d")
-      .replace(/Đ/g, "D")
-      .replace(/[^a-zA-Z0-9\s]/g, " ")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join("");
-  }
-
-  function updateFilename() {
-    if (!fnResult) return;
-    const d = (fnDate?.value || "2026-12-21").replace(/-/g, "");
-    const c = (fnCourse?.value || "CNS101").toUpperCase();
-    const t = (fnType?.value || "BT").toUpperCase();
-    const topic = stripVietnamese(fnTopic?.value || "HopDongThuongMai") || "TaiLieu";
-    const v = (fnVersion?.value || "v1.0").trim();
-    const ext = (fnExt?.value || "pdf").toLowerCase();
-    fnResult.textContent = `${d}_${c}_${t}_${topic}_${v}.${ext}`;
-  }
-
-  [fnDate, fnCourse, fnType, fnTopic, fnVersion, fnExt].forEach((el) => {
-    if (el) el.addEventListener("input", updateFilename);
-    if (el) el.addEventListener("change", updateFilename);
-  });
-  updateFilename();
-
-  if (fnCopy && fnResult) {
-    fnCopy.addEventListener("click", () => {
-      copyText(fnResult.textContent, "Đã sao chép tên tệp chuẩn hóa!");
-    });
-  }
-
   // Copy helper
-  function copyText(text, successMsg) {
+  function copyText(text, msg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
     } else {
-      fallbackCopy(text, successMsg);
+      fallbackCopy(text, msg);
     }
   }
-
-  function fallbackCopy(text, successMsg) {
+  function fallbackCopy(text, msg) {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try {
-      document.execCommand("copy");
-      showToast(successMsg);
-    } catch {
-      showToast("Không thể tự động sao chép, vui lòng copy thủ công.");
-    }
+    try { document.execCommand("copy"); showToast(msg); } catch { showToast("Vui lòng sao chép thủ công."); }
     ta.remove();
   }
 
-  // Bài 2: Copy Search Queries
+  // Theme Toggle (Dark default matching reference, Light optional)
+  const themeBtn = $("#themeToggle");
+  const savedTheme = localStorage.getItem("ndc_v2_theme") || "dark";
+  if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
+
+  function syncThemeIcon() {
+    if (!themeBtn) return;
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    themeBtn.innerHTML = isLight
+      ? '<i class="fa-solid fa-moon"></i>'
+      : '<i class="fa-solid fa-sun"></i>';
+    themeBtn.setAttribute("title", isLight ? "Chuyển giao diện tối" : "Chuyển giao diện sáng");
+  }
+  syncThemeIcon();
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("ndc_v2_theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("ndc_v2_theme", "light");
+      }
+      syncThemeIcon();
+    });
+  }
+
+  // Mobile Menu
+  const hamburger = $("#hamburger");
+  const navMenu = $("#navMenu");
+  if (hamburger && navMenu) {
+    hamburger.addEventListener("click", () => navMenu.classList.toggle("open"));
+    $$("a", navMenu).forEach((a) => a.addEventListener("click", () => navMenu.classList.remove("open")));
+  }
+
+  // Navbar scroll, progress bar, active section & back-to-top
+  const navbar = $("#navbar");
+  const progress = $("#scroll-progress");
+  const btt = $("#back-to-top");
+  const secIds = ["hero", "about", "skills", "projects", "workflow", "timeline", "reflection", "contact"];
+  const secEls = secIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (navbar) navbar.classList.toggle("scrolled", y > 24);
+    if (btt) btt.classList.toggle("visible", y > 400);
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress && maxScroll > 0) progress.style.width = Math.min(100, (y / maxScroll) * 100) + "%";
+
+    let cur = secEls[0]?.id || "";
+    for (const s of secEls) {
+      if (s.getBoundingClientRect().top <= 140) cur = s.id;
+    }
+    $$(".nav-link").forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === "#" + cur);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (btt) btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Typing Effect (Hero)
+  const typingEl = $("#typingText");
+  const phrases = [
+    "Sinh viên Luật Kinh doanh · Lớp QHL4",
+    "Trường Đại học Luật – ĐHQGHN",
+    "Định hướng: Luật sư Tư vấn Doanh nghiệp",
+    "Gym · Kỷ luật · LegalTech & AI có trách nhiệm"
+  ];
+  if (typingEl) {
+    let pi = 0, ci = 0, deleting = false;
+    function tick() {
+      const text = phrases[pi];
+      typingEl.textContent = deleting ? text.slice(0, ci--) : text.slice(0, ci++);
+      let delay = deleting ? 32 : 58;
+      if (!deleting && ci > text.length) { deleting = true; delay = 1750; }
+      else if (deleting && ci < 0) { deleting = false; pi = (pi + 1) % phrases.length; ci = 0; delay = 360; }
+      setTimeout(tick, delay);
+    }
+    tick();
+  }
+
+  // Subtle Particles Canvas (matching reference vibe)
+  const canvas = $("#particles-canvas");
+  if (canvas && canvas.getContext && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ctx = canvas.getContext("2d");
+    let w, h, pts = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(48, Math.floor((w * h) / 28000));
+      pts = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.8
+      }));
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(6, 182, 212, 0.55)";
+        ctx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 130) * 0.14})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  // Scroll Reveal
+  const revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  }
+
+  // Print / Export PDF
+  $$(".js-print-pdf").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".dossier-article").forEach((a) => a.classList.remove("is-hidden"));
+      $$(".filter-pill").forEach((p) => p.classList.toggle("active", p.dataset.filter === "all"));
+      showToast("Đang mở hộp thoại in — chọn 'Lưu dưới dạng PDF' (A4)!");
+      setTimeout(() => window.print(), 320);
+    });
+  });
+
+  // Dossier filter pills & Project Card jump
+  const filterPills = $$(".filter-pill");
+  const articles = $$(".dossier-article");
+  function activateDossier(filter, scrollToId) {
+    filterPills.forEach((p) => p.classList.toggle("active", p.dataset.filter === filter));
+    articles.forEach((a) => {
+      a.classList.toggle("is-hidden", filter !== "all" && a.dataset.project !== filter);
+    });
+    if (scrollToId) {
+      const target = document.getElementById(scrollToId);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+  }
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => activateDossier(pill.dataset.filter));
+  });
+  $$(".js-open-project").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.target;
+      activateDossier(id, id);
+    });
+  });
+
+  // Bài 1: Tree Explorer
+  $$(".tree-folder-btn").forEach((btn) => {
+    btn.addEventListener("click", () => btn.closest(".tree-node")?.classList.toggle("collapsed"));
+  });
+  $("#treeExpandAll")?.addEventListener("click", () => $$(".tree-node").forEach((n) => n.classList.remove("collapsed")));
+  $("#treeCollapseAll")?.addEventListener("click", () => $$(".tree-node").forEach((n, i) => i > 0 && n.classList.add("collapsed")));
+
+  // Bài 1: Filename Builder
+  const fnIds = ["fnDate", "fnCourse", "fnType", "fnTopic", "fnVersion", "fnExt"];
+  const fnResult = $("#fnResult");
+  function stripVN(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
+      .replace(/[^a-zA-Z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
+  }
+  function updateFn() {
+    if (!fnResult) return;
+    const d = ($("#fnDate")?.value || "2026-12-29").replace(/-/g, "");
+    const c = ($("#fnCourse")?.value || "CNS101").toUpperCase();
+    const t = ($("#fnType")?.value || "BT").toUpperCase();
+    const topic = stripVN($("#fnTopic")?.value || "HopDongThuongMai") || "TaiLieu";
+    const v = $("#fnVersion")?.value || "v1.0";
+    const ext = $("#fnExt")?.value || "pdf";
+    fnResult.textContent = `${d}_${c}_${t}_${topic}_${v}.${ext}`;
+  }
+  fnIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", updateFn); el.addEventListener("change", updateFn); }
+  });
+  updateFn();
+  $("#fnCopy")?.addEventListener("click", () => fnResult && copyText(fnResult.textContent, "Đã sao chép tên tệp chuẩn hóa!"));
+
+  // Bài 2: Copy queries
   $$(".js-copy-query").forEach((btn) => {
     btn.addEventListener("click", () => {
       const code = btn.closest(".query-card")?.querySelector(".query-code");
@@ -231,116 +279,88 @@
     });
   });
 
-  // Bài 3: Prompt Comparison Switcher
-  const promptTabs = $$("[data-prompt-mode]");
-  const promptCompare = $("#promptCompare");
-  promptTabs.forEach((tab) => {
+  // Bài 3: Prompt comparison mode
+  const pTabs = $$("[data-prompt-mode]");
+  const pCompare = $("#promptCompare");
+  pTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const mode = tab.dataset.promptMode;
-      promptTabs.forEach((t) => t.classList.toggle("active", t === tab));
-      if (!promptCompare) return;
-      promptCompare.classList.remove("mode-basic", "mode-pro");
-      if (mode === "basic") promptCompare.classList.add("mode-basic");
-      if (mode === "pro") promptCompare.classList.add("mode-pro");
+      pTabs.forEach((t) => t.classList.toggle("active", t === tab));
+      if (!pCompare) return;
+      pCompare.classList.remove("mode-basic", "mode-pro");
+      if (tab.dataset.promptMode === "basic") pCompare.classList.add("mode-basic");
+      if (tab.dataset.promptMode === "pro") pCompare.classList.add("mode-pro");
     });
   });
 
-  // Bài 4: Kanban Filter by Member + Detail Modal
-  const kanbanFilter = $("#kanbanFilter");
-  const kanbanCards = $$(".k-card");
-  if (kanbanFilter) {
-    kanbanFilter.addEventListener("change", () => {
-      const owner = kanbanFilter.value;
-      kanbanCards.forEach((c) => {
-        c.classList.toggle("dimmed", owner !== "all" && c.dataset.owner !== owner);
-      });
+  // Bài 4: Kanban filter + detail modal
+  const kFilter = $("#kanbanFilter");
+  const kCards = $$(".k-card");
+  if (kFilter) {
+    kFilter.addEventListener("change", () => {
+      const owner = kFilter.value;
+      kCards.forEach((c) => c.classList.toggle("dimmed", owner !== "all" && c.dataset.owner !== owner));
     });
   }
-
   const taskModal = $("#taskModal");
   const taskModalBody = $("#taskModalBody");
-  kanbanCards.forEach((card) => {
+  kCards.forEach((card) => {
     card.addEventListener("click", () => {
       if (!taskModal || !taskModalBody) return;
-      const title = card.dataset.title || "";
-      const owner = card.dataset.ownerLabel || "";
-      const status = card.dataset.status || "";
-      const due = card.dataset.due || "";
-      const desc = card.dataset.desc || "";
-      const deliverable = card.dataset.deliverable || "";
       taskModalBody.innerHTML = `
-        <span class="badge badge-brass" style="margin-bottom:8px;">${status}</span>
-        <h3 class="serif" style="margin-bottom:10px;">${title}</h3>
-        <div class="card-subtle" style="margin-bottom:14px; font-size:13.5px;">
-          <div><strong>Phụ trách (R):</strong> ${owner}</div>
-          <div><strong>Hạn hoàn thành:</strong> ${due}</div>
-          <div><strong>Đầu ra (Deliverable):</strong> ${deliverable}</div>
+        <span class="badge badge-gold" style="margin-bottom:10px;">${card.dataset.status || ""}</span>
+        <h3 style="margin-bottom:12px;">${card.dataset.title || ""}</h3>
+        <div class="info-box" style="margin-bottom:12px;">
+          <div><strong>Phụ trách:</strong> ${card.dataset.ownerLabel || ""}</div>
+          <div><strong>Hạn hoàn thành:</strong> ${card.dataset.due || ""}</div>
+          <div><strong>Đầu ra:</strong> ${card.dataset.deliverable || ""}</div>
         </div>
-        <p style="font-size:14px; color:var(--ink-secondary);">${desc}</p>
+        <p style="font-size:0.88rem; color:var(--text-secondary);">${card.dataset.desc || ""}</p>
       `;
       taskModal.classList.add("open");
     });
   });
 
-  // Bài 5: Poster Fullscreen Modal
+  // Poster Modal (Bài 5)
   const posterModal = $("#posterModal");
-  const posterModalContent = $("#posterModalContent");
-  const openPosterBtn = $("#openPosterBtn");
-  const posterSource = $("#posterArtifact");
-  if (openPosterBtn && posterModal && posterModalContent && posterSource) {
-    openPosterBtn.addEventListener("click", () => {
-      posterModalContent.innerHTML = posterSource.outerHTML;
+  const posterModalBody = $("#posterModalBody");
+  $("#openPosterBtn")?.addEventListener("click", () => {
+    const src = $("#posterArtifact");
+    if (posterModal && posterModalBody && src) {
+      posterModalBody.innerHTML = src.outerHTML;
       posterModal.classList.add("open");
-    });
-  }
-
-  // Close Modals
-  $$(".modal-backdrop").forEach((modal) => {
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal || e.target.closest(".js-close-modal")) {
-        modal.classList.remove("open");
-      }
-    });
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      $$(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
     }
   });
 
-  // Bài 6: Principles Accordion
-  $$(".accordion-trigger").forEach((btn) => {
-    const initItem = btn.closest(".accordion-item");
-    btn.setAttribute("aria-expanded", initItem && initItem.classList.contains("open") ? "true" : "false");
-    btn.addEventListener("click", () => {
-      const item = btn.closest(".accordion-item");
-      if (!item) return;
-      const isOpen = item.classList.toggle("open");
-      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  // Close Modals
+  $$(".modal-backdrop").forEach((m) => {
+    m.addEventListener("click", (e) => {
+      if (e.target === m || e.target.closest(".js-close-modal")) m.classList.remove("open");
     });
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") $$(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+  });
 
-  const expandPrinciplesBtn = $("#expandAllPrinciples");
-  if (expandPrinciplesBtn) {
+  // Bài 6: Accordion
+  $$(".acc-btn").forEach((btn) => {
+    const item = btn.closest(".acc-item");
+    btn.setAttribute("aria-expanded", item?.classList.contains("open") ? "true" : "false");
+    btn.addEventListener("click", () => {
+      if (!item) return;
+      const open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  const expBtn = $("#expandAllPrinciples");
+  if (expBtn) {
     let allOpen = false;
-    expandPrinciplesBtn.addEventListener("click", () => {
+    expBtn.addEventListener("click", () => {
       allOpen = !allOpen;
-      $$(".accordion-item").forEach((item) => {
+      $$(".acc-item").forEach((item) => {
         item.classList.toggle("open", allOpen);
-        const trig = item.querySelector(".accordion-trigger");
-        if (trig) trig.setAttribute("aria-expanded", allOpen ? "true" : "false");
+        item.querySelector(".acc-btn")?.setAttribute("aria-expanded", allOpen ? "true" : "false");
       });
-      expandPrinciplesBtn.textContent = allOpen ? "Thu gọn tất cả" : "Mở rộng tất cả 7 nguyên tắc";
+      expBtn.textContent = allOpen ? "Thu gọn tất cả" : "Mở rộng cả 7 nguyên tắc";
     });
   }
-
-  // Persist Submission Checklist state
-  $$(".js-check").forEach((box) => {
-    const key = "ndc_chk_" + box.dataset.check;
-    if (localStorage.getItem(key) === "1") box.checked = true;
-    box.addEventListener("change", () => {
-      localStorage.setItem(key, box.checked ? "1" : "0");
-    });
-  });
 })();
