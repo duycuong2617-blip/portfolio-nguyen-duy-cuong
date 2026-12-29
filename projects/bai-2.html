@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>02 · Digital Research Lab — Nguyễn Duy Cường</title>
-  <meta name="description" content="Phòng nghiên cứu tương tác Bài 2: ghép 8 toán tử tìm kiếm, lọc 12 nguồn Remote Work và báo cáo kiểm chứng độc lập từ 2.docx." />
+  <title>Bài 2 · Digital Research — Nguyễn Duy Cường</title>
+  <meta name="description" content="Báo cáo 2.docx (7 trang): chiến lược 8 toán tử tìm kiếm về Remote Work, bộ lọc 12 nguồn đã kiểm chứng độc lập và trình xem PDF." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -17,168 +17,143 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-mark">NDC</span><span class="brand-text"><strong>Nguyễn Duy Cường</strong><span>25063062 · QHL4</span></span></a>
-      <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="../index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="bai-1.html" class="nav-link">01 Explorer</a></li>
-          <li><a href="bai-2.html" class="nav-link" aria-current="page">02 Research</a></li>
-          <li><a href="bai-3.html" class="nav-link">03 Prompts</a></li>
-          <li><a href="bai-4.html" class="nav-link">04 Workspace</a></li>
-          <li><a href="bai-5.html" class="nav-link">05 Studio</a></li>
-          <li><a href="bai-6.html" class="nav-link">06 Ethics</a></li>
+          <li><a href="bai-1.html" class="nav-link">Bài 1</a></li>
+          <li><a href="bai-2.html" class="nav-link" aria-current="page">Bài 2</a></li>
+          <li><a href="bai-3.html" class="nav-link">Bài 3</a></li>
+          <li><a href="bai-4.html" class="nav-link">Bài 4</a></li>
+          <li><a href="bai-5.html" class="nav-link">Bài 5</a></li>
+          <li><a href="bai-6.html" class="nav-link">Bài 6</a></li>
           <li><a href="../tong-ket.html" class="nav-link">Tổng kết</a></li>
-          <li><a href="../tai-lieu.html" class="nav-link">PDF</a></li>
+          <li><a href="../tai-lieu.html" class="nav-link">Tài liệu</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="cmd-trigger js-open-cmd" aria-label="Mở tìm nhanh"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="cmd-label">Tìm</span><span class="cmd-kbd">⌘K</span></button>
         <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
-        <a href="../docs/bao-cao-bai-2-remote-work.pdf" class="btn btn-primary btn-sm header-pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF 7tr</span></a>
+        <a href="../docs/bao-cao-bai-2-remote-work.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="../docs/bao-cao-bai-2-remote-work.pdf" data-pdf-title="Báo cáo Bài 2 — Remote Work (7 trang)"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF 7tr</span></a>
         <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="lab-hero" style="--proj-glow: rgba(52,211,153,0.28);">
-      <div class="lab-hero-box" data-reveal>
+    <section class="page-head" data-reveal>
+      <div class="crumbs"><a href="../index.html">Trang chủ</a> / Dự án 02</div>
+      <div class="page-head-row">
         <div>
-          <span class="eyebrow">Bài tập 02 · Digital Research Lab</span>
-          <h1>Tìm kiếm &amp; Kiểm chứng 12 nguồn</h1>
-          <p class="lab-lead">Đề tài <strong>Remote Work &amp; BLLĐ 2019</strong> (<code>2.docx</code>, 7 trang). Ghép thử 8 toán tử nâng cao và lọc trạng thái xác minh độc lập của từng tài liệu.</p>
-          <div class="lab-meta-pills">
-            <span class="chip chip-ok">8 toán tử nâng cao</span>
-            <span class="chip chip-danger">MS Academic đóng 31/12/2021</span>
-            <a href="../docs/bao-cao-bai-2-remote-work.pdf" target="_blank" rel="noopener" class="chip chip-cyan">PDF gốc 7 trang ↗</a>
-          </div>
+          <span class="eyebrow">Bài 2 · Digital Research</span>
+          <h1>Tìm kiếm &amp; đánh giá thông tin</h1>
+          <p class="page-lead">Nghiên cứu pháp lý về <strong>Remote Work &amp; BLLĐ 2019</strong> với 8 toán tử nâng cao và kiểm chứng độc lập 12 nguồn.</p>
         </div>
-        <div class="lab-score-pill"><small>Rubric Tiêu chí 3</small><strong>1.0 điểm</strong></div>
+        <span class="tag tag-warn">Đã đính chính nguồn gốc</span>
+      </div>
+
+      <div class="five-strip">
+        <div class="five-cell"><small>Đã làm gì</small><strong>Tìm kiếm học thuật &amp; thẩm định 12 nguồn</strong></div>
+        <div class="five-cell"><small>Công cụ</small><strong>Google Scholar · vbpl.vn · OpenAlex</strong></div>
+        <div class="five-cell"><small>Sản phẩm</small><strong>Báo cáo <code>2.docx</code> (7 trang)</strong></div>
+        <div class="five-cell"><small>Kỹ năng</small><strong>Toán tử Boolean &amp; khung CRAAP</strong></div>
+        <div class="five-cell"><small>Minh chứng</small><strong>PDF báo cáo + Bảng xác minh</strong></div>
       </div>
     </section>
 
-    <div class="lab-main">
-      <!-- INTERACTIVE QUERY COMPOSER -->
-      <section class="lab-section" data-reveal>
-        <div class="lab-sec-head">
-          <h2><span class="idx">01</span>Trình ghép truy vấn mô phỏng</h2>
-          <span class="chip">Không tạo kết quả tìm kiếm giả</span>
+    <section class="sub-sec" data-reveal>
+      <div class="sub-head"><h2>Trình ghép truy vấn nâng cao</h2></div>
+      <div class="card-clean">
+        <div class="query-bar">
+          <input type="text" id="queryInput" aria-label="Truy vấn tìm kiếm" value='"làm việc từ xa" "Bộ luật Lao động 2019" site:gov.vn' />
+          <button type="button" class="btn btn-primary btn-sm" id="queryCopy">Sao chép</button>
         </div>
-
-        <div class="search-lab">
-          <div class="search-bar-sim">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--cyan);"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="queryInput" aria-label="Truy vấn tìm kiếm" value='"làm việc từ xa" "Bộ luật Lao động 2019" site:gov.vn' />
-            <button type="button" class="btn btn-primary btn-sm" id="queryCopy">Sao chép truy vấn</button>
-          </div>
-          <div class="op-chips" role="group" aria-label="Thêm toán tử">
-            <button type="button" class="op-chip" data-insert='"ngắt kết nối"' data-hint='Cụm chính xác (" "): khóa đúng thứ tự từ khóa, tránh tách rời.' >+ "cụm chính xác"</button>
-            <button type="button" class="op-chip" data-insert='site:gov.vn' data-hint="site:: giới hạn trong tên miền cơ quan nhà nước (.gov.vn). Hạn chế: bỏ sót tạp chí .edu.vn.">+ site:gov.vn</button>
-            <button type="button" class="op-chip" data-insert='filetype:pdf' data-hint="filetype:: chỉ trả tài liệu PDF toàn văn. Hạn chế: bỏ qua bài báo chỉ đăng HTML.">+ filetype:pdf</button>
-            <button type="button" class="op-chip" data-insert='intitle:"làm việc từ xa"' data-hint="intitle:: từ khóa buộc xuất hiện ở tiêu đề bài viết.">+ intitle:</button>
-            <button type="button" class="op-chip" data-insert='("remote work" OR "telework")' data-hint="OR + ( ): gộp thuật ngữ đồng nghĩa khi tìm nguồn quốc tế.">+ (A OR B)</button>
-            <button type="button" class="op-chip" data-insert='after:2021-01-01' data-hint="after:: lọc sau ngày index (lưu ý đôi khi khác năm xuất bản tạp chí).">+ after:2021-01-01</button>
-            <button type="button" class="op-chip" data-insert='-"tuyển dụng"' data-hint="-từ khóa: loại bỏ tin tuyển dụng, blog rao vặt.">+ -"tuyển dụng"</button>
-          </div>
-          <div class="op-chips" role="group" aria-label="Truy vấn mẫu từ 2.docx">
-            <button type="button" class="op-chip" data-replace='"làm việc từ xa" "Bộ luật Lao động 2019" site:gov.vn' data-hint="Mẫu 1 (2.docx): Tìm văn bản chính thống.">Mẫu 1 · gov.vn</button>
-            <button type="button" class="op-chip" data-replace='intitle:"làm việc từ xa" "pháp luật lao động" filetype:pdf' data-hint="Mẫu 2 (2.docx): Ưu tiên PDF chuyên sâu.">Mẫu 2 · PDF</button>
-            <button type="button" class="op-chip" data-replace='("remote work" OR "telework" OR "hybrid work") "Vietnam labor law"' data-hint="Mẫu 3 (2.docx): Tìm nguồn tiếng Anh trên Scholar/OpenAlex.">Mẫu 3 · English</button>
-            <button type="button" class="op-chip" data-replace='"làm việc từ xa" "quyền lợi người lao động" after:2021-01-01 -"tuyển dụng" -"việc làm"' data-hint="Mẫu 4 (2.docx): Lọc bài mới & bỏ nhiễu tuyển dụng.">Mẫu 4 · Recent</button>
-          </div>
-          <div class="op-hint" id="queryHint" aria-live="polite">Nhấn các chip toán tử để ghép truy vấn trực tiếp hoặc chọn 1 trong 4 mẫu thực tế từ <code>2.docx</code>. (Biểu đồ % lọc nhiễu của web cũ đã gỡ vì không có số liệu đo thực.)</div>
+        <div class="op-row">
+          <button type="button" class="op-btn" data-insert='site:gov.vn' data-hint="site:: giới hạn tên miền nhà nước.">+ site:gov.vn</button>
+          <button type="button" class="op-btn" data-insert='filetype:pdf' data-hint="filetype:: ưu tiên PDF toàn văn.">+ filetype:pdf</button>
+          <button type="button" class="op-btn" data-insert='intitle:"làm việc từ xa"' data-hint="intitle:: từ khóa ở tiêu đề.">+ intitle:</button>
+          <button type="button" class="op-btn" data-insert='("remote work" OR "telework")' data-hint="OR + ( ): gộp từ đồng nghĩa.">+ (A OR B)</button>
+          <button type="button" class="op-btn" data-insert='after:2021-01-01' data-hint="after:: lọc sau ngày index.">+ after:2021-01-01</button>
+          <button type="button" class="op-btn" data-insert='-"tuyển dụng"' data-hint="Loại bỏ tin tuyển dụng.">+ -"tuyển dụng"</button>
         </div>
-      </section>
-
-      <!-- HONESTY CALLOUT -->
-      <div class="honesty-bar danger" data-reveal>
-        <strong>Phát hiện kiểm chứng độc lập:</strong>
-        <span><code>2.docx</code> nhắc <strong>Microsoft Academic</strong> (đã ngừng 31/12/2021 → thay bằng OpenAlex / Semantic Scholar / Google Scholar / vbpl.vn) và có 6 nguồn sai URL/NXB/số kỳ/mục lục.</span>
+        <div class="op-row">
+          <button type="button" class="op-btn" data-replace='"làm việc từ xa" "Bộ luật Lao động 2019" site:gov.vn' data-hint="Mẫu 1 (2.docx)">Mẫu 1</button>
+          <button type="button" class="op-btn" data-replace='intitle:"làm việc từ xa" "pháp luật lao động" filetype:pdf' data-hint="Mẫu 2 (2.docx)">Mẫu 2</button>
+          <button type="button" class="op-btn" data-replace='("remote work" OR "telework" OR "hybrid work") "Vietnam labor law"' data-hint="Mẫu 3 (2.docx)">Mẫu 3</button>
+          <button type="button" class="op-btn" data-replace='"làm việc từ xa" "quyền lợi người lao động" after:2021-01-01 -"tuyển dụng"' data-hint="Mẫu 4 (2.docx)">Mẫu 4</button>
+        </div>
+        <p id="queryHint" aria-live="polite" style="font-size:0.82rem; margin:4px 0 0;">Đã gỡ biểu đồ % lọc nhiễu của web cũ vì không có số liệu đếm thực tế trong <code>2.docx</code>.</p>
       </div>
+    </section>
 
-      <!-- 12-SOURCE INTERACTIVE DECK -->
-      <section class="lab-section" data-reveal>
-        <div class="lab-sec-head">
-          <h2><span class="idx">02</span>Bộ lọc 12 nguồn gốc</h2>
-          <span class="chip chip-cyan" id="srcCount">12 / 12 nguồn</span>
-        </div>
+    <div class="notice danger" data-reveal>
+      <strong>Kiểm chứng độc lập:</strong> <code>2.docx</code> nhắc <strong>Microsoft Academic</strong> (đã đóng 31/12/2021) và có 6 nguồn sai URL, NXB, số kỳ hoặc không khớp mục lục.
+    </div>
 
-        <div class="seg-bar" role="group" aria-label="Loại nguồn">
-          <button type="button" class="seg-btn active" data-cat-filter="all">Tất cả</button>
-          <button type="button" class="seg-btn" data-cat-filter="paper">Bài báo (6)</button>
-          <button type="button" class="seg-btn" data-cat-filter="book">Sách (2)</button>
-          <button type="button" class="seg-btn" data-cat-filter="open">Mở/Khác (3)</button>
-          <button type="button" class="seg-btn" data-cat-filter="law">VBPL (1)</button>
-        </div>
-        <div class="seg-bar" role="group" aria-label="Trạng thái xác minh" style="margin-left:6px;">
-          <button type="button" class="seg-btn active" data-verify-filter="all">Mọi trạng thái</button>
+    <section class="sub-sec" data-reveal>
+      <div class="sub-head">
+        <h2>Bộ lọc 12 nguồn gốc <span class="tag" id="srcCount">12 / 12 nguồn</span></h2>
+        <div class="seg">
+          <button type="button" class="seg-btn active" data-verify-filter="all">Tất cả</button>
           <button type="button" class="seg-btn" data-verify-filter="verified">Đã xác minh (2)</button>
           <button type="button" class="seg-btn" data-verify-filter="unverified">Chưa xác minh (4)</button>
           <button type="button" class="seg-btn" data-verify-filter="issue">Sai lệch (6)</button>
         </div>
+      </div>
+      <div class="src-grid">
+        <article class="src-card" data-cat="law" data-verify="verified"><span class="tag tag-ok">#9 · Đã xác minh</span><strong>BLLĐ 45/2019/QH14 &amp; NĐ 145/2020</strong><small>Đ.14 &amp; Đ.21 khớp báo cáo.</small><div class="meter"><i style="width:100%"></i></div></article>
+        <article class="src-card" data-cat="open" data-verify="verified"><span class="tag tag-ok">#10 · Đã xác minh</span><strong>ILO (2021) Working from home</strong><small>Báo cáo thật của ILO (Geneva).</small><div class="meter"><i style="width:92%"></i></div></article>
+        <article class="src-card" data-cat="book" data-verify="issue"><span class="tag tag-warn">#7 · Sai NXB</span><strong>Bình luận BLLĐ 2019 — N.H. Chí</strong><small>Đúng: <strong>NXB Tư pháp</strong>.</small><div class="meter warn"><i style="width:70%"></i></div></article>
+        <article class="src-card" data-cat="book" data-verify="issue"><span class="tag tag-warn">#8 · Sai NXB</span><strong>Giáo trình Luật Lao động — HLU</strong><small>Đúng: <strong>NXB CAND</strong> (2 tập).</small><div class="meter warn"><i style="width:70%"></i></div></article>
+        <article class="src-card" data-cat="open" data-verify="issue"><span class="tag tag-danger">#12 · Sai URL</span><strong>LS. Nguyễn Hữu Phước (2023)</strong><small>Đúng: <code>phuoc-partner.com</code>.</small><div class="meter bad"><i style="width:50%"></i></div></article>
+        <article class="src-card" data-cat="paper" data-verify="issue"><span class="tag tag-danger">#6 · Không khớp mục lục</span><strong>Mark Lim (2024) — AJLS 11(1)</strong><small>Số 11(1) là chuyên đề Greater China.</small><div class="meter bad"><i style="width:30%"></i></div></article>
+        <article class="src-card" data-cat="paper" data-verify="issue"><span class="tag tag-danger">#3 · Không khớp mục lục</span><strong>Trần Văn Nam (2023) — Luật học</strong><small>Mục lục 6(277) khác.</small><div class="meter bad"><i style="width:30%"></i></div></article>
+        <article class="src-card" data-cat="paper" data-verify="issue"><span class="tag tag-warn">#5 · Sai số kỳ</span><strong>Đỗ Ngân Bình — NN&amp;PL 390</strong><small>Số 390 là <strong>10/2020</strong>.</small><div class="meter warn"><i style="width:60%"></i></div></article>
+        <article class="src-card" data-cat="paper" data-verify="unverified"><span class="tag tag-warn">#1 · Chưa xác minh</span><strong>Nguyễn Thị Hoa (2022) — NCLP 15(463)</strong><small>Cần đối chiếu bản PDF gốc.</small><div class="meter warn"><i style="width:45%"></i></div></article>
+        <article class="src-card" data-cat="paper" data-verify="unverified"><span class="tag tag-warn">#2 · Chưa xác minh</span><strong>Lê Thị Châu (2023) — KHPL 4(164)</strong><small>Cần đính kèm PDF/DOI.</small><div class="meter warn"><i style="width:45%"></i></div></article>
+        <article class="src-card" data-cat="paper" data-verify="unverified"><span class="tag tag-warn">#4 · Chưa xác minh</span><strong>Phạm Minh Tuấn (2022) — LĐ&amp;XH 672</strong><small>Cần đối chiếu số báo in.</small><div class="meter warn"><i style="width:45%"></i></div></article>
+        <article class="src-card" data-cat="open" data-verify="unverified"><span class="tag tag-warn">#11 · Chưa xác minh</span><strong>Bùi Sỹ Lợi (2022) — Kỷ yếu</strong><small>Cần ảnh bìa/mục lục.</small><div class="meter warn"><i style="width:45%"></i></div></article>
+      </div>
+    </section>
 
-        <div class="source-deck">
-          <article class="src-card" data-cat="law" data-verify="verified"><div class="src-head"><span class="chip chip-ok">#9 · Đã xác minh</span><span class="chip">VBPL · Hạng 1</span></div><div class="src-title">BLLĐ 45/2019/QH14 &amp; NĐ 145/2020/NĐ-CP</div><div class="src-meta">Đ.14 (HĐLĐ điện tử) &amp; Đ.21 (địa điểm làm việc, bảo mật) khớp chính xác.</div><div class="trust-meter"><i style="width:100%;"></i></div></article>
-          <article class="src-card" data-cat="open" data-verify="verified"><div class="src-head"><span class="chip chip-ok">#10 · Đã xác minh</span><span class="chip">ILO · 2021</span></div><div class="src-title">Working from home: From invisibility to decent work</div><div class="src-meta">Báo cáo thật của ILO (Geneva). Khuyến cáo đối chiếu số trích dẫn nếu nêu.</div><div class="trust-meter"><i style="width:92%;"></i></div></article>
-          <article class="src-card" data-cat="book" data-verify="issue"><div class="src-head"><span class="chip chip-warn">#7 · Sai NXB</span><span class="chip">Sách · 2021</span></div><div class="src-title">Bình luận khoa học BLLĐ 2019 — N.H. Chí &amp; N.V. Bình</div><div class="src-meta">Báo cáo ghi CTQG Sự thật · Thực tế: <strong>NXB Tư pháp</strong>.</div><div class="trust-meter warn"><i style="width:72%;"></i></div></article>
-          <article class="src-card" data-cat="book" data-verify="issue"><div class="src-head"><span class="chip chip-warn">#8 · Sai NXB</span><span class="chip">Giáo trình · 2022</span></div><div class="src-title">Giáo trình Luật Lao động VN — ĐH Luật Hà Nội</div><div class="src-meta">Báo cáo ghi NXB Tư pháp · Thực tế: <strong>NXB Công an nhân dân</strong> (2 tập).</div><div class="trust-meter warn"><i style="width:72%;"></i></div></article>
-          <article class="src-card" data-cat="open" data-verify="issue"><div class="src-head"><span class="chip chip-danger">#12 · Sai URL</span><span class="chip">Hãng luật · 2023</span></div><div class="src-title">Quản lý pháp lý làm việc từ xa — LS. Nguyễn Hữu Phước</div><div class="src-meta"><code>phuoc-partners.com</code> lỗi · Đúng: <strong><code>phuoc-partner.com</code></strong>.</div><div class="trust-meter bad"><i style="width:50%;"></i></div></article>
-          <article class="src-card" data-cat="paper" data-verify="issue"><div class="src-head"><span class="chip chip-danger">#6 · Không khớp mục lục</span><span class="chip">AJLS · 11(1)</span></div><div class="src-title">Teleworking &amp; Labor Law in SEA — Mark Lim (2024)</div><div class="src-meta">AJLS 11(1) trên Cambridge Core là số chuyên đề <em>Greater China</em> (tr.1–69).</div><div class="trust-meter bad"><i style="width:30%;"></i></div></article>
-          <article class="src-card" data-cat="paper" data-verify="issue"><div class="src-head"><span class="chip chip-danger">#3 · Không khớp mục lục</span><span class="chip">Luật học · 6(277)</span></div><div class="src-title">Bảo vệ DLCN của NLĐ — Trần Văn Nam (2023)</div><div class="src-meta">Mục lục số 6(277) trên <code>hlu.edu.vn</code> không chứa bài này.</div><div class="trust-meter bad"><i style="width:30%;"></i></div></article>
-          <article class="src-card" data-cat="paper" data-verify="issue"><div class="src-head"><span class="chip chip-warn">#5 · Sai số kỳ</span><span class="chip">NN&amp;PL · 390</span></div><div class="src-title">Thỏa thuận làm việc từ xa &amp; kỷ luật — Đỗ Ngân Bình</div><div class="src-meta">Báo cáo ghi 8(390)/2021 · Thực tế: <strong>Số 390 là 10/2020</strong>.</div><div class="trust-meter warn"><i style="width:60%;"></i></div></article>
-          <article class="src-card" data-cat="paper" data-verify="unverified"><div class="src-head"><span class="chip chip-warn">#1 · Chưa xác minh</span><span class="chip">NCLP · 15(463)</span></div><div class="src-title">Hoàn thiện HĐLĐ điện tử — Nguyễn Thị Hoa (2022)</div><div class="src-meta">Cần đối chiếu bản PDF gốc số 15(463) tháng 8/2022.</div><div class="trust-meter warn"><i style="width:45%;"></i></div></article>
-          <article class="src-card" data-cat="paper" data-verify="unverified"><div class="src-head"><span class="chip chip-warn">#2 · Chưa xác minh</span><span class="chip">KHPL · 4(164)</span></div><div class="src-title">Quyền lợi NLĐ linh hoạt — Lê Thị Châu (2023)</div><div class="src-meta">Chưa khớp mục lục công khai; cần đính kèm PDF/DOI.</div><div class="trust-meter warn"><i style="width:45%;"></i></div></article>
-          <article class="src-card" data-cat="paper" data-verify="unverified"><div class="src-head"><span class="chip chip-warn">#4 · Chưa xác minh</span><span class="chip">LĐ&amp;XH · 672</span></div><div class="src-title">ATVSLĐ làm việc tại nhà — Phạm Minh Tuấn (2022)</div><div class="src-meta">Cần đối chiếu bản in hoặc lưu trữ thư viện.</div><div class="trust-meter warn"><i style="width:45%;"></i></div></article>
-          <article class="src-card" data-cat="open" data-verify="unverified"><div class="src-head"><span class="chip chip-warn">#11 · Chưa xác minh</span><span class="chip">Kỷ yếu · 2022</span></div><div class="src-title">Khung pháp lý lao động từ xa — Bùi Sỹ Lợi (2022)</div><div class="src-meta">Kỷ yếu UB Xã hội QH &amp; FES; cần ảnh bìa/mục lục.</div><div class="trust-meter warn"><i style="width:45%;"></i></div></article>
-        </div>
-      </section>
-
-      <!-- VISUAL CRAAP + EVIDENCE -->
-      <section class="lab-section" data-reveal>
-        <div class="grid-2" style="align-items:start;">
-          <div class="panel-card">
-            <span class="chip chip-cyan">CRAAP × 5 tiêu chí</span>
-            <h3 style="margin:10px 0 12px;">Khung thẩm định nguồn Luật</h3>
-            <div style="display:grid; gap:8px; font-size:0.84rem;">
-              <div><strong>C — Currency:</strong> Kiểm tra hiệu lực (NĐ 13/2023 → thay bởi NĐ 356/2025).</div>
-              <div><strong>R — Relevance:</strong> Đúng HĐLĐ điện tử, ATVSLĐ, DLCN.</div>
-              <div><strong>A — Authority:</strong> Ưu tiên VBPL gốc &gt; sách chuyên khảo &gt; blog hãng luật.</div>
-              <div><strong>A — Accuracy:</strong> Bắt buộc kiểm chứng số kỳ, NXB, mục lục thật.</div>
-              <div><strong>P — Purpose:</strong> Tách nghiên cứu học thuật khỏi tiếp thị dịch vụ.</div>
+    <section class="sub-sec" data-reveal>
+      <div class="sub-head"><h2>Sản phẩm &amp; Nguồn thay thế đã xác minh</h2></div>
+      <div class="shelf">
+        <div class="product-card">
+          <div class="product-thumb"><img src="../assets/opt/evidence-bai2-report.webp" width="1100" height="618" alt="Trang 1 báo cáo 2.docx" /></div>
+          <div class="product-info">
+            <strong>Báo cáo Remote Work (<code>2.docx</code>)</strong>
+            <small>PDF · 7 trang · 219 KB</small>
+            <div class="product-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-pdf-view="../docs/bao-cao-bai-2-remote-work.pdf" data-pdf-title="Báo cáo Bài 2 — Remote Work (7 trang)">Xem PDF</button>
+              <a href="../docs/bao-cao-bai-2-remote-work.pdf" download class="btn btn-surface btn-sm">Tải</a>
             </div>
           </div>
-          <div class="panel-card" style="padding:14px;">
-            <img src="../assets/opt/evidence-bai2-report.webp" width="1100" height="618" loading="lazy" alt="Trang 1 báo cáo 2.docx" style="border-radius:10px; cursor:zoom-in;" data-lightbox="../assets/opt/evidence-bai2-report.webp" data-title="Trang 1/7 báo cáo gốc 2.docx" data-caption="Lưu ý: trang đầu bản gốc chưa có Họ tên và MSSV." />
-            <p style="font-size:0.78rem; color:var(--ink-muted); margin:10px 0 0;">Hình 2.1: Trang 1/7 <code>2.docx</code> (chưa có họ tên/MSSV ở trang đầu).</p>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">WEB</div>
+          <div class="product-info">
+            <strong>Phuoc &amp; Partners (domain thật)</strong>
+            <small>Nguồn bổ sung · HTTP 200 OK</small>
+            <div class="product-actions">
+              <a href="https://phuoc-partner.com/vi/xay-dung-chinh-sach-lam-viec-tu-xa-chia-khoa-lam-viec-hieu-qua/" target="_blank" rel="noopener" class="btn btn-surface btn-sm">Mở bài viết ↗</a>
+            </div>
           </div>
         </div>
+      </div>
 
-        <details class="glass-disclosure">
-          <summary>Xem 4 phát hiện pháp lý (2.docx) &amp; Nguồn bổ sung đã xác minh 2025</summary>
-          <div class="grid-2" style="margin-bottom:12px; font-size:0.85rem;">
-            <div><strong>1. Khung pháp lý:</strong> BLLĐ 2019 thừa nhận gián tiếp qua Đ.14 (HĐ điện tử) &amp; Đ.21 (địa điểm làm việc).</div>
-            <div><strong>2. Quyền lợi:</strong> Khoảng trống quyền ngắt kết nối, ATVSLĐ tại nhà &amp; giới hạn giám sát số.</div>
-            <div><strong>3. Kỷ luật &amp; bảo mật:</strong> Bảo vệ bí mật kinh doanh (K2 Đ.21); khó xử sa thải nếu thiếu quy định online.</div>
-            <div><strong>4. Quốc tế (ILO 2021):</strong> Bảo vệ tương đương, giới hạn giờ làm &amp; chia sẻ chi phí hạ tầng.</div>
-          </div>
-          <p style="font-size:0.84rem;"><strong>Nguồn bổ sung đã xác minh (tách riêng với <code>2.docx</code>):</strong> Luật BVDLCN <code>91/2025/QH15</code>, NĐ <code>356/2025/NĐ-CP</code> (hiệu lực 01/01/2026), <a href="https://phuoc-partner.com/vi/xay-dung-chinh-sach-lam-viec-tu-xa-chia-khoa-lam-viec-hieu-qua/" target="_blank" rel="noopener noreferrer">bài viết chính thức Phuoc &amp; Partners ↗</a>.</p>
-        </details>
-      </section>
+      <details class="deep-drawer" style="margin-top:16px;">
+        <summary>Xem khung CRAAP, 4 phát hiện pháp lý &amp; cập nhật Luật 2025</summary>
+        <p style="font-size:0.86rem;"><strong>Phát hiện chính:</strong> BLLĐ 2019 thừa nhận gián tiếp qua Đ.14 (HĐ điện tử) &amp; Đ.21 (địa điểm làm việc, bảo mật); còn khoảng trống quyền ngắt kết nối &amp; ATVSLĐ tại nhà. Cập nhật 2025–2026: <strong>Luật BVDLCN 91/2025/QH15</strong> &amp; <strong>NĐ 356/2025/NĐ-CP</strong> (thay NĐ 13/2023).</p>
+      </details>
+    </section>
 
-      <nav class="lab-pager" aria-label="Bài tập liền kề">
-        <a href="bai-1.html"><small>← Trước đó</small><strong>01 · Interactive File Explorer</strong></a>
-        <a href="bai-3.html" class="next"><small>Tiếp theo →</small><strong>03 · AI Prompt Playground</strong></a>
-      </nav>
-    </div>
+    <nav class="pager" aria-label="Chuyển dự án">
+      <a href="bai-1.html"><small>← Trước đó</small><strong>Bài 1 · Digital Organization</strong></a>
+      <a href="bai-3.html" class="next"><small>Tiếp theo →</small><strong>Bài 3 · AI Prompt Engineering</strong></a>
+    </nav>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu gốc</a> · <a href="../tong-ket.html">Tổng kết</a></span></div>
-  </footer>
-
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="modal-dialog"><div class="modal-head"><strong id="lightboxTitle">Xem ảnh</strong><button type="button" class="btn btn-glass btn-sm js-close-modal">Đóng ×</button></div><div class="modal-body" id="lightboxBody"></div></div>
-  </div>
+  <footer class="site-footer"><div class="container foot-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../app.js"></script>
 </body>

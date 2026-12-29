@@ -1,39 +1,36 @@
-# BÁO CÁO KIỂM THỬ CẬP NHẬT — V2 (`TEST-REPORT.md`)
+# BÁO CÁO KIỂM THỬ — V3 FINAL (`TEST-REPORT.md`)
 
-- **Ngày kiểm thử V2:** `29/12/2026`
-- **Nhánh:** `redesign/v2-creative-ai`
-- **Môi trường:** Linux · Firefox `162.0` headless (Marionette WebDriver) · Python `http.server` · `pdfinfo` / `pdftotext` / Pillow
-- **Giới hạn công cụ (trung thực):** Không có `chromium`, `google-chrome`, `playwright` hoặc `lighthouse` trong môi trường → **không chạy được Lighthouse chính thức** (không tự tạo điểm số).
+- **Ngày kiểm thử:** `29/12/2026`
+- **Nhánh:** `redesign/v3-final-portfolio`
+- **Môi trường:** Linux · Firefox `162.0` headless (Marionette) · Python `http.server` · `pdfinfo` / `pdftotext` / Pillow
+- **Giới hạn công cụ:** Không có Chromium/Chrome/Lighthouse trong môi trường → **chưa chạy Lighthouse chính thức** (không tự bịa điểm).
 
-## 1. Kết quả kiểm thử V2
+## 1. Kết quả kiểm thử V3
 
-| Hạng mục | Kết quả thực tế V2 | Trạng thái |
+| Hạng mục | Kết quả thực tế | Trạng thái |
 |---|---|---|
-| **Mật độ văn bản mặc định** | `16.367` từ (V1) → **`3.699` từ (V2) = `-77.4%`**; giữ nguyên học thuật trong `<details>` & PDF | ✅ PASS |
-| **Liên kết nội bộ** | `24/24` đường dẫn duy nhất hợp lệ, **`0` lỗi 404** | ✅ PASS |
-| **Trùng ID / Nhãn input / `rel`** | `0` duplicate ID (kể cả sau zoom modal Poster Bài 5), `0` input thiếu nhãn | ✅ PASS |
-| **Tương phản WCAG AA (Dark)** | **`9/9` trang `lowD = []`** (tất cả phần tử kiểm tra `>= 4.5:1`) | ✅ PASS |
-| **Tương phản WCAG AA (Light)** | **`9/9` trang `lowL = []`** (đã xác minh riêng `bai-4.html` sau khi chuyển theme ổn định: `6.17–13.41:1`) | ✅ PASS |
-| **Responsive Desktop/Tablet** | `1920×1200`, `1920×1080`, `1440×900`, `1366×768`, `768×1024`: **`0 px` tràn ngang**, `navWrap: []` | ✅ PASS |
-| **Responsive Mobile chính xác** | `390×844` (`sw=390`), `360×800` (`sw=360`): **`0 px` tràn ngang**, menu mobile mở gọn | ✅ PASS |
-| **Command Palette (`⌘K`)** | Mở modal, gõ `"prompt"` lọc chính xác còn `1` mục, đóng bằng `Escape` | ✅ PASS |
-| **Bài 1 — File Explorer** | Tua sang Bước `07` cập nhật đúng breadcrumb `TaiLieu`, caption `.txt..rar`, đồng bộ highlight cây trái; builder lọc ký tự cấm & dấu chấm thừa | ✅ PASS |
-| **Bài 2 — Research Lab** | Chip `filetype:pdf` ghép đúng vào truy vấn; bộ lọc `issue=6`, `verified=2` chính xác | ✅ PASS |
-| **Bài 3 — AI Prompt Playground** | Chuyển tác vụ `t2`, chế độ `So sánh 3 cột` (`3` cột), replay mô phỏng & giải mã `S-C-A-L-E` OK | ✅ PASS |
-| **Bài 4 — Workspace** | Mở/đóng modal Kanban `review` OK; tab `Timeline 7 ngày`, `Luồng 4 công cụ` (SVG động) & `Minh chứng Nhóm 19` OK | ✅ PASS |
-| **Bài 5 — Creative Studio** | Zoom Poster `0` trùng ID; chuyển `3A/3B` & `V1/V2` OK | ✅ PASS |
-| **Bài 6 — Wizard & Mini Quiz** | Chọn `exam` → trả `"KHÔNG ĐƯỢC PHÉP — GIAN LẬN HỌC THUẬT"`; chọn đáp án Q1 → `"Điểm: 1 / 5 (1/5 câu)"` | ✅ PASS |
-| **Backup gốc, V1 & Rollback** | Cả 2 thư mục backup còn nguyên; tag `backup-pre-upgrade-20261229-225356` & `checkpoint-v1-20261229-232211` đúng; `rollback.sh --target original|v1` dry-run OK; **SHA-256 `2.docx`–`6.pdf` khớp 100%** | ✅ PASS |
-| **PDF A4 độc lập** | `docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf`: `9` trang A4 (`596×842 pts`), `3.509.430 bytes`, giữ nguyên vẹn từ V1 | ✅ PASS |
+| **Tương phản WCAG AA (Dark — Midnight Aurora)** | **`9/9` trang `lowD = []`** (`>= 4.5:1`) | ✅ PASS |
+| **Tương phản WCAG AA (Light — Digital Blue)** | **`9/9` trang `lowL = []`** (đã nâng active nav `index.html` từ `4.33` → **`5.61:1`**) | ✅ PASS |
+| **Responsive 6 kích thước bắt buộc** | `1920×1080`, `1920×1200`, `1366×768`, `768×1024`, `390×844`, `360×800`: **`0 px` tràn ngang** | ✅ PASS |
+| **Duplicate ID / Input nhãn** | `0` duplicate ID (kể cả sau zoom modal Poster Bài 5), `0` input thiếu nhãn | ✅ PASS |
+| **Liên kết nội bộ & PDF** | `27/27` tệp cục bộ tồn tại & hợp lệ *(1 cảnh báo regex `Tự thuật 4.docx` chỉ là `data-src` chữ mô tả modal Kanban, không phải URL)* | ✅ PASS |
+| **Liên kết bên ngoài** | Chi tiết tại [LINK-AUDIT.md](LINK-AUDIT.md): `5` hoạt động (`HTTP 200`), `3` Drive/Docs lỗi `HTTP 404`, `1` domain sai (`phuoc-partners.com`) đã đính chính | ✅ PASS |
+| **PDF Viewer modal** | Mở tạo `iframe.pdf-frame` hợp lệ (`pdfModalOpen: true`), đóng `Escape` tự dọn sạch (`pdfModalCleared: true`) | ✅ PASS |
+| **Bài 1 — File Explorer** | Tua bước `07` đồng bộ highlight cây trái (`07 · Menu Delete (.txt..rar)`), builder lọc ký tự cấm → `20261229_VNU1001_BT_HDTest_v1.0.pdf` | ✅ PASS |
+| **Bài 2 — Research Lab** | Bộ lọc `issue=6` chính xác; chip ghép truy vấn hoạt động | ✅ PASS |
+| **Bài 3 — AI Prompt Studio** | Chuyển tác vụ `t2` + `So sánh 3 cột` (`3` cột) + replay + giải mã `S-C-A-L-E` | ✅ PASS |
+| **Bài 4 — Collaboration** | Mở modal Kanban (`bai4_modal: true`), chuyển tab `Timeline 7 ngày` OK | ✅ PASS |
+| **Bài 5 — Creative Studio** | Zoom Poster `0` trùng ID, chuyển `3A/3B` OK | ✅ PASS |
+| **Bài 6 — Responsible AI** | Wizard dữ liệu nhạy cảm → `"Dừng lại — rủi ro dữ liệu"`; Quiz câu 1 → `"1/5 đúng"` | ✅ PASS |
+| **PDF Portfolio A4 (V3)** | `docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf`: **`9` trang A4** (`596×842 pts`), `3.412.564 bytes`, đủ `Trang 2 / 9` → `Trang 9 / 9` | ✅ PASS |
+| **3 Backup & SHA-256** | Original (`55` tệp), V1 (`153` tệp), V2 (`188` tệp) nguyên vẹn; dry-run cả 3 mốc OK; SHA-256 `2.docx`–`6.pdf` khớp 100% | ✅ PASS |
 | **Lighthouse** | Thiếu Chromium/Chrome/Lighthouse trong môi trường | ⛔ UNAVAILABLE |
 
 ## 2. Ảnh đã kiểm tra trực tiếp bằng mắt
 
-- **V2 Desktop/Mobile:** `v2_dark_index.png`, `v2_dark_index_bento.png`, `v2_light_index.png`, `v2_dark_projects_bai-2.png`, `v2_app_bai1_explorer.png`, `v2_app_bai3_playground.png`, `v2_app_bai3_compare.png`, `v2_light_projects_bai-3.png`, `v2_app_bai4_flow.png`, `v2_app_bai4_evidence.png`, `v2_app_bai5_infographic.png`, `v2_app_bai6_wizard.png`, `v2_app_bai6_quiz.png`, `v2_dark_tong-ket.png`, `v2_mobile_360x800.png`.
-- **Đối chiếu V1 vs V2:** [v1-vs-v2-home.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/docs/comparisons/v1-vs-v2-home.jpg), [v1-vs-v2-bai3.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/docs/comparisons/v1-vs-v2-bai3.jpg), [v1-vs-v2-bai1.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/docs/comparisons/v1-vs-v2-bai1.jpg).
+`v3_dark_index.png`, `v3_dark_index_projects.png`, `v3_light_index.png`, `v3_light_index_projects.png`, `v3_dark_projects_bai-1.png`, `v3_dark_projects_bai-3.png`, `v3_light_projects_bai-3.png`, `v3_dark_projects_bai-4.png`, `v3_dark_projects_bai-5.png`, `v3_dark_projects_bai-6.png`, `v3_dark_tong-ket.png`, `v3_dark_tai-lieu.png`, `v3_mobile_360x800.png`, PDF `page-1.png` & `page-2.png`, [v1-v2-v3-home.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/docs/comparisons/v1-v2-v3-home.jpg).
 
 ## 3. Hạn chế còn tồn tại
 
-- Chưa chạy Lighthouse chính thức và chưa kiểm trên Safari/iOS hoặc điện thoại thật của giảng viên.
-- Trong bài kiểm thử tự động, ảnh chụp lúc mới bấm chuyển tab `So sánh 3 cột` (`bai-3`) hoặc `Luồng 4 công cụ` (`bai-4`) do độ trễ `transition: 0.18s` nên khung hình chụp hơi sớm giữa hiệu ứng mờ (trạng thái thực tế sau `0.25s` hoạt động bình thường).
-- Các báo cáo gốc có khoảng trống minh chứng (xem [MISSING-EVIDENCE.md](file:///home/hai/portfolio-nguyen-duy-cuong/MISSING-EVIDENCE.md)).
+- Chưa chạy Lighthouse chính thức và chưa kiểm thử trên Safari/iOS hoặc điện thoại thật của giảng viên.
+- 3 liên kết Drive/Docs Bài 4 trả `HTTP 404` và một số thiếu sót minh chứng trong tài liệu gốc được liệt kê đầy đủ tại [MISSING-EVIDENCE.md](MISSING-EVIDENCE.md).

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO="/home/hai/portfolio-nguyen-duy-cuong"
-TARGET="v1"
+TARGET="v2"
 CONFIRM="false"
 
 while [[ $# -gt 0 ]]; do
@@ -16,8 +16,7 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     -h|--help)
-      echo "Su dung: bash rollback.sh [--target v1|original] [--confirm-restore]"
-      echo "Mac dinh chi chay dry-run (khong thay doi tep nao)."
+      echo "Su dung: bash rollback.sh [--target v2|v1|original] [--confirm-restore]"
       exit 0
       ;;
     *)
@@ -38,18 +37,19 @@ case "$TARGET" in
     EXPECTED_HEAD="53b5c39c3145fa74332e4d4f178d25a2aa239f17"
     TAG_NAME="checkpoint-v1-20261229-232211"
     ;;
+  v2)
+    BACKUP="/home/hai/portfolio-nguyen-duy-cuong-backup-v2-20261229-234426"
+    EXPECTED_HEAD="cc2d033c25738b6042c81504a85ab9c3e03e7798"
+    TAG_NAME="checkpoint-v2-20261229-234426"
+    ;;
   *)
-    echo "LOI: --target phai la 'v1' hoac 'original' (nhan duoc: $TARGET)" >&2
+    echo "LOI: --target phai la 'v2', 'v1' hoac 'original'" >&2
     exit 1
     ;;
 esac
 
-if [[ ! -d "$REPO" || "$REPO" == "/" ]]; then
-  echo "LOI: Duong dan repository khong hop le: $REPO" >&2
-  exit 1
-fi
-if [[ ! -d "$BACKUP" || ! -r "$BACKUP" ]]; then
-  echo "LOI: Khong tim thay hoac khong doc duoc backup: $BACKUP" >&2
+if [[ ! -d "$REPO" || "$REPO" == "/" || ! -d "$BACKUP" || ! -r "$BACKUP" ]]; then
+  echo "LOI: Duong dan khong hop le hoac khong doc duoc backup: $BACKUP" >&2
   exit 1
 fi
 
@@ -68,30 +68,21 @@ echo "So tep trong backup : $FILE_COUNT"
 echo "Dung luong backup   : $SIZE_HR"
 echo
 
-if [[ "$ACTUAL_HEAD" != "$EXPECTED_HEAD" ]]; then
-  echo "CANH BAO: HEAD backup khac ky vong! Huy thao tac." >&2
-  exit 2
-fi
+[[ "$ACTUAL_HEAD" == "$EXPECTED_HEAD" ]] || { echo "CANH BAO: HEAD khac ky vong!" >&2; exit 2; }
 
 if [[ "$CONFIRM" != "true" ]]; then
   echo "[DRY-RUN] Khong co thay doi nao duoc thuc hien."
-  echo "Neu chay voi --target $TARGET --confirm-restore, script se:"
-  echo "  1. Doi ten $REPO -> $SAVED_CUR (bao toan ban hien tai, khong xoa)."
-  echo "  2. Sao chep nguyen trang tu $BACKUP/ -> $REPO/ bang rsync -aHAX --numeric-ids."
-  echo "  3. Xac minh so tep va HEAD sau khoi phuc."
-  echo "  4. Khong tu dong git push hay thay doi remote."
+  echo "Neu chay voi --target $TARGET --confirm-restore:"
+  echo "  1. Doi ten $REPO -> $SAVED_CUR"
+  echo "  2. Khoi phuc tu $BACKUP/ bang rsync -aHAX --numeric-ids"
+  echo "  3. Xac minh so tep va Git HEAD (khong tu dong push)."
   exit 0
 fi
 
 mv "$REPO" "$SAVED_CUR"
 mkdir -p "$REPO"
 rsync -aHAX --numeric-ids "$BACKUP/" "$REPO/"
-
-RESTORED_COUNT="$(find "$REPO" -type f | wc -l)"
-RESTORED_HEAD="$(git -C "$REPO" rev-parse HEAD)"
-
 echo "=== HOAN TAT KHOI PHUC ($TARGET) ==="
-echo "Ban truoc rollback da luu tai: $SAVED_CUR"
-echo "So tep khoi phuc: $RESTORED_COUNT / $FILE_COUNT"
-echo "Git HEAD sau khoi phuc: $RESTORED_HEAD"
-echo "Khong thuc hien git push. Hay kiem tra truoc khi thao tac remote."
+echo "Ban truoc rollback: $SAVED_CUR"
+echo "So tep: $(find "$REPO" -type f | wc -l) / $FILE_COUNT"
+echo "Git HEAD: $(git -C "$REPO" rev-parse HEAD)"

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>01 · Interactive File Explorer — Nguyễn Duy Cường</title>
-  <meta name="description" content="Trải nghiệm mô phỏng File Explorer với 10 ảnh thực hành gốc thư mục 1/, cây thư mục 3 cấp ISO 8601 và công cụ tạo tên tệp trực tiếp." />
+  <title>Bài 1 · Digital Organization — Nguyễn Duy Cường</title>
+  <meta name="description" content="10 ảnh thực hành Windows File Explorer gốc (17/10/2026), cây thư mục tương tác và công cụ tạo tên tệp ISO 8601." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -17,238 +17,170 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-mark">NDC</span><span class="brand-text"><strong>Nguyễn Duy Cường</strong><span>25063062 · QHL4</span></span></a>
-      <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="../index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="bai-1.html" class="nav-link" aria-current="page">01 Explorer</a></li>
-          <li><a href="bai-2.html" class="nav-link">02 Research</a></li>
-          <li><a href="bai-3.html" class="nav-link">03 Prompts</a></li>
-          <li><a href="bai-4.html" class="nav-link">04 Workspace</a></li>
-          <li><a href="bai-5.html" class="nav-link">05 Studio</a></li>
-          <li><a href="bai-6.html" class="nav-link">06 Ethics</a></li>
+          <li><a href="bai-1.html" class="nav-link" aria-current="page">Bài 1</a></li>
+          <li><a href="bai-2.html" class="nav-link">Bài 2</a></li>
+          <li><a href="bai-3.html" class="nav-link">Bài 3</a></li>
+          <li><a href="bai-4.html" class="nav-link">Bài 4</a></li>
+          <li><a href="bai-5.html" class="nav-link">Bài 5</a></li>
+          <li><a href="bai-6.html" class="nav-link">Bài 6</a></li>
           <li><a href="../tong-ket.html" class="nav-link">Tổng kết</a></li>
-          <li><a href="../tai-lieu.html" class="nav-link">PDF</a></li>
+          <li><a href="../tai-lieu.html" class="nav-link">Tài liệu</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="cmd-trigger js-open-cmd" aria-label="Mở tìm nhanh"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="cmd-label">Tìm</span><span class="cmd-kbd">⌘K</span></button>
         <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
-        <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF A4</span></a>
+        <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-pdf-title="Portfolio PDF A4 (9 trang)"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF A4</span></a>
         <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="lab-hero" style="--proj-glow: rgba(56,189,248,0.28);">
-      <div class="lab-hero-box" data-reveal>
+    <section class="page-head" data-reveal>
+      <div class="crumbs"><a href="../index.html">Trang chủ</a> / Dự án 01</div>
+      <div class="page-head-row">
         <div>
-          <span class="eyebrow">Bài tập 01 · Interactive File Explorer</span>
-          <h1>Quản lý tệp &amp; Cây thư mục</h1>
-          <p class="lab-lead">Duyệt trực tiếp <strong>10 ảnh chụp Windows File Explorer gốc (17/10/2026)</strong>, đối chiếu cây thực tế với chuẩn ISO 8601 toàn khóa và tự tạo tên tệp ngay bên dưới.</p>
-          <div class="lab-meta-pills">
-            <span class="chip chip-ok">Minh chứng thật · 1/</span>
-            <span class="chip">12:53 – 13:03</span>
-            <span class="chip chip-warn">Bài học .txt. &amp; 0 KB</span>
-          </div>
+          <span class="eyebrow">Bài 1 · Digital Organization</span>
+          <h1>Quản lý tệp tin &amp; thư mục</h1>
+          <p class="page-lead">Thực hành vòng đời tệp qua 10 ảnh Windows File Explorer gốc (17/10/2026) và chuẩn hóa đặt tên theo ISO 8601.</p>
         </div>
-        <div class="lab-score-pill"><small>Rubric Tiêu chí 2</small><strong>1.0 điểm</strong></div>
+        <span class="tag tag-ok">10 ảnh minh chứng thật</span>
+      </div>
+
+      <div class="five-strip">
+        <div class="five-cell"><small>Đã làm gì</small><strong>Tạo, đổi tên, di chuyển, xóa &amp; khôi phục tệp</strong></div>
+        <div class="five-cell"><small>Công cụ</small><strong>Windows File Explorer · Recycle Bin</strong></div>
+        <div class="five-cell"><small>Sản phẩm</small><strong>10 ảnh gốc + Quy chuẩn ISO 8601</strong></div>
+        <div class="five-cell"><small>Kỹ năng</small><strong>Phân cấp, đặt tên &amp; sao lưu 3-2-1</strong></div>
+        <div class="five-cell"><small>Minh chứng</small><strong>Thư mục <code>1/</code> (12:53–13:03)</strong></div>
       </div>
     </section>
 
-    <div class="lab-main">
-      <!-- SIMULATED FILE EXPLORER -->
-      <section class="lab-section" data-reveal>
-        <div class="lab-sec-head">
-          <h2><span class="idx">01</span>Mô phỏng trình quản lý tệp</h2>
-          <div class="seg-bar" style="margin:0;">
-            <button type="button" class="seg-btn active" data-tree-mode="real">Thực tế (17/10)</button>
-            <button type="button" class="seg-btn" data-tree-mode="proposed">Đề xuất 3 cấp</button>
+    <section class="sub-sec" data-reveal>
+      <div class="sub-head">
+        <h2>Trình duyệt minh chứng thực tế</h2>
+        <div class="seg">
+          <button type="button" class="seg-btn active" data-tree-mode="real">Thực tế (17/10)</button>
+          <button type="button" class="seg-btn" data-tree-mode="proposed">Đề xuất 3 cấp</button>
+        </div>
+      </div>
+      <div class="explorer">
+        <div class="explorer-top">
+          <div class="crumb-bar" id="explorerCrumb">D:\</div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-surface btn-sm" id="stepPrev" aria-label="Ảnh trước">←</button>
+            <button type="button" class="btn btn-surface btn-sm" id="stepNext" aria-label="Ảnh sau">→</button>
           </div>
         </div>
-
-        <div class="explorer-shell">
-          <div class="win-bar">
-            <div class="mini-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="win-crumb" id="explorerCrumb">D:\</div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-glass btn-sm" id="stepPrev" aria-label="Ảnh trước">←</button>
-              <button type="button" class="btn btn-glass btn-sm" id="stepNext" aria-label="Ảnh sau">→</button>
+        <div class="explorer-grid">
+          <aside class="explorer-tree" aria-label="Cây thư mục">
+            <div id="treeReal">
+              <ul class="tree-ul root">
+                <li class="tree-node">
+                  <button type="button" class="tree-btn tree-folder" aria-expanded="true">▾ D:\ThucHanh_NguyenDuyCuong</button>
+                  <ul class="tree-ul">
+                    <li><button type="button" class="tree-btn active" data-jump-step="1">01 · Tạo thư mục</button></li>
+                    <li><button type="button" class="tree-btn" data-jump-step="2">02 · GhiChuQuanTrong.txt.</button></li>
+                    <li><button type="button" class="tree-btn" data-jump-step="3">03 · Đổi tên GhiChu.txt.</button></li>
+                    <li class="tree-node">
+                      <button type="button" class="tree-btn tree-folder" aria-expanded="true">▾ TaiLieu\</button>
+                      <ul class="tree-ul">
+                        <li><button type="button" class="tree-btn" data-jump-step="4">04 · Tạo TaiLieu</button></li>
+                        <li><button type="button" class="tree-btn" data-jump-step="5">05 · Danh sách 3 mục</button></li>
+                        <li><button type="button" class="tree-btn" data-jump-step="6">06 · Di chuyển tệp</button></li>
+                        <li><button type="button" class="tree-btn" data-jump-step="7">07 · Menu Delete (.txt..rar)</button></li>
+                        <li><button type="button" class="tree-btn" data-jump-step="8">08 · Xóa vĩnh viễn</button></li>
+                      </ul>
+                    </li>
+                    <li class="tree-node">
+                      <button type="button" class="tree-btn tree-folder" aria-expanded="true">▾ Recycle Bin</button>
+                      <ul class="tree-ul">
+                        <li><button type="button" class="tree-btn" data-jump-step="9">09 · Properties &amp; Restore</button></li>
+                        <li><button type="button" class="tree-btn" data-jump-step="10">10 · Khôi phục OK</button></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
             </div>
-          </div>
-
-          <div class="explorer-body">
-            <aside class="explorer-side" aria-label="Cây thư mục">
-              <!-- REAL TREE -->
-              <div id="treeReal">
-                <ul class="tree-ul root">
-                  <li class="tree-node">
-                    <button type="button" class="tree-btn tree-folder" aria-expanded="true"><span class="chev">▾</span><strong>D:\ThucHanh_NguyenDuyCuong</strong></button>
-                    <ul class="tree-ul">
-                      <li><button type="button" class="tree-btn active" data-jump-step="1"><span>📁</span>01 · Tạo thư mục</button></li>
-                      <li><button type="button" class="tree-btn" data-jump-step="2"><span>📄</span>02 · GhiChuQuanTrong.txt.</button></li>
-                      <li><button type="button" class="tree-btn" data-jump-step="3"><span>✏️</span>03 · Đổi tên GhiChu.txt.</button></li>
-                      <li class="tree-node">
-                        <button type="button" class="tree-btn tree-folder" aria-expanded="true"><span class="chev">▾</span>TaiLieu\</button>
-                        <ul class="tree-ul">
-                          <li><button type="button" class="tree-btn" data-jump-step="4"><span>📁</span>04 · Tạo thư mục con</button></li>
-                          <li><button type="button" class="tree-btn" data-jump-step="5"><span>📋</span>05 · Danh sách 3 mục</button></li>
-                          <li><button type="button" class="tree-btn" data-jump-step="6"><span>↪️</span>06 · Di chuyển vào TaiLieu</button></li>
-                          <li><button type="button" class="tree-btn" data-jump-step="7"><span>⚠️</span>07 · Menu Delete (.txt..rar)</button></li>
-                          <li><button type="button" class="tree-btn" data-jump-step="8"><span>🗑️</span>08 · Xóa vĩnh viễn</button></li>
-                        </ul>
-                      </li>
-                      <li class="tree-node">
-                        <button type="button" class="tree-btn tree-folder" aria-expanded="true"><span class="chev">▾</span>Recycle Bin</button>
-                        <ul class="tree-ul">
-                          <li><button type="button" class="tree-btn" data-jump-step="9"><span>🔍</span>09 · Properties &amp; Restore</button></li>
-                          <li><button type="button" class="tree-btn" data-jump-step="10"><span>✅</span>10 · Khôi phục thành công</button></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
+            <div id="treeProposed" style="display:none;">
+              <ul class="tree-ul root">
+                <li class="tree-node">
+                  <button type="button" class="tree-btn tree-folder" aria-expanded="true">▾ D:\DaiHoc_LuatKinhDoanh</button>
+                  <ul class="tree-ul">
+                    <li><span class="tree-btn">00_HoSoCaNhan\</span></li>
+                    <li><span class="tree-btn">01_MonHoc_2026_HK1\VNU1001\</span></li>
+                    <li><span class="tree-btn">02_VanBanPhapLuat_Goc\</span></li>
+                    <li><span class="tree-btn">03_DuAn_MootCourt_NghienCuu\</span></li>
+                    <li><span class="tree-btn">04_PhatTrienBanThan_Gym\</span></li>
+                    <li><span class="tree-btn">99_LuuTru_Archive\</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </aside>
+          <div class="explorer-stage">
+            <div class="stage-frame">
+              <img id="shotImg" src="../assets/bai1/step-01-tao-thu-muc.webp" width="960" height="510" alt="Bước 1 tạo thư mục" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Bước 1" />
+              <div class="stage-cap">
+                <span id="shotCap"><strong>Bước 1 · 12:53 PM:</strong> Tạo <code>D:\ThucHanh_NguyenDuyCuong</code>.</span>
+                <button type="button" class="btn btn-surface btn-sm" id="shotZoomBtn" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Bước 1">Phóng to</button>
               </div>
-
-              <!-- PROPOSED TREE (HIDDEN INITIALLY) -->
-              <div id="treeProposed" style="display:none;">
-                <p style="font-size:0.74rem; color:var(--cyan); margin:0 0 8px; font-family:var(--font-mono);">Bản đề xuất tái hiện (8a0f87f8)</p>
-                <ul class="tree-ul root">
-                  <li class="tree-node">
-                    <button type="button" class="tree-btn tree-folder" aria-expanded="true"><span class="chev">▾</span><strong>D:\DaiHoc_LuatKinhDoanh</strong></button>
-                    <ul class="tree-ul">
-                      <li><span class="tree-btn">00_HoSoCaNhan\</span></li>
-                      <li class="tree-node">
-                        <button type="button" class="tree-btn tree-folder" aria-expanded="true"><span class="chev">▾</span>01_MonHoc_2026_HK1\</button>
-                        <ul class="tree-ul">
-                          <li><span class="tree-btn">VNU1001_CNS_AI\</span></li>
-                        </ul>
-                      </li>
-                      <li class="tree-node collapsed">
-                        <button type="button" class="tree-btn tree-folder" aria-expanded="false"><span class="chev">▾</span>02_VanBanPhapLuat_Goc\</button>
-                        <ul class="tree-ul">
-                          <li><span class="tree-btn">20151124_VBPL_BLDS.pdf</span></li>
-                          <li><span class="tree-btn">20191120_VBPL_BLLD.pdf</span></li>
-                          <li><span class="tree-btn">20250626_VBPL_BVDLCN_91.pdf</span></li>
-                          <li><span class="tree-btn">20251210_VBPL_AI_134.pdf</span></li>
-                        </ul>
-                      </li>
-                      <li><span class="tree-btn">03_DuAn_MootCourt_NghienCuu\</span></li>
-                      <li><span class="tree-btn">04_PhatTrienBanThan_Gym\</span></li>
-                      <li><span class="tree-btn">99_LuuTru_Archive\</span></li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </aside>
-
-            <div class="explorer-preview">
-              <div class="shot-stage">
-                <img id="shotImg" src="../assets/bai1/step-01-tao-thu-muc.webp" width="960" height="510" alt="Bước 1 tạo thư mục gốc" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Bước 1" data-caption="Ảnh thực hành gốc đã làm mờ thư mục riêng." />
-                <div class="shot-cap">
-                  <span id="shotCap"><strong>Bước 1 · 12:53 PM:</strong> Tạo <code>D:\ThucHanh_NguyenDuyCuong</code>.</span>
-                  <button type="button" class="btn btn-glass btn-sm" id="shotZoomBtn" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Bước 1" data-caption="">Phóng to</button>
-                </div>
-              </div>
-              <div class="filmstrip" role="group" aria-label="Chọn nhanh 10 ảnh thực hành">
-                <button type="button" class="film-btn active">01</button>
-                <button type="button" class="film-btn">02</button>
-                <button type="button" class="film-btn">03</button>
-                <button type="button" class="film-btn">04</button>
-                <button type="button" class="film-btn">05</button>
-                <button type="button" class="film-btn">06</button>
-                <button type="button" class="film-btn">07</button>
-                <button type="button" class="film-btn">08</button>
-                <button type="button" class="film-btn">09</button>
-                <button type="button" class="film-btn">10</button>
-              </div>
+            </div>
+            <div class="filmstrip" role="group" aria-label="Chọn ảnh 01 tới 10">
+              <button type="button" class="film-btn active">01</button><button type="button" class="film-btn">02</button><button type="button" class="film-btn">03</button><button type="button" class="film-btn">04</button><button type="button" class="film-btn">05</button>
+              <button type="button" class="film-btn">06</button><button type="button" class="film-btn">07</button><button type="button" class="film-btn">08</button><button type="button" class="film-btn">09</button><button type="button" class="film-btn">10</button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- LIVE FILENAME BUILDER -->
-      <section class="lab-section" data-reveal>
-        <div class="lab-sec-head">
-          <h2><span class="idx">02</span>Công cụ tạo tên tệp ISO 8601</h2>
-          <span class="chip chip-cyan">Tự lọc ký tự cấm Windows</span>
+    <section class="sub-sec" data-reveal>
+      <div class="sub-head"><h2>Công cụ tạo tên tệp ISO 8601</h2></div>
+      <div class="card-clean">
+        <div class="builder-grid">
+          <div class="field"><label for="fnDate">Ngày</label><input type="date" id="fnDate" value="2026-12-29" /></div>
+          <div class="field"><label for="fnCourse">Mã môn / Nhóm</label><select id="fnCourse"><option value="VNU1001">VNU1001</option><option value="VBPL">VBPL</option><option value="BLDS">BLDS</option><option value="LTM">LTM</option></select></div>
+          <div class="field"><label for="fnType">Loại</label><select id="fnType"><option value="BT">BT</option><option value="DA">DA</option><option value="TL">TL</option><option value="HD">HD</option></select></div>
+          <div class="field"><label for="fnTopic">Nội dung ngắn</label><input type="text" id="fnTopic" value="Hợp đồng thương mại" /></div>
+          <div class="field"><label for="fnVersion">Phiên bản</label><select id="fnVersion"><option value="v0.1">v0.1</option><option value="v1.0" selected>v1.0</option><option value="FINAL">FINAL</option></select></div>
+          <div class="field"><label for="fnExt">Định dạng</label><select id="fnExt"><option value="pdf">.pdf</option><option value="docx">.docx</option><option value="xlsx">.xlsx</option><option value="txt">.txt</option></select></div>
         </div>
-        <div class="builder-dock">
-          <div class="builder-grid">
-            <div class="field"><label for="fnDate">Ngày</label><input type="date" id="fnDate" value="2026-12-29" /></div>
-            <div class="field"><label for="fnCourse">Mã môn / Nhóm</label><select id="fnCourse"><option value="VNU1001">VNU1001 (CNS &amp; AI)</option><option value="VBPL">VBPL (Pháp luật)</option><option value="BLDS">BLDS (Dân sự)</option><option value="LTM">LTM (Thương mại)</option><option value="HS">HS (Hồ sơ)</option></select></div>
-            <div class="field"><label for="fnType">Loại tệp</label><select id="fnType"><option value="BT">BT (Bài tập)</option><option value="DA">DA (Dự án)</option><option value="TL">TL (Tài liệu)</option><option value="HD">HD (Hợp đồng)</option></select></div>
-            <div class="field"><label for="fnTopic">Nội dung (hỗ trợ tiếng Việt)</label><input type="text" id="fnTopic" value="Hợp đồng thương mại" /></div>
-            <div class="field"><label for="fnVersion">Phiên bản</label><select id="fnVersion"><option value="v0.1">v0.1</option><option value="v1.0" selected>v1.0</option><option value="v2.0">v2.0</option><option value="FINAL">FINAL</option></select></div>
-            <div class="field"><label for="fnExt">Định dạng</label><select id="fnExt"><option value="pdf">.pdf</option><option value="docx">.docx</option><option value="xlsx">.xlsx</option><option value="txt">.txt</option></select></div>
-          </div>
-          <div class="builder-out">
-            <code id="fnResult">20261229_VNU1001_BT_HopDongThuongMai_v1.0.pdf</code>
-            <button type="button" class="btn btn-primary btn-sm" id="fnCopy">Sao chép tên tệp</button>
-          </div>
-          <div class="builder-warn" id="fnMsg" aria-live="polite"></div>
+        <div class="out-bar">
+          <code id="fnResult">20261229_VNU1001_BT_HopDongThuongMai_v1.0.pdf</code>
+          <button type="button" class="btn btn-primary btn-sm" id="fnCopy">Sao chép</button>
         </div>
-      </section>
+        <p id="fnMsg" aria-live="polite" style="font-size:0.8rem; color:var(--warn); margin:8px 0 0;"></p>
+      </div>
+    </section>
 
-      <!-- VISUAL KEY INSIGHTS -->
-      <section class="lab-section" data-reveal>
-        <div class="grid-3">
-          <div class="panel-card spotlight">
-            <span class="chip chip-warn">Bài học Bước 7</span>
-            <h3 style="margin:10px 0 6px;">Dấu chấm thừa <code>.txt.</code></h3>
-            <p style="font-size:0.86rem; color:var(--ink-muted);">Menu WinRAR hiển thị <code>.txt..rar</code> → luôn bật <em>View → File name extensions</em>.</p>
-          </div>
-          <div class="panel-card spotlight">
-            <span class="chip chip-info">Thực tế ảnh gốc</span>
-            <h3 style="margin:10px 0 6px;">Tệp rỗng <code>0 KB</code></h3>
-            <p style="font-size:0.86rem; color:var(--ink-muted);">2 tệp thực hành đều 0 bytes để test vòng đời; không bịa số giây tiết kiệm.</p>
-          </div>
-          <div class="panel-card spotlight">
-            <span class="chip chip-ok">Nguyên tắc 3-2-1</span>
-            <h3 style="margin:10px 0 6px;">Sao lưu đề xuất</h3>
-            <p style="font-size:0.86rem; color:var(--ink-muted);">3 bản sao · 2 phương tiện (SSD + ổ rời) · 1 bản đám mây ngoại vi.</p>
-          </div>
+    <section class="sub-sec" data-reveal>
+      <details class="deep-drawer">
+        <summary>Xem bài học kỹ thuật (.txt., 0 KB), quy tắc Đúng/Sai &amp; sao lưu 3-2-1</summary>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div><strong>Lỗi <code>.txt.</code> (Bước 7):</strong> WinRAR hiện <code>.txt..rar</code> → luôn bật <em>File name extensions</em>.</div>
+          <div><strong>Tệp <code>0 KB</code>:</strong> Hai tệp thực hành đều rỗng; không nêu số giây tiết kiệm chưa đo thực tế.</div>
+          <div><strong>Sao lưu 3-2-1:</strong> 3 bản sao · 2 phương tiện (SSD + ổ rời) · 1 bản đám mây.</div>
         </div>
+        <div class="grid-2">
+          <div class="notice ok" style="margin:0;"><strong>ĐÚNG:</strong> <code>20261120_VNU1001_BT_TieuDungXanh_v1.0.pdf</code></div>
+          <div class="notice danger" style="margin:0;"><strong>SAI:</strong> <code>GhiChuQuanTrong.txt.</code> · <code>bao cao final?.docx</code></div>
+        </div>
+      </details>
+    </section>
 
-        <details class="glass-disclosure">
-          <summary>Xem bảng quy chuẩn ISO 8601 &amp; Ví dụ Đúng / Sai chi tiết</summary>
-          <div class="table-wrap" style="margin-bottom:14px;">
-            <table>
-              <thead><tr><th>Thành phần</th><th>Ví dụ</th><th>Lợi ích cho SV Luật Kinh doanh</th></tr></thead>
-              <tbody>
-                <tr><td><code>YYYYMMDD</code></td><td><code>20261017</code></td><td>Sắp xếp đúng thứ tự thời gian giữa bản luật gốc &amp; sửa đổi.</td></tr>
-                <tr><td><code>MaMon/VB</code></td><td><code>VNU1001</code>, <code>VBPL</code></td><td>Lọc tức thì theo học phần hoặc văn bản pháp quy.</td></tr>
-                <tr><td><code>Loai</code></td><td><code>BT</code>, <code>DA</code>, <code>TL</code>, <code>HD</code></td><td>Tách đề bài, tài liệu gốc, hợp đồng &amp; bản nộp cuối.</td></tr>
-                <tr><td><code>NoiDung</code></td><td><code>HopDongThuongMai</code></td><td>Không dấu, <code>PascalCase</code>, tránh lỗi URL/LMS.</td></tr>
-                <tr><td><code>vX.Y</code></td><td><code>v1.0</code>, <code>FINAL</code></td><td>Kiểm soát phiên bản, không ghi đè nháp.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="grid-2">
-            <div class="panel-card" style="border-color:var(--ok-border);"><span class="chip chip-ok">ĐÚNG</span><p style="margin-top:8px; font-size:0.82rem;"><code>20261120_VNU1001_BT_TieuDungXanh_v1.0.pdf</code><br /><code>20251210_VBPL_LuatAI_134-2025-QH15.pdf</code></p></div>
-            <div class="panel-card" style="border-color:var(--danger-border);"><span class="chip chip-danger">SAI</span><p style="margin-top:8px; font-size:0.82rem;"><code>GhiChuQuanTrong.txt.</code><br /><code>bao cao final 2 (sua)?.docx</code></p></div>
-          </div>
-        </details>
-      </section>
-
-      <nav class="lab-pager" aria-label="Bài tập liền kề">
-        <a href="../index.html"><small>← Trang chủ</small><strong>Bento Portfolio</strong></a>
-        <a href="bai-2.html" class="next"><small>Tiếp theo →</small><strong>02 · Digital Research Lab</strong></a>
-      </nav>
-    </div>
+    <nav class="pager" aria-label="Chuyển dự án">
+      <a href="../index.html"><small>← Trang chủ</small><strong>Selected Projects</strong></a>
+      <a href="bai-2.html" class="next"><small>Tiếp theo →</small><strong>Bài 2 · Digital Research</strong></a>
+    </nav>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span>
-      <span><a href="../tai-lieu.html">Tài liệu gốc</a> · <a href="../tong-ket.html">Tổng kết</a></span>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="modal-dialog"><div class="modal-head"><strong id="lightboxTitle">Xem ảnh</strong><button type="button" class="btn btn-glass btn-sm js-close-modal">Đóng ×</button></div><div class="modal-body" id="lightboxBody"></div></div>
-  </div>
+  <footer class="site-footer"><div class="container foot-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../app.js"></script>
 </body>
