@@ -56,3 +56,19 @@ img {width:100%;display:block}
 .open td {padding:3mm;font-size:11pt}
 .open .step {padding:4mm 0}
 .narrow .cols {grid-template-columns: 34% 1fr}
+.route {display:flex;align-items:center;gap:3mm;border-block:1px solid var(--line);padding:4mm 0;justify-content:space-between;font-weight:600}
+.route span {color:var(--gold)}
+.snip {border-block:1px solid var(--line);padding-block:1.6mm}
+.bib .ref {font:10.5pt/1.36 "Noto Sans";padding:1.9mm 0}
+.bib a {overflow-wrap:anywhere}
+.compact td,.compact th {padding:1.7mm!important}
+.compact td:nth-child(1) {width:20%!important}
+.compact td:nth-child(2) {width:35%!important}
+.map {height:600px;display:grid;grid-template-rows:repeat(6,98px);align-items:center;position:relative;padding:4px 0 0 236px}
+.map svg {height:600px;position:absolute;top:0;left:0}
+.map section {font-size:10.8pt;line-height:1.36}
+.map section b {color:#795f38;font-weight:500;margin-right:2mm}
+.map h2{margin-bottom:1mm}
+article.tight:has(.snip) .snip {width:84%;margin:auto}
+article.tight:has(.snip) td {padding:1.45mm 2mm}
+article:has(.snip) figcaption {text-align:center}

@@ -5,7 +5,8 @@ const path=require("node:path");
 const {filenames}=require("./content.cjs");
 const root=process.argv[2] || "http://127.0.0.1:8763/portfolio-nguyen-duy-cuong/";
 const url=file=>new URL(file,root).href;
-const pdfs=filenames.map(name=>url("docs/v6.3/"+name));
+const extra="Infographic-AI-co-trach-nhiem.pdf";
+const pdfs=filenames.concat(extra).map(name=>url("docs/v7.0/"+name));
 const pages=["index.html","tong-ket.html",...filenames.slice(1).map((_,i)=>"projects/bai-"+(i+1)+".html"),"tai-lieu.html"];
 (async()=>{
   const browser=await chromium.launch({channel:"chromium"});
@@ -24,17 +25,17 @@ const pages=["index.html","tong-ket.html",...filenames.slice(1).map((_,i)=>"proj
       }));
       assert(refs.length && refs.every(ref=>pdfs.includes(ref)),file+" "+refs);
       const n=Number(file.match(/bai-(\d)/)?.[1]||0);
-      if(file!=="tai-lieu.html") assert(refs.every(ref=>ref===pdfs[n]));
+      if(file!=="tai-lieu.html") assert(refs.every(ref=>ref===pdfs[n] || (n===6 && ref===pdfs[7])));
       console.log(file,refs.length);
     }
     const buttons=p.locator(".archive [data-pdf]");
     assert.equal(await buttons.count(),7);
     async function download(locator,i){
       const [dl]=await Promise.all([p.waitForEvent("download"),locator.click()]);
-      assert.equal(dl.suggestedFilename(),filenames[i]);
-      assert(fs.readFileSync(await dl.path()).equals(fs.readFileSync(path.join(__dirname,"../docs/v6.3",filenames[i]))));
+      assert.equal(dl.suggestedFilename(),filenames.concat(extra)[i]);
+      assert(fs.readFileSync(await dl.path()).equals(fs.readFileSync(path.join(__dirname,"../docs/v7.0",filenames.concat(extra)[i]))));
     }
-    for(const [i,dest] of pdfs.entries()){
+    for(const [i,dest] of pdfs.slice(0,7).entries()){
       const [r]=await Promise.all([p.waitForResponse(res=>res.url()===dest),buttons.nth(i).click()]);
       assert.equal(r.status(),200);
       assert.match(r.headers()["content-type"],/application\/pdf/);
@@ -50,6 +51,8 @@ const pages=["index.html","tong-ket.html",...filenames.slice(1).map((_,i)=>"proj
       await download(p.locator(".archive [download]").nth(i),i);
       console.log("viewer + 2 downloads OK",dest);
     }
+    await p.goto(url("projects/bai-6.html"));
+    await download(p.locator("a[download][href*=Infographic]"),7);
     assert.deepEqual(errors,[]);
   } finally {await browser.close()}
 })();
