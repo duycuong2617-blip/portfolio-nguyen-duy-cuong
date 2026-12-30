@@ -9,7 +9,6 @@
   const hasGSAP = typeof window.gsap !== "undefined";
   const hasST = typeof window.ScrollTrigger !== "undefined";
   if (hasGSAP && hasST) window.gsap.registerPlugin(window.ScrollTrigger);
-  if (!reduced && hasGSAP) document.documentElement.classList.add("v6-anim");
 
   /* ---------- Toast & Clipboard ---------- */
   let tTimer = null;
@@ -92,7 +91,7 @@
       if (!target) return;
       e.preventDefault();
       if (lenis) lenis.scrollTo(target, { offset: -72, duration: 1.1 });
-      else target.scrollIntoView({ behavior: "smooth" });
+      else target.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
     });
   });
 
@@ -128,6 +127,7 @@
     };
     // Position cleanly after layout/fonts
     requestAnimationFrame(() => movePill(activeLink, true));
+    document.fonts.ready.then(() => movePill(activeLink, true));
     window.addEventListener("resize", () => movePill(activeLink, true));
     navList.querySelectorAll(".nav-link").forEach((lnk) => {
       lnk.addEventListener("mouseenter", () => movePill(lnk, false));
@@ -345,8 +345,14 @@
         .from(".hero-float", { opacity: 0, scale: 0.85, y: 14, duration: 0.52, stagger: 0.08 }, "-=0.42");
     } else if (document.querySelectorAll(".cs-hero .mask-line > span").length) {
       tl.from(".cs-kicker, .back-link", { opacity: 0, y: 12, duration: 0.45, stagger: 0.05 })
-        .from(".cs-hero .mask-line > span", { yPercent: 112, duration: 0.78 }, "-=0.25")
-        .from(".cs-visual, .cs-aside", { opacity: 0, y: 22, duration: 0.65, stagger: 0.1 }, "-=0.42");
+        .from(".cs-hero .mask-line > span", { yPercent: 112, duration: 0.78 }, "-=0.25");
+      const panels = document.querySelectorAll(".cs-visual, .cs-aside, .reflection aside");
+      if (panels.length) {
+        tl.from(panels, { opacity: 0, y: 22, duration: 0.65, stagger: 0.1 }, "-=0.42");
+      }
+      if (document.querySelector(".skills")) {
+        tl.from(".skills li", { opacity: 0, y: 18, duration: 0.5, stagger: 0.065 }, "-=0.55");
+      }
     }
 
     if (hasST) {
@@ -371,9 +377,9 @@
       }
       // Generic section scroll reveal
       window.gsap.utils.toArray('[data-gsap="fade"]').forEach((el) => {
-        window.gsap.to(el, {
-          opacity: 1, y: 0, duration: 0.72, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true }
+        window.gsap.from(el, {
+          opacity: 0, y: 26, duration: 0.72, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: el.matches(".roadmap") ? "top bottom" : "top 90%", once: true }
         });
       });
       // Journey list stagger
@@ -385,8 +391,6 @@
         });
       }
     }
-  } else {
-    document.querySelectorAll('[data-gsap="fade"]').forEach((el) => { el.style.opacity = "1"; el.style.transform = "none"; });
   }
 
   /* ---------- Gallery Grid / Index Toggle + Floating Preview Portal ---------- */
@@ -439,12 +443,16 @@
 
   /* ---------- Modals: Lightbox, Template Zoom, PDF Viewer ---------- */
   let lastFocus = null;
+  const pageRegions = document.querySelectorAll(".skip-link, header, main, footer");
   function modal(id, title) {
     let m = document.getElementById(id);
     if (!m) {
       m = document.createElement("div"); m.className = "modal-backdrop"; m.id = id;
+      m.inert = true;
+      m.setAttribute("aria-labelledby", id + "T");
       m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
       const dlg = document.createElement("div"); dlg.className = "modal-dialog";
+      dlg.setAttribute("data-lenis-prevent", "");
       const hd = document.createElement("div"); hd.className = "modal-head";
       const st = document.createElement("strong"); st.id = id + "T"; st.textContent = title;
       const acts = document.createElement("div"); acts.id = id + "A"; acts.style.cssText = "display:flex;gap:8px;align-items:center;";
@@ -458,12 +466,17 @@
   function openM(m) {
     lastFocus = document.activeElement;
     if (lenis) lenis.stop();
+    pageRegions.forEach((region) => { region.inert = true; });
+    m.inert = false;
+    m.querySelector(".modal-dialog").scrollTop = 0;
     m.classList.add("open");
     m.querySelector(".js-close")?.focus();
   }
   function closeAll() {
     document.querySelectorAll(".modal-backdrop.open").forEach((m) => {
       m.classList.remove("open");
+      m.inert = true;
+      pageRegions.forEach((region) => { region.inert = false; });
       if (m.id === "pdfModal") { const b = document.getElementById("pdfModalB"); if (b) b.textContent = ""; }
     });
     if (lenis) lenis.start();
@@ -552,6 +565,11 @@
     show(0, false);
   }
 
+  // Filters, prompt tabs and disclosures change the positions of later sections.
+  if (hasST && !reduced) {
+    new ResizeObserver(() => window.ScrollTrigger.refresh()).observe(document.querySelector("main"));
+  }
+
   /* ---------- Bài 2 — Source verification filter ---------- */
   const sBtns = document.querySelectorAll("[data-src-filter]");
   if (sBtns.length) {
@@ -581,7 +599,7 @@
           cp.addEventListener("click", () => copy(v.p, `Đã chép ${v.lbl}.`));
           hd.append(st, cp);
           const pre = document.createElement("pre"); pre.textContent = v.p;
-          const nt = document.createElement("p"); nt.style.cssText = "font-size:0.74rem;margin-top:8px;"; nt.textContent = v.n;
+          const nt = document.createElement("p"); nt.style.cssText = "font-size:0.8rem;margin-top:12px;"; nt.textContent = v.n;
           col.append(hd, pre, nt); diff.appendChild(col);
         });
         if (animate && hasGSAP && !reduced) {

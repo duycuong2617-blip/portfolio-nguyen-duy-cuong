@@ -91,6 +91,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 body {
+  isolation: isolate; /* Keep negative ambient layers above the body background. */
   margin: 0;
   font-family: var(--font-sans);
   font-size: 15px;
@@ -219,11 +220,9 @@ code {
 }
 
 /* Masked text reveal utility */
-.mask-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mask-line { display: block; overflow: hidden; padding-block: .16em; margin-block: -.16em; }
 .mask-line > span { display: inline-block; will-change: transform; }
 
-/* Safe fallback if JS fails */
-html.v6-anim [data-gsap="fade"] { opacity: 0; transform: translate3d(0, 26px, 0); }
 
 /* ==========================================================
    HEADER WITH SLIDING ANIMATED NAV INDICATOR
@@ -816,10 +815,11 @@ html.v6-anim [data-gsap="fade"] { opacity: 0; transform: translate3d(0, 26px, 0)
 .pv-box { padding: 16px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
 .pv-box pre, .pv-col pre { margin: 8px 0 0; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.56; color: var(--text); }
 .pv-box-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--primary); }
-.pv-diff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pv-diff { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 12px; }
 .pv-col { padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 0.78rem; }
-.pv-col.best { border-color: var(--primary); background: var(--bg-2); }
-.pv-col pre { font-size: 0.73rem; color: var(--text-2); }
+.pv-col.best { grid-area: 1 / 2 / 3 / 3; border-color: var(--primary); background: var(--bg-2); }
+.pv-col pre { font-size: .8rem; overflow-wrap: anywhere; }
+.pv-col p { padding-top: 10px; border-top: 1px solid var(--border); }
 
 /* Evidence Cards */
 .evidence-sec { margin-bottom: 36px; position: relative; z-index: 2; }
@@ -845,6 +845,76 @@ html.v6-anim [data-gsap="fade"] { opacity: 0; transform: translate3d(0, 26px, 0)
 .st-ok { color: var(--ok); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
 .st-warn { color: var(--warn); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
 .st-danger { color: var(--danger); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+
+/* Reflection — linked competencies and a continuous three-stage timeline */
+.reflection {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 44px;
+}
+.reflection aside { padding-left: 24px; border-left: 2px solid var(--primary); }
+.reflection h1 { font-size: clamp(3rem, 4.5vw, 4.4rem); }
+.skills, .roadmap ol {
+  list-style: none;
+  margin: 20px 0 48px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.skills { gap: 14px 24px; }
+.skills a {
+  display: block;
+  height: 100%;
+  position: relative;
+  padding: 18px 20px 22px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--surface) 70%, transparent));
+  color: var(--text-2);
+  transition: transform 240ms var(--ease), border-color 240ms;
+}
+.skills a::after { content: "↗"; position: absolute; right: 20px; top: 14px; font-size: 1.2rem; }
+.skills a:is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--grad-soft);
+}
+.skill-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font: 600 .82rem var(--font-mono);
+}
+.skill-index .ico { font-size: 1.45rem; color: var(--accent); stroke-width: 1.6; }
+.skills strong, .roadmap strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.18rem;
+  letter-spacing: -.025em;
+  margin: 10px 0 4px;
+}
+.roadmap ol { margin-top: 32px; background: var(--grad) top left / 100% 2px no-repeat; }
+.roadmap li { padding-right: 12%; color: var(--text-2); }
+.roadmap li::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px var(--surface-hi);
+}
+.roadmap li:last-child::before { background: var(--accent); }
+
+/* Archive and evidence */
+.archive .ev-card { grid-template-columns: 144px minmax(0, 1fr); gap: 22px; }
+.archive .ev-thumb { width: 144px; height: 90px; background: var(--grad-soft); color: var(--primary); }
+.archive strong { font-size: 1rem; }
+.archive small { margin: 5px 0 12px; font-size: .84rem; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); }
@@ -921,6 +991,7 @@ details.more-info[open] summary::after { content: "−"; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--border-soft); padding: 28px 0 36px; font-size: 0.83rem; color: var(--text-2); position: relative; z-index: 2; }
 .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.foot-row a { color: var(--text); font-weight: 500; }
 .foot-row a:hover { color: var(--primary); }
 
 /* Animated Modals (Lightbox & PDF Viewer) */
@@ -941,8 +1012,11 @@ details.more-info[open] summary::after { content: "−"; }
 }
 .modal-backdrop.open .modal-dialog { transform: translate3d(0, 0, 0) scale(1); }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 13px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.modal-head > div { flex-shrink: 0; }
+#pdfModal .modal-dialog { display: flex; flex-direction: column; height: 92vh; }
+#pdfModalB { flex: 1; min-height: 0; }
 .modal-body img { max-height: 74vh; margin: 0 auto; border-radius: 10px; }
-.pdf-frame { width: 100%; height: 76vh; border: 1px solid var(--border); border-radius: 10px; background: #FFF; }
+.pdf-frame { width: 100%; display: block; height: 100%; border: 1px solid var(--border); border-radius: 10px; background: #FFF; }
 
 .toast {
   position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(16px);
@@ -968,5 +1042,4 @@ details.more-info[open] summary::after { content: "−"; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .ambient-layer, .marquee-track, .cue-track::after, .status-dot, .grad-shimmer { animation: none !important; }
   #ambientCanvas, .cursor-aura, .page-curtain { display: none !important; }
-  html.v6-anim [data-gsap="fade"] { opacity: 1 !important; transform: none !important; }
 }
