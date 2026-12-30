@@ -62,6 +62,6 @@ Dùng sáu [ảnh đề và rubric](SOURCE-INVENTORY.md) do người dùng cung 
 
 ## Hồ sơ nhóm và Portfolio
 
-**07 · Cần xác nhận.** Giữ riêng ngoài Git. Cần nhóm xác nhận trưởng nhóm, danh sách và mã sinh viên, tác giả kịch bản, người quay và dựng, hạn từng việc, các buổi họp với giờ đầu và cuối, người vắng, nội dung trao đổi, quyết định, công cụ và prompt sản xuất, phản tư, phiếu đánh giá và chữ ký thật. Chỉ tính trung bình cột điểm đồng đội khi có đủ điểm thật. Không gộp tự chấm. Không dùng mốc video thay giờ họp.
+**07 · Cần xác nhận.** Giữ riêng ngoài Git. Sinh viên xác nhận 4.docx thuộc Nhóm 19. Trang 2 có năm việc, hạn cá nhân trong bảy ngày và ba giải pháp. Trang 3 bổ sung công cụ theo nhật ký. Cần nhóm xác nhận trưởng nhóm, danh sách và mã sinh viên, tác giả kịch bản, người quay và dựng, hạn sản xuất video, các buổi họp với giờ đầu và cuối, người vắng, nội dung trao đổi, quyết định, công cụ và prompt sản xuất, phản tư, phiếu đánh giá và chữ ký thật. Chỉ tính trung bình cột điểm đồng đội khi có đủ điểm thật. Không gộp tự chấm. Không dùng mốc video thay giờ họp.
 
 **08 · Đối chiếu riêng.** Theo ma trận trong kho, cấu trúc và giới thiệu ở tr. 1–2, sáu dự án ở tr. 3–8, tự đánh giá và định hướng ở tr. 9, nguồn ở tr. 10. Sáu trang dự án có cả đích web và liên kết PDF tương đối. Chưa có ảnh rubric riêng cho Portfolio để xác nhận thang điểm. Không suy điểm từ sáu bảng trên.

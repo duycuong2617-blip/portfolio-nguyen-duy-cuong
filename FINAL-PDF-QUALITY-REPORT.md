@@ -9,18 +9,18 @@ Ngày 30/12/2026. Nhánh `academic/v7`. Không triển khai Pages, không merge 
 |[01-Quan-ly-tep-tin-va-thu-muc.pdf](docs/v7.0/01-Quan-ly-tep-tin-va-thu-muc.pdf)|5|10 hình nằm trong bài|5|304444|
 |[02-Tim-kiem-va-danh-gia-thong-tin.pdf](docs/v7.0/02-Tim-kiem-va-danh-gia-thong-tin.pdf)|4|Bảng đánh giá và Harvard|6|118952|
 |[03-Ky-thuat-viet-prompt.pdf](docs/v7.0/03-Ky-thuat-viet-prompt.pdf)|4|Bảng và trích bản ghi|5|323286|
-|[04-Cong-tac-truc-tuyen.pdf](docs/v7.0/04-Cong-tac-truc-tuyen.pdf)|5|Ảnh, video và bảng trong bài|5|692578|
+|[04-Cong-tac-truc-tuyen.pdf](docs/v7.0/04-Cong-tac-truc-tuyen.pdf)|5|Ảnh, video và bảng trong bài|5|692594|
 |[05-Sang-tao-noi-dung-voi-AI.pdf](docs/v7.0/05-Sang-tao-noi-dung-voi-AI.pdf)|5|Đồ họa, ba trang bài viết gốc|9|528771|
 |[06-Su-dung-AI-co-trach-nhiem.pdf](docs/v7.0/06-Su-dung-AI-co-trach-nhiem.pdf)|5|Infographic trong bài|5|105850|
-|07-Ho-so-lam-viec-nhom.pdf|2|Bản riêng, chưa ký|2|130069|
-|[08-Portfolio-Nguyen-Duy-Cuong.pdf](docs/v7.0/08-Portfolio-Nguyen-Duy-Cuong.pdf)|10|Tám đích mục lục và sáu liên kết báo cáo|10|734964|
+|07-Ho-so-lam-viec-nhom.pdf|3|Bản riêng, chưa ký|3|160985|
+|[08-Portfolio-Nguyen-Duy-Cuong.pdf](docs/v7.0/08-Portfolio-Nguyen-Duy-Cuong.pdf)|10|Tám đích mục lục và sáu liên kết báo cáo|10|734920|
 |[Infographic-AI-co-trach-nhiem.pdf](docs/v7.0/Infographic-AI-co-trach-nhiem.pdf)|1|Vector riêng|1|54691|
 
-Bản 07 và `07-Ho-so-lam-viec-nhom.docx` (19.279 byte) nằm trong `~/codex-v7-88c30d9/private/`. Cả hai dùng cho nhóm rà soát, không phát hành. Không có tên tệp 07 trong nút tải website. Giữ riêng các tệp nguồn gốc. Thư mục `docs/v7.0/preview/` chứa bảy ảnh bìa được render từ tệp tương ứng.
+Bản 07 và `07-Ho-so-lam-viec-nhom.docx` (20.838 byte) nằm trong `~/codex-v7-88c30d9/private/`. Cả hai dùng cho nhóm rà soát, không phát hành. Không có tên tệp 07 trong nút tải website. Giữ riêng các tệp nguồn gốc. Thư mục `docs/v7.0/preview/` chứa bảy ảnh bìa được render từ tệp tương ứng.
 
 ## Kiểm tra trực quan
 
-Đã render và xem trực tiếp 48 trang A4, gồm 47 trang của tám hồ sơ và một tờ infographic. Bản render ở `~/codex-v7-88c30d9/render/`. Kiểm tra lại sau khi sửa tràn ở 01 tr. 4, 03 tr. 5 và 05 tr. 4, thay liên kết, che thông tin ở ảnh họp, bổ sung bài gốc và cân lại bảng DOCX. Một số chữ trong ảnh chụp cũ nhỏ do độ phân giải nguồn. Không dựng lại ảnh giao diện.
+Đã render và xem trực tiếp 49 trang A4, gồm 48 trang của tám hồ sơ và một tờ infographic. Bản render ở `~/codex-v7-88c30d9/render/`. Kiểm tra lại sau khi sửa tràn ở 01 tr. 4, 03 tr. 5 và 05 tr. 4, thay liên kết, che thông tin ở ảnh họp, bổ sung bài gốc và cân lại bảng DOCX. Một số chữ trong ảnh chụp cũ nhỏ do độ phân giải nguồn. Không dựng lại ảnh giao diện.
 
 |Bản|Ghi nhận theo trang|
 |---|---|
@@ -30,7 +30,7 @@ Bản 07 và `07-Ho-so-lam-viec-nhom.docx` (19.279 byte) nằm trong `~/codex-v7
 |04|1 · ba khung đúng thời gian và tỷ lệ video. 2 · tuyến công cụ, bảng bốn dòng. 3 · mốc tuần và số liệu tự thuật tách rõ. 4 · quyền và tên tệp đọc được. 5 · ảnh đã che thông tin các bạn trước khi nhúng, đủ ba tình huống.|
 |05|1 · bản rút gọn có chỉ dẫn tới bản gốc. 2 · bảng và prompt 3B không bị cắt. 3 · hình lời nhắc và lỗi biểu đạt. 4 · ba lần sửa và chú giải tỷ lệ. 5 · ba đoạn phân tích chính trên 200 từ theo cách đếm cách trắng. 6 · đồ họa biên tập có ghi nguồn. 7–9 · bài thực tế gồm mở bài, bốn mục và kết, đánh dấu nhận định chưa kiểm chứng.|
 |06|1 · bảng ba cơ sở. 2 · hai prompt và hai tóm tắt. 3 · đối chiếu quốc gia. 4 · ba rủi ro. 5 · đường nối, sáu biểu tượng, thông điệp và điểm dừng. Bản rời dùng cùng đồ họa, số trang 01/01.|
-|07|1 · danh sách năm người, bảng phân công, nhật ký, ghi chú và đường dẫn phim. 2 · công cụ, tổng kết, đủ bảy cột đánh giá, khoảng ký. Trạng thái chưa xác nhận hiện ở đầu và cuối. Ô trống có chủ đích để nhóm điền.|
+|07|1 · danh sách năm người, bảng phân công và đường dẫn phim. 2 · ảnh họp được mô tả riêng với bảng tiến độ bảy ngày, tương tác và ba điều chỉnh theo 4.docx. 3 · công cụ, tổng kết, đủ bảy cột đánh giá, khoảng ký. Trạng thái chưa xác nhận hiện ở đầu và cuối. Ô trống có chủ đích để nhóm điền.|
 |08|1 · bìa và URL. 2 · tám liên kết đúng đích. 3 · thư mục và Restore. 4 · phân loại nguồn gốc và bổ sung. 5 · hai đoạn prompt và bảng. 6 · khung video, đúng người trình bày. 7 · trích bài viết, bốn bước. 8 · sáu nguyên tắc. 9 · tự đánh giá, kế hoạch và công bố AI. 10 · nguồn và video vừa trang.|
 
 Không phát hiện trang trắng, tràn lề, chữ chồng, hình méo, tiêu đề lẻ, số trang sai hoặc ô giữ chỗ chưa giải thích trong bản công khai. Kiểm tra bằng màn hình và trình đọc, chưa in thử trên giấy.

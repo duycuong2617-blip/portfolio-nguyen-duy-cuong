@@ -197,7 +197,7 @@ frame(350,"Hình 1 · 05:50. Tôi giới thiệu tên khi chuyển sang phần k
 cols(frame(390,"Hình 2 · 06:30. Vai trò của luật sư."),frame(450,"Hình 3 · 07:30. Năng lực cần rèn luyện.")),
 para("Phần việc có thể đối chiếu","Sau phần lợi ích và rủi ro, tôi nối hai vấn đề với quyết định nghề nghiệp. Nếu công cụ hỗ trợ rà soát hợp đồng, người đọc vẫn phải đối chiếu nguồn luật và giữ bí mật dữ liệu. Đoạn cuối chuyển từ nhận định sang kỹ năng cần rèn."),
 src(video+" · Các mốc tính từ đầu tệp. Khung hình xác nhận phần thuyết trình. Chưa có căn cứ phân vai quay, dựng hoặc xác định ai viết từng câu trong kịch bản."));
-add(4,head("Không gian làm việc · nhật ký cá nhân","Mỗi công cụ giữ một loại thông tin","Báo cáo 4.docx ngày 10/11/2026 không ghi tên dự án. Các thao tác sau được trình bày theo nhật ký, tách khỏi buổi Meet ngày 12/11."),
+add(4,head("Không gian làm việc · nhật ký cá nhân","Mỗi công cụ giữ một loại thông tin","Trong tuần làm video của Nhóm 19, tôi tìm tài liệu, soạn phần được giao, phản biện chéo và bàn giao bản đã rà soát cho trưởng nhóm."),
 flow("Discord","Trello","Google Docs","Google Drive"),
 table("Bảng 1 · Thiết lập và hiệu quả theo báo cáo cá nhân","Công cụ|Thiết lập tôi mô tả|Giá trị và điều kiện",
 "Trello|Năm thẻ có người nhận, hạn, checklist và nhãn Khẩn cấp, Nội dung, Rà soát.|Liên kết Drive gắn qua Power-Up giúp mở đúng tài liệu. Trạng thái thẻ cần khớp bản thực tế.",
@@ -228,10 +228,10 @@ para("Phép kiểm tra còn thiếu","Nhật ký mô tả ba cấp nhưng chưa 
 note("Rủi ro quyền kế thừa","Dù tệp ghi chỉ xem, quyền ở thư mục cha có thể rộng hơn dự kiến. Tôi sẽ mở thử bằng tài khoản người nhận, kiểm tra có xem được đúng bản và không tiếp cận được nháp riêng."));
 add(4,head("Phản tư · phân biệt hoạt động và sản phẩm","Ba điểm dễ mất dấu đóng góp","Một cuộc họp cho biết nhóm đã kết nối. Để truy nguyên quyết định cần thêm thẻ, phiên bản và phản hồi."),
 meet.replace("Hình 1","Hình 4"),
-para("01 · Tin nhắn trôi","Khi hạn mới nằm trong chuỗi trao đổi, người vắng dễ theo hạn cũ. Ghi lại hạn và người chịu trách nhiệm trên thẻ, rồi đối chiếu với thông báo đã ghim."),
-para("02 · Sửa chồng nội dung","Sửa trực tiếp phần của nhau có thể làm mất căn cứ kết luận. Dùng đề xuất và giao người viết chính duyệt. So lịch sử để kiểm lại đoạn thay đổi."),
-para("03 · Ghi đè bản cuối","Tệp đính kèm qua chat tạo nhiều bản cùng tên. Chỉ bàn giao một liên kết đã duyệt, khóa quyền nhóm ở chế độ xem và lưu phiên bản trước. Thử lại đường dẫn sau khi chuyển thư mục."),
-src("Nguồn · 4.docx, phần thách thức và giải pháp. Các phép thử nêu trên là đề xuất. Ảnh Meet và video không thay thế lịch sử chỉnh sửa."));
+para("01 · Tin nhắn trôi","Hạn mới bị lẫn trong trao đổi trên Discord. Tôi đề xuất ghim hạn ở kênh thông báo và mở luồng thảo luận riêng để người vắng tìm lại quyết định."),
+para("02 · Sửa chồng nội dung","Ngày 3–4, việc sửa trực tiếp làm thay đổi cả tiêu đề. Tôi cùng trưởng nhóm thống nhất chỉ sửa phần mình viết, còn phần khác dùng đề xuất và gắn tên người nhận."),
+para("03 · Ghi đè bản cuối","Để tránh nhầm phiên bản, tôi chia sẻ mẫu tên tệp có ngày và mã phiên bản, hỗ trợ đổi tên tệp và chuyển quyền nhóm từ nhận xét ở bản nháp sang chỉ xem ở bản cuối."),
+src("Nguồn · 4.docx, phần thách thức và giải pháp. Các giải pháp do cá nhân tự thuật. Ảnh Meet và video không thay thế lịch sử chỉnh sửa."));
 const artPrompt="Editorial flat vector illustration in warm olive green, terracotta, and cream tones. A young Vietnamese university student sitting at a minimalist Hanoi sidewalk cafe table, holding a stainless steel tumbler next to a canvas tote bag and a laptop. Soft morning sunlight filtering through green tree leaves. Clean composition, no text, no watermark, magazine feature art style, aspect ratio 16:9.";
 add(5,head("Sáng tạo nội dung số với AI · Chuyên đề","Tiêu dùng xanh ở giới trẻ đô thị","Từ trào lưu trên mạng đến thói quen bền vững. Bản biên tập rút gọn từ bài viết trong 5.pdf, trang 4–6."),
 quote("Mua một chiếc bình giữ nhiệt mới vì màu pastel hợp xu hướng, gom năm chiếc túi vải tote chỉ để cất trong góc tủ, nhưng tối đến vẫn đều đặn đặt đồ ăn giao tận cửa kèm bộ thìa đũa nhựa dùng một lần."),
@@ -378,7 +378,7 @@ src("Nguồn · 3.docx, mục II–III, báo cáo thử với ChatGPT và Gemini
 add(0,head("04   /   Nhóm 19 · QHL4",titles[4],"Phần kết luận cần phản ánh công việc của cả nhóm. Để viết được phần này, tôi phải phân biệt kết quả có bằng chứng với đề xuất cho lần sau."),
 frame(350,"Hình 3 · 05:50. Nguyễn Duy Cường trình bày phần kết luận của Nhóm 19."),
 para("Phần việc của tôi","Theo bảng phân công Nhóm 19, bốn phần đầu lần lượt là điều phối, tra cứu, thiết kế prompt và đánh giá lợi ích, rủi ro. Tôi phụ trách phần 5, kết luận và định hướng. Video xác nhận phần trình bày. Chưa có nhật ký phân vai dựng phim."),
-cols(para("Nhật ký cá nhân","Báo cáo ngày 10/11 mô tả Trello để chia việc, Discord để trao đổi, Docs để góp ý và Drive để giữ bản nộp. Tài liệu chưa xác định tên dự án."),para("Bài học bàn giao","Tôi sẽ chốt mỗi thay đổi bằng ghi chú trên thẻ việc, gắn bản đã duyệt và lưu lịch sử sửa. Việc này giúp người viết kết luận truy lại quyết định.")),
+cols(para("Nhật ký cá nhân","Trong bảy ngày, tôi theo dõi năm đầu việc trên Trello, trao đổi qua Discord, sửa bản thảo trên Docs và bàn giao tài liệu qua Drive."),para("Bài học bàn giao","Tôi sẽ chốt mỗi thay đổi bằng ghi chú trên thẻ việc, gắn bản đã duyệt và lưu lịch sử sửa. Việc này giúp người viết kết luận truy lại quyết định.")),
 src(video+" · Khung hình trích từ sản phẩm nhóm. Quy trình công cụ lấy riêng từ 4.docx."));
 
 add(0,head("05   /   Sáng tạo nội dung số với AI","Một chiếc túi vải dùng được bao lần?","Bài viết về tiêu dùng xanh đặt người đọc vào một tình huống quen thuộc thay vì bắt đầu bằng nhận xét về cả một thế hệ."),
