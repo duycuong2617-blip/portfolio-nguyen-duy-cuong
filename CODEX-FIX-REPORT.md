@@ -1,3 +1,5 @@
+> **V6.2** · [Báo cáo cập nhật, ảnh, kiểm thử và rollback](CODEX-V6.2-REPORT.md). Phần dưới lưu lịch sử V6.
+
 # Bàn giao Portfolio V6 · 30/12/2026
 
 Nhánh `redesign/v5-portfolio` · mốc gốc `dc581ae`. Xem [nguyên nhân và đối chiếu V5](CODEX-AUDIT.md). Không merge main, không push hoặc triển khai.
