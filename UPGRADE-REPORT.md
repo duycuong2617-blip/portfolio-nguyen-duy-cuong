@@ -16,7 +16,7 @@
 | **Mức độ khớp tài liệu gốc** | Bài 3 chỉ có 1 ví dụ LTM 2005; Bài 5 thay nhầm bằng Poster hợp đồng; Bài 2 có biểu đồ `%` thiếu số liệu | **Khai thác trọn vẹn 41 trang báo cáo (`2.docx`–`6.pdf`) & 10 ảnh gốc `1/`**, phân biệt rõ minh chứng trực tiếp, tự thuật và kiểm chứng độc lập |
 | **Bản PDF nộp giảng viên** | Chỉ gọi `window.print()` (dễ cắt trang) | **PDF Portfolio A4 độc lập 9 trang** (`3.5 MB`, chữ chọn/tìm được, số trang `Trang 2 / 9`–`Trang 9 / 9`, 4 liên kết bấm được) + **5 PDF báo cáo gốc (41 trang)** |
 | **Tràn ngang mobile** | Chưa kiểm soát đầy đủ | **0 px overflow** trên cả 7 kích thước (`360×800`, `390×844`, `768×1024`, `1366×768`, `1440×900`, `1920×1080`, `1920×1200`) |
-| **Quyền riêng tư trong ảnh** | Lộ mã phòng Meet `tvh-iiir-obs`, Zalo `5+`, 3 thư mục khác trên ổ D | Tạo bản dẫn xuất WebP đã cắt taskbar & làm mờ mã phòng Meet, Zalo và 3 thư mục cá nhân; ảnh gốc vẫn giữ nguyên trong backup |
+| **Quyền riêng tư trong ảnh** | Lộ mã phòng Meet `[đã che]`, Zalo `5+`, 3 thư mục khác trên ổ D | Tạo bản dẫn xuất WebP đã cắt taskbar & làm mờ mã phòng Meet, Zalo và 3 thư mục cá nhân; ảnh gốc vẫn giữ nguyên trong backup |
 | **Điểm Rubric dự kiến** | `6.70 / 10` | **`8.20 – 8.75 / 10`** *(không tự nhận 10/10 — xem [RUBRIC-MATRIX.md](file:///home/hai/portfolio-nguyen-duy-cuong/RUBRIC-MATRIX.md))* |
 
 ## 2. Nội dung khôi phục từ lịch sử Git (`8a0f87f8` / `c5939177`)
@@ -38,7 +38,7 @@
 
 ## 4. Các lỗi phát hiện và đã sửa trong quá trình triển khai & QA
 
-1. **Ánh xạ sai thứ tự ảnh `1/` & làm mờ chưa khít ảnh Meet:** Đối chiếu bằng contact sheet có nhãn tên tệp để ánh xạ đúng cả 10 bước; đo lại tọa độ pixel làm mờ kín mã phòng `tvh-iiir-obs` (URL bar, tab, góc trái) và biểu tượng Zalo `5+`.
+1. **Ánh xạ sai thứ tự ảnh `1/` & làm mờ chưa khít ảnh Meet:** Đối chiếu bằng contact sheet có nhãn tên tệp để ánh xạ đúng cả 10 bước; đo lại tọa độ pixel làm mờ kín mã phòng `[đã che]` (URL bar, tab, góc trái) và biểu tượng Zalo `5+`.
 2. **Độ đặc hiệu CSS `.toc a` ghi đè `.btn-primary`:** Khiến nút `Mở PDF X trang` ở sidebar có chữ tối trên nền xanh đậm khó đọc → đổi selector thành `.toc ol a` (tương phản đạt **`12.01:1` Light / `10.27:1` Dark**).
 3. **`.poster-foot .badge-brass` trong Dark Mode tụt tương phản còn `1.31:1`:** Do nền poster giữ màu kem `#E8E0CF` nhưng badge nhận biến màu sáng của Dark Mode → khóa màu giấy sáng cho `.poster-foot .badge-brass` (**`5.32:1`**).
 4. **Tràn ngang `+5 px` ở mobile `360×800`:** Do header quá rộng khi kèm 3 nút → thu gọn padding/gap/icon ở `@media (max-width: 480px)`, đạt `sw = 360 = iw`.

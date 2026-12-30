@@ -47,7 +47,7 @@ Tuy nhiên, dự án **chưa thể đạt 9–10 điểm** ở thời điểm hi
 | [contract-review-art.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/assets/contract-review-art.jpg) | JPEG 1344×756 RGB | 429,976 B (420 KB) | 367×158 (thẻ) & 463×261 (poster) | 2 | Minh họa biên tập không chữ chất lượng cao, rất hợp Poster Bài 5; nên nén sang WebP (~60–90 KB). |
 | [evidence-bai1-explorer.png](file:///home/hai/portfolio-nguyen-duy-cuong/assets/evidence-bai1-explorer.png) | PNG 1366×768 RGBA | 89,152 B (87 KB) | 367×158 (thẻ) & 1092×614 (dossier) | 2 | Ảnh thật Windows File Explorer (17/10/2026). Phát hiện **2 tệp `.txt.` có dấu chấm thừa và 0 KB**; crop trên thẻ Bài 1 để lộ nhiều nền trắng trống. |
 | [evidence-bai2-report.png](file:///home/hai/portfolio-nguyen-duy-cuong/assets/evidence-bai2-report.png) | PNG 1366×768 RGB | 165,249 B (161 KB) | 367×158 (thẻ) & 536×301 (dossier) | 2 | Ảnh thật trang 1/7 PDF báo cáo ĐHQGHN. **Không hiện họ tên/MSSV** trên trang 1; badge phủ đè tiêu đề ở thẻ Bài 2. |
-| [evidence-bai4-meet.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/assets/evidence-bai4-meet.jpg) | JPEG 2000×1125 RGB | 187,157 B (183 KB) | 367×158 (thẻ) & 1092×614 (dossier) | 2 | Ảnh thật Google Meet tối 12/11/2026 đủ 5 thành viên. **Cả 5 người tắt mic & cam**, lộ mã phòng họp `tvh-iiir-obs`, tab LMS và badge Zalo (5+). |
+| [evidence-bai4-meet.jpg](file:///home/hai/portfolio-nguyen-duy-cuong/assets/evidence-bai4-meet.jpg) | JPEG 2000×1125 RGB | 187,157 B (183 KB) | 367×158 (thẻ) & 1092×614 (dossier) | 2 | Ảnh thật Google Meet tối 12/11/2026 đủ 5 thành viên. **Cả 5 người tắt mic & cam**, lộ mã phòng họp `[đã che]`, tab LMS và badge Zalo (5+). |
 
 ### 2.3. Phát hiện quan trọng từ lịch sử Git
 
@@ -210,11 +210,11 @@ Tuy nhiên, dự án **chưa thể đạt 9–10 điểm** ở thời điểm hi
   - Thiếu **nút Copy Prompt**; chưa nhắc ngoại lệ trần 8% (Điều 266 LTM 2005 — dịch vụ giám định sai).
 
 ### Bài 4 · Mục 4.4 — Hợp tác trực tuyến (Nhóm 5 thành viên QHL4)
-- **Điểm mạnh:** Ảnh thật Google Meet (`12/11/2026`, `22:12`) có đúng 5 người khớp bảng phân công & MSSV (`25063065`, `25063057`, `25063069`, `25063061`, `25063062`); Video nhóm (`Nhóm 19`) hoạt động `HTTP 200`; Kanban tương tác + modal + 5 bước thực hiện + 3 khó khăn & bài học chân thực.
+- **Điểm mạnh:** Ảnh thật Google Meet (`12/11/2026`, `22:12`) có đúng 5 người khớp bảng phân công & MSSV (`2506••••`, `2506••••`, `2506••••`, `2506••••`, `25063062`); Video nhóm (`Nhóm 19`) hoạt động `HTTP 200`; Kanban tương tác + modal + 5 bước thực hiện + 3 khó khăn & bài học chân thực.
 - **Vấn đề phát hiện:**
   - **3 / 4 liên kết Google Drive / Docs trả `HTTP 404`** (Folder Drive, Kịch bản chung, Báo cáo từng phần) — **lỗi nghiêm trọng nhất** khiến giảng viên không thể chấm minh chứng làm việc nhóm thực tế!
   - Chưa ghi tên chính thức **"Nhóm 19"** (có trong tên tệp video Drive) trên website.
-  - Ảnh Meet cả **5 thành viên đều tắt mic và tắt cam**, đồng thời để lộ **mã phòng họp `tvh-iiir-obs`**, tab hệ thống đào tạo và biểu tượng Zalo (`5+`).
+  - Ảnh Meet cả **5 thành viên đều tắt mic và tắt cam**, đồng thời để lộ **mã phòng họp `[đã che]`**, tab hệ thống đào tạo và biểu tượng Zalo (`5+`).
   - Bảng Kanban dùng cột theo phần (`PHẦN 1 & 2`..`PHẦN 5 · CHỐT`) thay vì trạng thái luồng công việc (`Backlog / Doing / Review / Done`), thiếu ảnh **Version History / bình luận cộng tác** và giải thích **phân quyền RBAC trên Drive**.
   - Dung lượng clip các thành viên chênh lệch bất thường: `7 MB` (Diệp) vs `986.9 MB` (Thế Cường), tổng **`1,255 MB (~1.23 GB)`** — cần ghi chú lý do (clip thô 4K chưa nén hay lỗi ghi nhầm đơn vị) nếu đúng dữ liệu thật.
   - `#kanbanFilter` thiếu `<label>`/`aria-label`.
@@ -280,7 +280,7 @@ Tuy nhiên, dự án **chưa thể đạt 9–10 điểm** ở thời điểm hi
 ### P2 — Tối ưu hóa / Đánh bóng để chạm 9.3–9.8
 13. **Hiệu năng:** Nén 5 ảnh sang WebP + `srcset`, thêm `width`/`height` & `loading="lazy"`, loại bỏ `#loader` trì hoãn nhân tạo, bỏ `JetBrains Mono 500`, thay `fa-brands` (117 KB cho 1 icon GitHub) bằng inline SVG, tạm dừng particles khi `document.hidden` + hỗ trợ `devicePixelRatio` + debounce `resize`.
 14. **Accessibility nâng cao:** Thêm skip link, `<nav aria-label>`, nhãn cho `#fnExt` và `#kanbanFilter`, `:focus-visible`, `@media (prefers-reduced-motion: reduce)`, `aria-expanded` cho `#hamburger`, `aria-pressed` cho `#themeToggle`, bỏ `aria-live="polite"` khỏi typing text, focus trap cho 2 modal, nâng các cỡ chữ `< 12px` lên tối thiểu `0.75rem–0.8rem`.
-15. **SEO / Bảo mật / Mã sạch:** Đổi `og:image` sang URL tuyệt đối, thêm `canonical` + `og:url` + `og:type` + `twitter:card` + `theme-color`, thêm SRI `integrity` cho Font Awesome CDN, bỏ `innerHTML` ở modal Kanban (`textContent`), sửa biến `allOpen` của accordion, thay emoji cây thư mục bằng icon đồng bộ, thu gọn 58 inline `style=`, che/cắt gọn mã phòng Meet `tvh-iiir-obs` & Zalo (5+) nếu muốn bảo vệ quyền riêng tư nhóm (trên bản sao, giữ bản gốc đối chiếu).
+15. **SEO / Bảo mật / Mã sạch:** Đổi `og:image` sang URL tuyệt đối, thêm `canonical` + `og:url` + `og:type` + `twitter:card` + `theme-color`, thêm SRI `integrity` cho Font Awesome CDN, bỏ `innerHTML` ở modal Kanban (`textContent`), sửa biến `allOpen` của accordion, thay emoji cây thư mục bằng icon đồng bộ, thu gọn 58 inline `style=`, che/cắt gọn mã phòng Meet `[đã che]` & Zalo (5+) nếu muốn bảo vệ quyền riêng tư nhóm (trên bản sao, giữ bản gốc đối chiếu).
 
 ---
 

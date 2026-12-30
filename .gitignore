@@ -10,3 +10,9 @@
 Thumbs.db
 __pycache__/
 *.tmp
+
+# V6.3 publishes only the reviewed PDFs and redacted screenshots.
+/docs/*.pdf
+/print-portfolio.html
+/assets/evidence-bai1-explorer.png
+/assets/evidence-bai4-meet.jpg
