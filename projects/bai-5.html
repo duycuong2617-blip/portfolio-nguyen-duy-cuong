@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 5 · AI Creative Studio — Nguyễn Duy Cường</title>
-  <meta name="description" content="Creative showcase cho chuyên đề Tiêu dùng xanh (5.pdf, 9 trang), Infographic tái dựng, so sánh DALL-E 3A→3B và Poster hợp đồng bổ sung." />
+  <meta name="description" content="Chuyên đề Tiêu dùng xanh (5.pdf, 9 trang), Infographic 4 bước tái dựng, Prompt DALL-E 3A→3B và Poster rà soát hợp đồng bổ sung." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,11 +13,11 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
-  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <a href="../index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
       <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
@@ -32,94 +32,86 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
-        <a href="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-pdf-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF 9tr</span></a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="pdf-label">PDF 9tr</span>
+        </a>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="page-head" data-reveal>
-      <div class="crumbs"><a href="../index.html">Trang chủ</a> / Dự án 05</div>
-      <div class="page-head-row">
+    <section class="proj-header" data-reveal>
+      <a href="../index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
+      <div class="proj-title-row">
         <div>
-          <span class="eyebrow">Bài 5 · AI Creative Studio</span>
+          <span class="proj-num-label">05 · AI Creative Studio · 5.pdf (9 trang)</span>
           <h1>Tiêu dùng xanh ở giới trẻ đô thị</h1>
-          <p class="page-lead">Từ “trào lưu sống ảo” đến thói quen bền vững — quy tắc <strong>“3 câu hỏi – 72 giờ”</strong> kết hợp 4 công cụ AI.</p>
+          <p class="proj-goal">Sáng tạo chuyên đề đa phương tiện và infographic về chuyển hóa “trào lưu sống ảo” thành thói quen bền vững qua quy tắc “3 câu hỏi – 72 giờ”.</p>
         </div>
-        <button type="button" class="btn btn-primary" data-pdf-view="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-pdf-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)">Đọc bài đầy đủ (PDF)</button>
-      </div>
-
-      <div class="five-strip">
-        <div class="five-cell"><small>Đã làm gì</small><strong>Chuyên đề đa phương tiện &amp; Infographic</strong></div>
-        <div class="five-cell"><small>Công cụ</small><strong>GPT-4o · Gemini · DALL-E 3 · Canva AI</strong></div>
-        <div class="five-cell"><small>Sản phẩm</small><strong>Bài viết + Infographic (tái dựng tr.6)</strong></div>
-        <div class="five-cell"><small>Kỹ năng</small><strong>Biên tập giọng cá nhân &amp; prompt ảnh</strong></div>
-        <div class="five-cell"><small>Minh chứng</small><strong><code>5.pdf</code> (9 trang · 20/11/2026)</strong></div>
+        <button type="button" class="btn btn-primary" data-pdf="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)">Xem báo cáo đầy đủ</button>
       </div>
     </section>
 
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head">
-        <h2>Infographic 4 bước (tái dựng từ tr.6 <code>5.pdf</code>)</h2>
-        <button type="button" class="btn btn-surface btn-sm" data-zoom-template="greenInfog" data-title="Infographic 4 bước sống xanh (tái dựng)">Phóng to</button>
+    <section class="showcase" data-reveal>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-2);">Infographic 4 bước — tái dựng HTML/CSS (khung ảnh Canva AI trang 6 của 5.pdf để trống)</span>
+        <button type="button" class="btn btn-outline btn-sm" data-zoom="greenInfog" data-title="Infographic 4 bước sống xanh (tái dựng)">Phóng to</button>
       </div>
       <div class="green-infog" id="greenInfog">
         <div class="green-infog-h">
-          <small>Tái dựng HTML/CSS · Khung ảnh gốc Canva AI trong 5.pdf đang để trống</small>
+          <small>Chuyên đề 5.pdf · 20/11/2026</small>
           <h3>Sống xanh không tốn kém — 4 bước thực chất</h3>
         </div>
         <div class="green-infog-g">
-          <div class="g-step"><b>01</b><h4>Dùng hết đồ sẵn có</h4><p>Không mua thêm bình giữ nhiệt hay túi vải vì xu hướng.</p></div>
-          <div class="g-step"><b>02</b><h4>Quy tắc 2 giây</h4><p>Bỏ chọn đũa, thìa, ống hút nhựa khi đặt đồ ăn.</p></div>
-          <div class="g-step"><b>03</b><h4>Chờ 72 giờ</h4><p>3 câu hỏi trước khi chốt đơn thời trang nhanh.</p></div>
-          <div class="g-step"><b>04</b><h4>Trao đổi &amp; Tái sử dụng</h4><p>Đổi giáo trình, đồ secondhand; phân loại chai nhựa.</p></div>
+          <div class="g-step"><b>01</b><h4>Dùng hết đồ sẵn có</h4><p>Không mua thêm bình giữ nhiệt hay túi vải chỉ vì xu hướng.</p></div>
+          <div class="g-step"><b>02</b><h4>Quy tắc 2 giây</h4><p>Bỏ chọn đũa, thìa và ống hút nhựa khi đặt đồ ăn online.</p></div>
+          <div class="g-step"><b>03</b><h4>Chờ 72 giờ</h4><p>Tự trả lời 3 câu hỏi trước khi chốt đơn thời trang nhanh.</p></div>
+          <div class="g-step"><b>04</b><h4>Trao đổi &amp; Tái sử dụng</h4><p>Đổi giáo trình, đồ secondhand và phân loại chai nhựa.</p></div>
         </div>
         <div class="green-infog-f">“Sống xanh không phải là mua thêm đồ ‘xanh’ — mà là bớt đi những thứ không cần thiết.”</div>
       </div>
     </section>
 
-    <section class="sub-sec" data-reveal>
-      <div class="grid-2">
-        <div class="card-clean">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <strong>Prompt ảnh DALL-E 3</strong>
-            <div class="seg"><button type="button" class="seg-btn active" data-imgp-tab="all">Cả 2</button><button type="button" class="seg-btn" data-imgp-tab="3a">3A</button><button type="button" class="seg-btn" data-imgp-tab="3b">3B</button></div>
-          </div>
-          <div data-imgp-panel="3a" style="margin-bottom:10px;"><span class="tag tag-danger">3A · Lỗi chữ</span><p style="font-family:var(--font-mono); font-size:0.78rem; margin-top:6px;">Draw a picture of Vietnamese students doing green living in Hanoi...</p></div>
-          <div data-imgp-panel="3b"><span class="tag tag-ok">3B · Tối ưu</span><p style="font-family:var(--font-mono); font-size:0.78rem; margin-top:6px;">Editorial flat vector in warm olive green, terracotta &amp; cream... no text, no watermark, 16:9.</p></div>
-        </div>
-
-        <div class="card-clean">
-          <strong>Tỷ trọng đóng góp (tự ước tính <code>5.pdf</code>)</strong>
-          <div class="split-bar" role="img" aria-label="Ước tính 35% AI và 65% cá nhân"><div class="split-ai">~35% AI</div><div class="split-hu">~65% Cá nhân</div></div>
-          <p style="font-size:0.84rem; margin:0;"><em>Không phải đo lường độc lập:</em> AI dựng khung &amp; nháp thô; sinh viên viết lại &gt;1.100 từ tránh văn mẫu &amp; tự kiểm soát đạo đức/carbon.</p>
-        </div>
+    <section class="brief-grid" data-reveal>
+      <div>
+        <h2>Quá trình thực hiện</h2>
+        <ul class="brief-list">
+          <li>Phối hợp 4 công cụ: <strong>GPT-4o</strong>, <strong>Google Gemini</strong>, <strong>DALL-E 3</strong> và <strong>Canva AI</strong>.</li>
+          <li>Cải tiến prompt ảnh từ <code>3A</code> (lỗi chữ tiếng Việt) sang <code>3B</code> (flat vector, không chữ, tỷ lệ 16:9).</li>
+          <li>Biên tập lại bản nháp V1 của AI thành V2 tự nhiên (&gt;1.100 từ) mang trải nghiệm sinh viên thật.</li>
+        </ul>
       </div>
-
-      <details class="deep-drawer" style="margin-top:16px;">
-        <summary>Xem so sánh bản nháp V1→V2, 4 công cụ &amp; ghi chú dấu chân carbon AI</summary>
-        <p style="font-size:0.85rem;"><strong>V1 (AI thô):</strong> “Trong bối cảnh biến đổi khí hậu ngày càng nghiêm trọng hiện nay…” → <strong>V2 (biên tập):</strong> “Hãy thử mở tủ đồ của chính mình: có bao nhiêu chiếc túi vải bạn chưa từng dùng quá hai lần?”. <strong>Môi trường AI:</strong> Tránh tạo hàng chục bản nháp lãng phí điện &amp; nước làm mát.</p>
-      </details>
+      <div>
+        <h2>Kết quả &amp; kỹ năng</h2>
+        <ul class="brief-list">
+          <li><strong>Minh chứng thật:</strong> Báo cáo <code>5.pdf</code> (9 trang) + nhật ký Prompt 3A→3B.</li>
+          <li><strong>Ước tính trong báo cáo:</strong> ~35% AI gợi ý khung, ~65% sinh viên biên tập (không phải đo lường độc lập).</li>
+          <li><strong>Kỹ năng đạt được:</strong> Tách lớp hình ảnh AI khỏi chữ Việt và kiểm soát dấu chân carbon khi dùng AI.</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="sub-sec" id="posterSection" data-reveal>
-      <div class="sub-head">
-        <h2>Sản phẩm bổ sung: Poster Rà soát Hợp đồng</h2>
-        <span class="tag tag-warn">Từ web cũ · không thay 5.pdf</span>
+    <section class="showcase" data-reveal>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="font-size:1.1rem;">Sản phẩm bổ sung từ website cũ: Poster Rà soát Hợp đồng</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-zoom="contractPoster" data-title="Poster 5 điểm rà soát hợp đồng thương mại">Phóng to</button>
       </div>
       <div class="poster-shell" id="contractPoster">
         <div class="poster-hero">
           <div>
-            <small style="font-family:var(--font-mono); color:#F0CA7A; font-size:0.72rem;">Luật Kinh doanh · Đã bổ sung Đ.307</small>
+            <small style="font-family:var(--font-mono);color:#F0CA7A;font-size:0.72rem;">Sản phẩm bổ sung · không thay thế chủ đề 5.pdf</small>
             <h3>5 Điểm Cốt Lõi Khi Rà Soát Hợp Đồng Thương Mại</h3>
-            <p>Tách tranh minh họa AI không chữ khỏi lớp typography tiếng Việt chuẩn.</p>
+            <p>Đã bổ sung dẫn chiếu Đ.307 LTM 2005; tách tranh minh họa AI khỏi typography tiếng Việt.</p>
           </div>
-          <img src="../assets/opt/contract-review-art.webp" width="1080" height="607" loading="lazy" alt="Minh họa bút máy và hợp đồng" />
+          <img src="../assets/opt/contract-review-art.webp" width="1080" height="607" loading="lazy" alt="Tranh minh họa bút máy và hợp đồng" />
         </div>
         <div class="poster-g">
-          <div class="poster-i"><b>01</b><h4>Thẩm quyền ký</h4><p>Đại diện pháp luật / ủy quyền.</p></div>
+          <div class="poster-i"><b>01</b><h4>Thẩm quyền ký</h4><p>Đại diện pháp luật hoặc ủy quyền.</p></div>
           <div class="poster-i"><b>02</b><h4>Phạm vi</h4><p>Chất lượng &amp; nghiệm thu.</p></div>
           <div class="poster-i"><b>03</b><h4>Thanh toán</h4><p>Tiến độ, VAT &amp; lãi chậm.</p></div>
           <div class="poster-i"><b>04</b><h4>Phạt &amp; BTTH</h4><p>Đ.301 (8%), Đ.302 &amp; Đ.307.</p></div>
@@ -130,29 +122,37 @@
           <span>Minh họa có hỗ trợ AI</span>
         </div>
       </div>
+    </section>
 
-      <div class="shelf" style="margin-top:16px;">
-        <div class="product-card">
-          <div class="product-thumb"><img src="../assets/opt/preview-bai5-cover.webp" width="960" height="600" alt="Trang 1 5.pdf" /></div>
-          <div class="product-info">
-            <strong>Báo cáo Tiêu dùng xanh (<code>5.pdf</code>)</strong>
-            <small>PDF · 9 trang · 960 KB</small>
-            <div class="product-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-pdf-view="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-pdf-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)">Xem PDF</button>
-              <a href="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" download class="btn btn-surface btn-sm">Tải</a>
-            </div>
+    <section class="evidence-row" data-reveal>
+      <div class="ev-card">
+        <div class="ev-thumb"><img src="../assets/opt/preview-bai5-cover.webp" width="960" height="600" loading="lazy" alt="Trang 1 5.pdf" /></div>
+        <div>
+          <strong>Báo cáo Tiêu dùng xanh (<code>5.pdf</code>)</strong>
+          <small>PDF · 9 trang · 960 KB · ngày 20/11/2026</small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-pdf="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)">Xem PDF</button>
+            <a href="../docs/bao-cao-bai-5-tieu-dung-xanh.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
           </div>
         </div>
-        <div class="product-card">
-          <div class="product-thumb"><img src="../assets/opt/contract-review-art.webp" width="1080" height="607" alt="Poster hợp đồng" /></div>
-          <div class="product-info">
-            <strong>Poster Rà soát Hợp đồng</strong>
-            <small>Sản phẩm bổ sung · Tách tranh AI</small>
-            <div class="product-actions"><button type="button" class="btn btn-surface btn-sm" data-zoom-template="contractPoster" data-title="Poster 5 điểm rà soát hợp đồng">Phóng to</button></div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-thumb"><img src="../assets/opt/contract-review-art.webp" width="1080" height="607" loading="lazy" alt="Tranh poster hợp đồng" /></div>
+        <div>
+          <strong>Prompt ảnh tối ưu <code>3B</code> (DALL-E 3)</strong>
+          <small id="prompt3b">Editorial flat vector in warm olive green, terracotta and cream... no text, no watermark, 16:9.</small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-outline btn-sm js-copy" data-copy-target="prompt3b" data-msg="Đã chép prompt 3B.">Sao chép 3B</button>
           </div>
         </div>
       </div>
     </section>
+
+    <details class="more-info" data-reveal>
+      <summary>Ghi chú mở rộng: Biên tập V1 → V2 &amp; ý thức môi trường khi dùng AI</summary>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>So sánh bản nháp:</strong> V1 (AI thô) mở đầu khuôn sáo (“Trong bối cảnh biến đổi khí hậu…”); V2 (biên tập) mở bằng câu hỏi trực diện (“Hãy thử mở tủ đồ của chính mình: có bao nhiêu chiếc túi vải bạn chưa từng dùng quá hai lần?”).</p>
+      <p style="font-size:0.88rem;"><strong>Giới hạn minh chứng:</strong> Trang 6 của <code>5.pdf</code> chưa có ảnh Canva AI gốc xuất bản nên infographic trên là phiên bản tái dựng từ chính văn bản báo cáo. Tránh sinh hàng chục ảnh nháp lặp lại giúp giảm năng lượng tiêu thụ không cần thiết.</p>
+    </details>
 
     <nav class="pager" aria-label="Chuyển dự án">
       <a href="bai-4.html"><small>← Trước đó</small><strong>Bài 4 · Digital Collaboration</strong></a>
@@ -160,7 +160,12 @@
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="container foot-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span></div></footer>
+  <footer class="site-footer">
+    <div class="container foot-row">
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
+      <span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../app.js"></script>
 </body>

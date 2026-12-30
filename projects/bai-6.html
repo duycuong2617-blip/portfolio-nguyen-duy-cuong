@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 6 · Responsible AI — Nguyễn Duy Cường</title>
-  <meta name="description" content="Báo cáo 6.pdf (8 trang): sơ đồ ra quyết định dùng AI, 6 nguyên tắc cá nhân, so sánh ĐHQGHN/HUST/UEH (QĐ 4002), cập nhật Luật 2025 và Mini Quiz bổ sung." />
+  <meta name="description" content="Báo cáo 6.pdf (8 trang): 6 nguyên tắc sử dụng AI có trách nhiệm, so sánh ĐHQGHN/HUST/UEH (QĐ 4002), quyền tác giả và pháp luật Việt Nam 2025." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,11 +13,11 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
-  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <a href="../index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
       <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
@@ -32,132 +32,121 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
-        <a href="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-pdf-title="Báo cáo Bài 6 — AI có trách nhiệm (8 trang)"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF 8tr</span></a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-title="Báo cáo Bài 6 — AI có trách nhiệm (8 trang)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="pdf-label">PDF 8tr</span>
+        </a>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="page-head" data-reveal>
-      <div class="crumbs"><a href="../index.html">Trang chủ</a> / Dự án 06</div>
-      <div class="page-head-row">
+    <section class="proj-header" data-reveal>
+      <a href="../index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
+      <div class="proj-title-row">
         <div>
-          <span class="eyebrow">Bài 6 · Responsible AI</span>
+          <span class="proj-num-label">06 · Responsible AI · 6.pdf (8 trang)</span>
           <h1>Sử dụng AI có trách nhiệm</h1>
-          <p class="page-lead">Nguyên tắc cá nhân, kiểm chứng nguồn, so sánh ĐHQGHN / HUST / UEH và cập nhật khung pháp lý Việt Nam 2025.</p>
+          <p class="proj-goal">Đối chiếu chính sách đại học (ĐHQGHN, HUST, UEH), phân tích quyền tác giả đối với sản phẩm AI và xây dựng 6 nguyên tắc cá nhân.</p>
         </div>
-        <span class="tag tag-ok">UEH QĐ 4002 · NĐ 356/2025</span>
-      </div>
-
-      <div class="five-strip">
-        <div class="five-cell"><small>Đã làm gì</small><strong>Đối chiếu chính sách, SHTT &amp; 6 nguyên tắc</strong></div>
-        <div class="five-cell"><small>Công cụ</small><strong>Google Gemini · APA 7 · vbpl.vn</strong></div>
-        <div class="five-cell"><small>Sản phẩm</small><strong><code>6.pdf</code> (8 trang) + Infographic 2×3</strong></div>
-        <div class="five-cell"><small>Kỹ năng</small><strong>Tư duy phản biện &amp; tuân thủ dữ liệu</strong></div>
-        <div class="five-cell"><small>Minh chứng</small><strong>Báo cáo PDF + Khai báo APA 7</strong></div>
+        <button type="button" class="btn btn-primary" data-pdf="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-title="Báo cáo Bài 6 — AI có trách nhiệm (8 trang)">Xem báo cáo đầy đủ</button>
       </div>
     </section>
 
-    <!-- DECISION WIZARD -->
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>Sơ đồ kiểm chứng &amp; ra quyết định</h2></div>
-      <div class="card-clean" id="aiWizard">
-        <small style="font-family:var(--font-mono); color:var(--primary);">1. Giai đoạn học tập</small>
-        <div class="wiz-opts">
-          <button type="button" class="wiz-opt" data-grp="stage" data-val="idea">Gợi ý dàn ý / phản biện</button>
-          <button type="button" class="wiz-opt" data-grp="stage" data-val="edit">Góp ý diễn đạt bản tự viết</button>
-          <button type="button" class="wiz-opt" data-grp="stage" data-val="exam">Làm hộ bài thi độc lập</button>
-        </div>
-        <small style="font-family:var(--font-mono); color:var(--primary);">2. Dữ liệu đầu vào</small>
-        <div class="wiz-opts">
-          <button type="button" class="wiz-opt" data-grp="data" data-val="public">Văn bản luật công khai</button>
-          <button type="button" class="wiz-opt" data-grp="data" data-val="anon">Đã ẩn danh (Công ty A / Bên B)</button>
-          <button type="button" class="wiz-opt" data-grp="data" data-val="sensitive">Có CCCD / NDA / DLCN thật</button>
-        </div>
-        <small style="font-family:var(--font-mono); color:var(--primary);">3. Kiểm chứng nguồn</small>
-        <div class="wiz-opts">
-          <button type="button" class="wiz-opt" data-grp="verify" data-val="yes">Đã đối chiếu vbpl.vn / DOI</button>
-          <button type="button" class="wiz-opt" data-grp="verify" data-val="no">Chưa kiểm chứng trích dẫn</button>
-          <button type="button" class="wiz-opt" data-grp="verify" data-val="na">Không trích dẫn nguồn</button>
-        </div>
-        <div class="wiz-out" id="wizOut" aria-live="polite"><span class="tag">Chọn đủ 3 bước</span><p style="font-size:0.84rem; margin:6px 0 0;">Khuyến nghị căn cứ theo <code>6.pdf</code>, UEH QĐ 4002 và Luật BVDLCN 91/2025.</p></div>
-      </div>
-    </section>
-
-    <!-- 2x3 INFOGRAPHIC -->
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head">
-        <h2>Infographic 6 nguyên tắc (tái dựng từ tr.8 <code>6.pdf</code>)</h2>
-        <button type="button" class="btn btn-surface btn-sm" data-zoom-template="ethicsInfog" data-title="Infographic 6 nguyên tắc AI có trách nhiệm">Phóng to</button>
+    <section class="showcase" data-reveal>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-2);">Infographic 6 nguyên tắc — tái dựng HTML/CSS (ảnh gốc trang 8 của 6.pdf bị lỗi 14×16px)</span>
+        <button type="button" class="btn btn-outline btn-sm" data-zoom="ethicsInfog" data-title="Infographic 6 nguyên tắc sử dụng AI có trách nhiệm">Phóng to</button>
       </div>
       <div class="ethics-infog" id="ethicsInfog">
         <div class="ethics-infog-h">
-          <small>Tái dựng HTML/CSS · Ảnh gốc trang 8 trong 6.pdf lỗi 14×16px</small>
+          <small>Tổng hợp từ báo cáo 6.pdf · 20/11/2026</small>
           <h3>Sử dụng AI có trách nhiệm — 6 nguyên tắc cốt lõi</h3>
         </div>
         <div class="ethics-infog-g">
-          <div class="e-step"><b>01</b><h4>Tư duy trước, AI sau</h4><p>Phác thảo 15–20 phút trước khi hỏi AI.</p></div>
-          <div class="e-step"><b>02</b><h4>Kiểm chứng nguồn gốc</h4><p>Đối chiếu vbpl.vn, số kỳ &amp; DOI.</p></div>
-          <div class="e-step"><b>03</b><h4>Không sao chép thô</h4><p>Phản biện &amp; viết lại cá nhân.</p></div>
-          <div class="e-step"><b>04</b><h4>Minh bạch khai báo</h4><p>Lưu prompt, trích dẫn APA 7.</p></div>
-          <div class="e-step"><b>05</b><h4>Bảo mật &amp; Bản quyền</h4><p>Ẩn danh theo Luật 91 &amp; NĐ 356/2025.</p></div>
-          <div class="e-step"><b>06</b><h4>Học sâu, tự chủ</h4><p>Con người chịu trách nhiệm cuối.</p></div>
+          <div class="e-step"><b>01</b><h4>Tư duy trước, AI sau</h4><p>Phác thảo ý tưởng 15–20 phút trước khi đặt câu hỏi cho AI.</p></div>
+          <div class="e-step"><b>02</b><h4>Kiểm chứng nguồn gốc</h4><p>Đối chiếu <code>vbpl.vn</code>, số kỳ tạp chí và DOI chính thức.</p></div>
+          <div class="e-step"><b>03</b><h4>Không sao chép thô</h4><p>Phản biện, chọn lọc và viết lại bằng giọng văn cá nhân.</p></div>
+          <div class="e-step"><b>04</b><h4>Minh bạch khai báo</h4><p>Lưu nhật ký prompt và trích dẫn AI theo chuẩn APA 7.</p></div>
+          <div class="e-step"><b>05</b><h4>Bảo mật &amp; Bản quyền</h4><p>Ẩn danh dữ liệu nhạy cảm theo Luật 91 &amp; NĐ 356/2025.</p></div>
+          <div class="e-step"><b>06</b><h4>Học sâu, tự chủ</h4><p>Con người chịu trách nhiệm cuối cùng trước học thuật và pháp luật.</p></div>
         </div>
         <div class="ethics-infog-f">“AI là công cụ hỗ trợ — Trách nhiệm học thuật thuộc về chính bạn.”</div>
       </div>
     </section>
 
-    <!-- POLICY + QUIZ (COLLAPSIBLE OR CLEAN) -->
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>So sánh chính sách 3 trường đại học</h2></div>
-      <div class="grid-3">
-        <div class="card-clean"><span class="tag">Định hướng chung</span><h3 style="margin:8px 0 6px;">ĐHQGHN (VNU)</h3><p style="font-size:0.84rem; margin:0;">Tích hợp khung năng lực số; ngưỡng AI giao từng trường thành viên &amp; đề cương.</p></div>
-        <div class="card-clean"><span class="tag">Khuyến cáo</span><h3 style="margin:8px 0 6px;">HUST</h3><p style="font-size:0.84rem; margin:0;">Tách rõ phần AI hỗ trợ (gợi ý, gỡ lỗi) và phần sinh viên tự thực hiện.</p></div>
-        <div class="card-clean"><span class="tag tag-ok">Quyết định chính thức</span><h3 style="margin:8px 0 6px;">UEH (QĐ 4002)</h3><p style="font-size:0.84rem; margin:0;">18/12/2025: cấm AI làm bài thi độc lập, bắt buộc khai báo + rà soát Turnitin.</p></div>
+    <section class="brief-grid" data-reveal>
+      <div>
+        <h2>Quá trình thực hiện</h2>
+        <ul class="brief-list">
+          <li>So sánh chính sách sử dụng AI tại <strong>ĐHQGHN</strong>, <strong>HUST</strong> và <strong>UEH</strong> (QĐ <code>4002/QĐ-ĐHKT-NCPTGKTC</code> ngày 18/12/2025).</li>
+          <li>Thực hành hỏi Google Gemini (20/11/2026) về quyền tác giả AI (USCO, UK CDPA 1988, Luật SHTT VN).</li>
+          <li>Phân biệt rõ quy định pháp luật bắt buộc, chính sách trường học và nguyên tắc đạo đức cá nhân.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>So sánh chính sách 3 trường</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Trường</th><th>Cấp độ</th><th>Trọng tâm</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ĐHQGHN</strong></td><td>Định hướng chung</td><td>Khung năng lực số; ngưỡng AI giao trường thành viên &amp; đề cương.</td></tr>
+              <tr><td><strong>HUST</strong></td><td>Khuyến cáo</td><td>Tách rõ phần AI hỗ trợ và phần sinh viên tự thực hiện.</td></tr>
+              <tr><td><strong>UEH</strong></td><td><strong>QĐ 4002 (chính thức)</strong></td><td>Cấm AI làm bài thi độc lập; bắt buộc khai báo + rà soát Turnitin.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head">
-        <h2>Mini Quiz ôn tập <span class="tag" id="quizScore">0/5 đúng</span></h2>
-        <button type="button" class="btn btn-surface btn-sm" id="quizReset">Làm lại</button>
-      </div>
-      <div class="notice"><strong>Nội dung bổ sung:</strong> Mini Quiz 5 câu được thêm để ôn tập — <strong>không phải bài tập gốc</strong>.</div>
-      <div id="quizBox"></div>
-    </section>
-
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>Sản phẩm &amp; Tài liệu chính thức</h2></div>
-      <div class="shelf">
-        <div class="product-card">
-          <div class="product-thumb"><img src="../assets/opt/preview-bai6-cover.webp" width="960" height="600" alt="Trang 1 6.pdf" /></div>
-          <div class="product-info">
-            <strong>Báo cáo AI có trách nhiệm (<code>6.pdf</code>)</strong>
-            <small>PDF · 8 trang · 806 KB</small>
-            <div class="product-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-pdf-view="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-pdf-title="Báo cáo Bài 6 — AI có trách nhiệm (8 trang)">Xem PDF</button>
-              <a href="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" download class="btn btn-surface btn-sm">Tải</a>
-            </div>
+    <section class="evidence-row" data-reveal>
+      <div class="ev-card">
+        <div class="ev-thumb"><img src="../assets/opt/preview-bai6-cover.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo 6.pdf" /></div>
+        <div>
+          <strong>Báo cáo AI có trách nhiệm (<code>6.pdf</code>)</strong>
+          <small>PDF · 8 trang · 806 KB · ngày 20/11/2026</small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-pdf="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-title="Báo cáo Bài 6 — AI có trách nhiệm (8 trang)">Xem PDF</button>
+            <a href="../docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
           </div>
         </div>
       </div>
-
-      <details class="deep-drawer" style="margin-top:16px;">
-        <summary>Xem chi tiết Quyền tác giả AI, APA 7, Vòng xoáy đạo đức &amp; Luật 2025</summary>
-        <p style="font-size:0.85rem;"><strong>Nhiệm vụ học tập (Gemini, 20/11/2026):</strong> USCO (Hoa Kỳ) yêu cầu tác giả là con người; UK CDPA 1988 s.9(3)/s.12(7) bảo hộ 50 năm; Việt Nam theo <strong>K1 Đ.12a &amp; K3 Đ.14 Luật SHTT 07/2022/QH15</strong>. Khai báo APA 7: <em>Google. (2026). Gemini [Mô hình ngôn ngữ lớn].</em></p>
-        <p style="font-size:0.85rem;"><strong>Luật VN 2025:</strong> <code>71/2025/QH15</code> (eff. 01/01/2026) · <code>91/2025/QH15</code> + <code>NĐ 356/2025/NĐ-CP</code> (thay NĐ 13/2023 đã hết hiệu lực) · <code>134/2025/QH15</code> (Luật AI, eff. 01/03/2026). <em>Lưu ý đánh số: trang 1 tệp <code>6.pdf</code> gốc ghi “BÁO CÁO BÀI TẬP 4” theo thứ tự học phần; xếp là Bài 6 theo rubric Portfolio.</em></p>
-      </details>
+      <div class="ev-card">
+        <div class="ev-thumb">APA</div>
+        <div>
+          <strong>Mẫu trích dẫn AI (APA 7)</strong>
+          <small id="apaSample">Google. (2026). Gemini [Mô hình ngôn ngữ lớn]. https://gemini.google.com/</small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-outline btn-sm js-copy" data-copy-target="apaSample" data-msg="Đã chép trích dẫn APA 7.">Sao chép APA 7</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở Gemini ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <details class="more-info" data-reveal>
+      <summary>Ghi chú mở rộng: Quyền tác giả AI, Luật VN 2025 &amp; thứ tự báo cáo gốc</summary>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>Quyền tác giả:</strong> USCO (Hoa Kỳ) yêu cầu tác giả là con người; UK CDPA 1988 s.9(3)/s.12(7) bảo hộ 50 năm cho tác phẩm do máy tính tạo; Việt Nam căn cứ <strong>K1 Đ.12a &amp; K3 Đ.14 Luật SHTT 07/2022/QH15</strong>.</p>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>Pháp luật Việt Nam 2025 đã cập nhật:</strong> Luật <code>71/2025/QH15</code> (eff. 01/01/2026) · Luật BVDLCN <code>91/2025/QH15</code> + <code>NĐ 356/2025/NĐ-CP</code> (thay <code>NĐ 13/2023/NĐ-CP</code> đã hết hiệu lực) · Luật AI <code>134/2025/QH15</code> (eff. 01/03/2026).</p>
+      <p style="font-size:0.88rem;"><strong>Lưu ý đánh số:</strong> Trang 1 tệp <code>6.pdf</code> gốc ghi “BÁO CÁO BÀI TẬP 4” theo thứ tự học phần; trong Portfolio được xếp là Bài 6 theo rubric.</p>
+    </details>
 
     <nav class="pager" aria-label="Chuyển dự án">
       <a href="bai-5.html"><small>← Trước đó</small><strong>Bài 5 · AI Creative Studio</strong></a>
-      <a href="../tong-ket.html" class="next"><small>Tiếp theo →</small><strong>Tổng kết &amp; Hành trình</strong></a>
+      <a href="../tong-ket.html" class="next"><small>Tiếp theo →</small><strong>Tổng kết &amp; Đánh giá</strong></a>
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="container foot-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span></div></footer>
+  <footer class="site-footer">
+    <div class="container foot-row">
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
+      <span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../app.js"></script>
 </body>

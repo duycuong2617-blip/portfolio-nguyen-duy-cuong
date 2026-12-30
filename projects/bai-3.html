@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 3 · AI Prompt Engineering — Nguyễn Duy Cường</title>
-  <meta name="description" content="Giao diện AI Chat so sánh trọn vẹn 3 tác vụ Luật học × 9 Prompt gốc từ 3.docx, khung S-C-A-L-E và ví dụ mở rộng LTM 2005." />
+  <meta name="description" content="So sánh 3 tác vụ Luật học × 9 Prompt gốc từ báo cáo 3.docx (10 trang) cùng ví dụ mở rộng Luật Thương mại 2005." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,11 +13,11 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
-  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <a href="../index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
       <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
@@ -32,104 +32,110 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
-        <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-pdf-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF 10tr</span></a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="pdf-label">PDF 10tr</span>
+        </a>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="page-head" data-reveal>
-      <div class="crumbs"><a href="../index.html">Trang chủ</a> / Dự án 03</div>
-      <div class="page-head-row">
+    <section class="proj-header" data-reveal>
+      <a href="../index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
+      <div class="proj-title-row">
         <div>
-          <span class="eyebrow">Bài 3 · AI Prompt Engineering</span>
+          <span class="proj-num-label">03 · AI Prompt Engineering · 3.docx (10 trang)</span>
           <h1>Thiết kế Prompt hiệu quả</h1>
-          <p class="page-lead">So sánh trực quan <strong>3 tác vụ × 9 Prompt gốc</strong> từ <code>3.docx</code> cùng ví dụ mở rộng Luật Thương mại 2005.</p>
+          <p class="proj-goal">So sánh 3 tác vụ Luật học qua 9 phiên bản Prompt gốc (cơ bản → cải tiến → nâng cao) kèm ví dụ mở rộng Luật Thương mại 2005.</p>
         </div>
-        <span class="tag tag-warn">Dữ liệu tĩnh — không phải chatbot trực tiếp</span>
-      </div>
-
-      <div class="five-strip">
-        <div class="five-cell"><small>Đã làm gì</small><strong>Tối ưu 3 tác vụ Luật qua 3 cấp Prompt</strong></div>
-        <div class="five-cell"><small>Công cụ</small><strong>ChatGPT-4o / Gemini (theo <code>3.docx</code>)</strong></div>
-        <div class="five-cell"><small>Sản phẩm</small><strong>9 Prompt gốc + Mở rộng LTM 2005</strong></div>
-        <div class="five-cell"><small>Kỹ năng</small><strong>Role · CoT · Few-Shot · Bloom</strong></div>
-        <div class="five-cell"><small>Minh chứng</small><strong>Báo cáo PDF 10 trang (chưa có ảnh chat)</strong></div>
+        <button type="button" class="btn btn-primary" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem báo cáo đầy đủ</button>
       </div>
     </section>
 
-    <section class="sub-sec" data-reveal>
-      <div class="chat-shell">
-        <div class="chat-top">
-          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-2);">prompt-studio · offline replay (3.docx)</span>
-          <div class="seg">
-            <button type="button" class="seg-btn" data-ps-mode="v1">Cơ bản</button>
-            <button type="button" class="seg-btn" data-ps-mode="v2">Cải tiến</button>
-            <button type="button" class="seg-btn active" data-ps-mode="v3">Nâng cao</button>
-            <button type="button" class="seg-btn" data-ps-mode="compare">So sánh 3 cột</button>
+    <section class="showcase" data-reveal>
+      <div class="prompt-viewer">
+        <div class="pv-top">
+          <div class="seg" role="group" aria-label="Chọn tác vụ">
+            <button type="button" class="seg-btn active" data-pt="t1">Tác vụ 1 · Đ.601 BLDS</button>
+            <button type="button" class="seg-btn" data-pt="t2">Tác vụ 2 · Lỗi HS</button>
+            <button type="button" class="seg-btn" data-pt="t3">Tác vụ 3 · GDDS vô hiệu</button>
+            <button type="button" class="seg-btn" data-pt="ext">Mở rộng · LTM 2005</button>
+          </div>
+          <div class="seg" role="group" aria-label="Chọn chế độ xem">
+            <button type="button" class="seg-btn active" data-pm="compare">So sánh 3 cột</button>
+            <button type="button" class="seg-btn" data-pm="v1">Cơ bản</button>
+            <button type="button" class="seg-btn" data-pm="v2">Cải tiến</button>
+            <button type="button" class="seg-btn" data-pm="v3">Nâng cao</button>
           </div>
         </div>
-        <div class="chat-grid">
-          <aside class="chat-rail" aria-label="Chọn tác vụ">
-            <button type="button" class="rail-btn active" data-ps-task="t1"><small>01 · 3.DOCX</small><strong>Nguồn nguy hiểm cao độ</strong></button>
-            <button type="button" class="rail-btn" data-ps-task="t2"><small>02 · 3.DOCX</small><strong>2 loại lỗi Hình sự</strong></button>
-            <button type="button" class="rail-btn" data-ps-task="t3"><small>03 · 3.DOCX</small><strong>GDDS vô hiệu (Bloom)</strong></button>
-            <button type="button" class="rail-btn" data-ps-task="ext"><small>MỞ RỘNG</small><strong>Phạt 8% LTM 2005</strong></button>
-          </aside>
-          <div class="chat-pane">
-            <div id="psSingle" style="display:flex; flex-direction:column; gap:12px;">
-              <div class="bubble user">
-                <div class="bubble-head"><span>PROMPT</span><button type="button" class="btn btn-surface btn-sm" id="psCopy">Sao chép Prompt</button></div>
-                <pre id="psPrompt"></pre>
-                <div id="psTags" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
-              </div>
-              <div class="bubble ai">
-                <div class="bubble-head"><span id="psMeta">NHẬN XÉT ĐẦU RA</span><button type="button" class="btn btn-ghost btn-sm" id="psReplay">▶ Phát lại</button></div>
-                <pre id="psOutput"></pre>
-              </div>
+        <div class="pv-body">
+          <div id="pvDiff" class="pv-diff"></div>
+          <div id="pvSingle" class="pv-box" style="display:none;">
+            <div class="pv-box-head">
+              <strong id="pvLbl">1.1 · Cơ bản</strong>
+              <button type="button" class="btn btn-outline btn-sm" id="pvCopy">Sao chép Prompt</button>
             </div>
-            <div class="diff-3" id="psDiff" style="display:none;"></div>
+            <pre id="pvText"></pre>
+            <p id="pvNote" style="font-size:0.82rem;margin-top:10px;"></p>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;margin-top:8px;">Dữ liệu tĩnh trích nguyên văn từ <code>3.docx</code> (chưa kết nối API trực tiếp và chưa kèm ảnh chụp hội thoại AI gốc).</p>
+    </section>
+
+    <section class="brief-grid" data-reveal>
+      <div>
+        <h2>Quá trình thực hiện</h2>
+        <ul class="brief-list">
+          <li>Chọn 3 tác vụ thực tế: tóm tắt Đ.601 BLDS 2015, phân biệt 2 lỗi Hình sự và tạo đề thi GDDS vô hiệu theo Bloom.</li>
+          <li>Lặp cải tiến mỗi tác vụ qua 3 cấp độ: Cơ bản → Cải tiến → Nâng cao (9 Prompt).</li>
+          <li>Áp dụng Role Prompting, Chain-of-Thought, Few-Shot, Feynman và ràng buộc chống suy diễn.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kết quả &amp; kỹ năng</h2>
+        <ul class="brief-list">
+          <li><strong>Minh chứng thật:</strong> Báo cáo <code>3.docx</code> (10 trang) đối chiếu đầy đủ 9 Prompt và khung S-C-A-L-E.</li>
+          <li><strong>Kiểm chứng pháp lý:</strong> Đ.601, Đ.21/125/129 BLDS 2015, K2 Đ.10 &amp; K1 Đ.11 BLHS 2015 chính xác.</li>
+          <li><strong>Lưu ý khoa học:</strong> Prompt tốt giúp <em>giảm</em> rủi ro hallucination, không thể loại bỏ hoàn toàn.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="evidence-row" data-reveal>
+      <div class="ev-card">
+        <div class="ev-thumb"><img src="../assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo 3.docx" /></div>
+        <div>
+          <strong>Báo cáo Prompt Engineering (<code>3.docx</code>)</strong>
+          <small>PDF · 10 trang · 157 KB · đủ 9 Prompt gốc</small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem PDF</button>
+            <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-thumb">EXT</div>
+        <div>
+          <strong>Ví dụ mở rộng: Phạt 8% LTM 2005</strong>
+          <small>Khôi phục từ website cũ · tách bạch với <code>3.docx</code></small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-lightbox="../assets/opt/preview-bai3-report.webp" data-title="Trang 1 — Báo cáo 3.docx" data-caption="Lưu ý đánh số: trang 1 tệp gốc ghi 'BÁO CÁO BÀI TẬP 2' theo thứ tự trên lớp; trong Portfolio được xếp là Bài 3 theo rubric.">Xem bìa gốc</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>Khung S-C-A-L-E</h2></div>
-      <div class="scale-row">
-        <button type="button" class="scale-btn active" data-desc="S — Specific Role & Context: Gán vai chuyên gia và trình độ người học."><b>S</b><strong>Role &amp; Context</strong></button>
-        <button type="button" class="scale-btn" data-desc="C — Chain of Reasoning: Tách các bước suy luận tuần tự trước khi kết luận."><b>C</b><strong>Chain-of-Thought</strong></button>
-        <button type="button" class="scale-btn" data-desc="A — Anchor with Examples: Đính kèm 1 mẫu Few-Shot chuẩn pháp lý."><b>A</b><strong>Few-Shot</strong></button>
-        <button type="button" class="scale-btn" data-desc="L — Limit & Constraints: Giới hạn độ dài, nguồn và lệnh cấm suy diễn."><b>L</b><strong>Constraints</strong></button>
-        <button type="button" class="scale-btn" data-desc="E — Evaluation & Iteration: Kiểm chứng tại vbpl.vn. (Không loại bỏ 100% ảo giác.)"><b>E</b><strong>Evaluate</strong></button>
-      </div>
-      <p id="scaleDesc" style="margin-top:10px; font-size:0.86rem;">S — Specific Role &amp; Context: Gán vai chuyên gia và trình độ người học.</p>
-    </section>
-
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>Sản phẩm &amp; Báo cáo</h2></div>
-      <div class="shelf">
-        <div class="product-card">
-          <div class="product-thumb"><img src="../assets/opt/preview-bai3-report.webp" width="960" height="600" alt="Trang 1 báo cáo 3.docx" /></div>
-          <div class="product-info">
-            <strong>Báo cáo Prompt Engineering (<code>3.docx</code>)</strong>
-            <small>PDF · 10 trang · 157 KB</small>
-            <div class="product-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-pdf-view="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-pdf-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem PDF</button>
-              <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-surface btn-sm">Tải</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <details class="deep-drawer" style="margin-top:16px;">
-        <summary>Xem bảng 5 tiêu chí, lưu ý hallucination &amp; đoạn văn bản Đ.601 BLDS</summary>
-        <p style="font-size:0.85rem;"><strong>Hiệu chỉnh khoa học:</strong> Prompt Engineering giúp <em>giảm rủi ro ảo giác</em> chứ không loại bỏ hoàn toàn; toàn bộ điều luật (Đ.601 BLDS, K2 Đ.10 &amp; K1 Đ.11 BLHS, Đ.21/125/129 BLDS, Đ.266/301–304/307 LTM 2005) đã được kiểm chứng chính xác.</p>
-        <p style="font-size:0.82rem;"><em>Lưu ý đánh số: Trang 1 tệp <code>3.docx</code> gốc ghi “BÁO CÁO BÀI TẬP 2” theo thứ tự học phần; trong Portfolio được xếp là Bài 3 theo rubric.</em></p>
-      </details>
-    </section>
+    <details class="more-info" data-reveal>
+      <summary>Ghi chú mở rộng: Khung S-C-A-L-E &amp; đính chính thứ tự bài tập</summary>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>Khung S-C-A-L-E:</strong> Specific Role &amp; Context · Chain-of-Thought · Anchor (Few-Shot) · Limit &amp; Constraints · Evaluate &amp; Iterate (kiểm chứng tại <code>vbpl.vn</code>).</p>
+      <p style="font-size:0.88rem;"><strong>Lưu ý đánh số:</strong> Trang 1 tệp <code>3.docx</code> ghi “BÁO CÁO BÀI TẬP 2” theo thứ tự học phần; trong Portfolio xếp là Bài 3 theo rubric. Mục mở rộng LTM 2005 minh họa trần 8% tính trên phần nghĩa vụ bị vi phạm (HĐ 1 tỷ giao thiếu 200 triệu → tối đa 16 triệu), ngoại lệ Đ.266 và áp dụng đồng thời với BTTH theo Đ.307.</p>
+    </details>
 
     <nav class="pager" aria-label="Chuyển dự án">
       <a href="bai-2.html"><small>← Trước đó</small><strong>Bài 2 · Digital Research</strong></a>
@@ -137,40 +143,41 @@
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="container foot-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span></div></footer>
+  <footer class="site-footer">
+    <div class="container foot-row">
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
+      <span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span>
+    </div>
+  </footer>
 
   <script type="application/json" id="promptData">
   {
     "t1": {
-      "source": "3.docx (tự thuật, chưa có ảnh hội thoại thật)",
-      "versions": {
-        "v1": { "label": "1.1 · Cơ bản", "tags": ["Mơ hồ"], "prompt": "Hãy tóm tắt đoạn văn bản về nguồn nguy hiểm cao độ dưới đây.", "output": "Chỉ rút gọn ~30%, dùng từ đời thường (\"xe cộ\", \"ai đền\"), giảm tính chuẩn xác thuật ngữ pháp lý." },
-        "v2": { "label": "1.2 · Cải tiến", "tags": ["3 ý cố định", "<150 từ"], "prompt": "Hãy tóm tắt đoạn văn bản pháp lý về trách nhiệm bồi thường thiệt hại do nguồn nguy hiểm cao độ dưới đây cho sinh viên năm nhất ngành Luật. Yêu cầu trình bày dưới dạng các gạch đầu dòng ngắn gọn, chia làm 3 ý chính: Khái niệm/Phạm vi, Nguyên tắc chịu trách nhiệm và Các trường hợp miễn trừ trách nhiệm. Giới hạn độ dài dưới 150 từ.", "output": "Tách đúng 3 ý và giữ thuật ngữ chính; tuy nhiên ý chuyển giao quyền chiếm hữu hợp pháp bị gộp sơ sài." },
-        "v3": { "label": "1.3 · Nâng cao", "tags": ["Role", "CoT", "Cornell", "Cấm suy diễn"], "prompt": "Đóng vai một Giảng viên Luật Dân sự giàu kinh nghiệm đang hướng dẫn sinh viên tóm tắt học liệu (Role Prompting). Hãy phân tích và tóm tắt đoạn văn bản đính kèm bằng cách thực hiện tuần tự các bước tư duy sau (Chain-of-Thought):\n- Bước 1: Xác định các từ khóa pháp lý cốt lõi và điều luật nền tảng trong văn bản.\n- Bước 2: Phân tách nội dung thành các mệnh đề logic: Quy định chung, Điều kiện phát sinh trách nhiệm, Ngoại lệ miễn trừ và Lưu ý thực tiễn xét xử.\n- Bước 3: Trình bày bản tóm tắt theo cấu trúc Cornell Note chuẩn học thuật gồm: (1) Từ khóa trọng tâm, (2) Nội dung cốt lõi (tối đa 4 gạch đầu dòng, giữ nguyên thuật ngữ pháp lý chính xác), và (3) Một câu kết luận tổng quát dưới 30 từ đóng vai trò câu thần chú ghi nhớ khi đi thi.\nKhông suy diễn thêm các quy định ngoài văn bản được cung cấp.", "output": "Tách bạch quy định tĩnh (Đ.601) và vận dụng động (chuyển giao chiếm hữu), sinh câu ghi nhớ dưới 30 từ. Kiểm chứng Đ.601 BLDS 2015: Chính xác." }
+      "v": {
+        "v1": { "lbl": "1.1 · Cơ bản", "p": "Hãy tóm tắt đoạn văn bản về nguồn nguy hiểm cao độ dưới đây.", "n": "Chỉ rút gọn ~30%, dùng từ đời thường (\"xe cộ\", \"ai đền\"), thiếu chuẩn xác pháp lý." },
+        "v2": { "lbl": "1.2 · Cải tiến", "p": "Hãy tóm tắt đoạn văn bản pháp lý về trách nhiệm bồi thường thiệt hại do nguồn nguy hiểm cao độ dưới đây cho sinh viên năm nhất ngành Luật. Yêu cầu trình bày dưới dạng các gạch đầu dòng ngắn gọn, chia làm 3 ý chính: Khái niệm/Phạm vi, Nguyên tắc chịu trách nhiệm và Các trường hợp miễn trừ trách nhiệm. Giới hạn độ dài dưới 150 từ.", "n": "Tách 3 ý đúng trọng tâm; tuy nhiên ý chuyển giao quyền chiếm hữu bị gộp sơ sài." },
+        "v3": { "lbl": "1.3 · Nâng cao", "p": "Đóng vai một Giảng viên Luật Dân sự giàu kinh nghiệm đang hướng dẫn sinh viên tóm tắt học liệu (Role Prompting). Hãy phân tích và tóm tắt đoạn văn bản đính kèm bằng cách thực hiện tuần tự các bước tư duy sau (Chain-of-Thought):\n- Bước 1: Xác định các từ khóa pháp lý cốt lõi và điều luật nền tảng trong văn bản.\n- Bước 2: Phân tách nội dung thành các mệnh đề logic: Quy định chung, Điều kiện phát sinh trách nhiệm, Ngoại lệ miễn trừ và Lưu ý thực tiễn xét xử.\n- Bước 3: Trình bày bản tóm tắt theo cấu trúc Cornell Note chuẩn học thuật gồm: (1) Từ khóa trọng tâm, (2) Nội dung cốt lõi (tối đa 4 gạch đầu dòng, giữ nguyên thuật ngữ pháp lý chính xác), và (3) Một câu kết luận tổng quát dưới 30 từ đóng vai trò câu thần chú ghi nhớ khi đi thi.\nKhông suy diễn thêm các quy định ngoài văn bản được cung cấp.", "n": "Cấu trúc Cornell Note + cấm suy diễn; kiểm chứng Đ.601 BLDS 2015 chính xác." }
       }
     },
     "t2": {
-      "source": "3.docx (tự thuật, chưa có ảnh hội thoại thật)",
-      "versions": {
-        "v1": { "label": "2.1 · Cơ bản", "tags": ["Chung chung"], "prompt": "Giải thích sự khác nhau giữa lỗi cố ý gián tiếp và lỗi vô ý vì quá tự tin trong Luật Hình sự.", "output": "Trích nguyên văn luật kèm 2 ví dụ rời rạc (đâm xe vs đốt rừng), khó thấy ranh giới chuyển hóa." },
-        "v2": { "label": "2.2 · Cải tiến", "tags": ["Lý trí / Ý chí"], "prompt": "Hãy giải thích và phân biệt hai khái niệm \"Lỗi cố ý gián tiếp\" và \"Lỗi vô ý vì quá tự tin\" trong Bộ luật Hình sự Việt Nam 2015 cho sinh viên ngành Luật. Yêu cầu giải thích rõ trên 2 tiêu chí: Lý trí (nhận thức về hành vi và hậu quả) và Ý chí (thái độ đối với hậu quả). Sau đó lấy 1 ví dụ thực tế cho mỗi loại lỗi để minh họa.", "output": "Chia rõ Lý trí & Ý chí nhưng liệt kê kiểu giáo trình, chưa chỉ cách chứng minh thái độ tâm lý qua hành vi." },
-        "v3": { "label": "2.3 · Nâng cao", "tags": ["Feynman", "CoT", "Few-Shot"], "prompt": "Bạn là một Chuyên gia nghiên cứu Luật Hình sự có khả năng sư phạm xuất sắc, chuyên sử dụng kỹ thuật giải thích Feynman kết hợp tình huống thực tế (Role Prompting). Nhiệm vụ của bạn là giúp sinh viên phân biệt triệt để hai khái niệm dễ nhầm lẫn: \"Lỗi cố ý gián tiếp\" (Khoản 2 Điều 10 BLHS 2015) và \"Lỗi vô ý vì quá tự tin\" (Khoản 1 Điều 11 BLHS 2015).\n\nHãy thực hiện theo trình tự tư duy sau (Chain-of-Thought):\n1. Phân tích điểm giao thoa khiến sinh viên hay nhầm lẫn giữa hai loại lỗi này về mặt lý trí.\n2. Chỉ ra \"điểm gãy\" quyết định sự khác biệt về mặt ý chí.\n3. Xây dựng một kịch bản tình huống gốc duy nhất (ví dụ: giăng điện bẫy chuột), sau đó biến đổi tình tiết tâm lý để tạo ra 2 trường hợp tương ứng.\n\nHãy trình bày phần đối chiếu theo mẫu (Few-Shot Example):\nTiêu chí đối chiếu: [Tên tiêu chí] -> Lỗi cố ý gián tiếp: [...] | Lỗi vô ý vì quá tự tin: [...].\nCuối cùng, cung cấp 1 câu hỏi kiểm tra nhanh giúp sinh viên định danh loại lỗi.", "output": "Dùng chung kịch bản giăng điện bẫy chuột (lối đi chung không biển báo vs vườn rào kín có cảnh báo) tạo tương phản trực quan. Kiểm chứng K2 Đ.10 & K1 Đ.11 BLHS 2015: Chính xác." }
+      "v": {
+        "v1": { "lbl": "2.1 · Cơ bản", "p": "Giải thích sự khác nhau giữa lỗi cố ý gián tiếp và lỗi vô ý vì quá tự tin trong Luật Hình sự.", "n": "Trích luật kèm 2 ví dụ rời rạc, khó thấy ranh giới chuyển hóa tâm lý." },
+        "v2": { "lbl": "2.2 · Cải tiến", "p": "Hãy giải thích và phân biệt hai khái niệm \"Lỗi cố ý gián tiếp\" và \"Lỗi vô ý vì quá tự tin\" trong Bộ luật Hình sự Việt Nam 2015 cho sinh viên ngành Luật. Yêu cầu giải thích rõ trên 2 tiêu chí: Lý trí (nhận thức về hành vi và hậu quả) và Ý chí (thái độ đối với hậu quả). Sau đó lấy 1 ví dụ thực tế cho mỗi loại lỗi để minh họa.", "n": "Chia rõ Lý trí/Ý chí nhưng chưa chỉ cách chứng minh thái độ qua hành vi." },
+        "v3": { "lbl": "2.3 · Nâng cao", "p": "Bạn là một Chuyên gia nghiên cứu Luật Hình sự có khả năng sư phạm xuất sắc, chuyên sử dụng kỹ thuật giải thích Feynman kết hợp tình huống thực tế (Role Prompting). Nhiệm vụ của bạn là giúp sinh viên phân biệt triệt để hai khái niệm dễ nhầm lẫn: \"Lỗi cố ý gián tiếp\" (Khoản 2 Điều 10 BLHS 2015) và \"Lỗi vô ý vì quá tự tin\" (Khoản 1 Điều 11 BLHS 2015).\n\nHãy thực hiện theo trình tự tư duy sau (Chain-of-Thought):\n1. Phân tích điểm giao thoa khiến sinh viên hay nhầm lẫn giữa hai loại lỗi này về mặt lý trí.\n2. Chỉ ra \"điểm gãy\" quyết định sự khác biệt về mặt ý chí.\n3. Xây dựng một kịch bản tình huống gốc duy nhất (ví dụ: giăng điện bẫy chuột), sau đó biến đổi tình tiết tâm lý để tạo ra 2 trường hợp tương ứng.\n\nHãy trình bày phần đối chiếu theo mẫu (Few-Shot Example):\nTiêu chí đối chiếu: [Tên tiêu chí] -> Lỗi cố ý gián tiếp: [...] | Lỗi vô ý vì quá tự tin: [...].\nCuối cùng, cung cấp 1 câu hỏi kiểm tra nhanh giúp sinh viên định danh loại lỗi.", "n": "Một kịch bản bẫy chuột đối chiếu sắc nét; kiểm chứng K2 Đ.10 & K1 Đ.11 BLHS 2015 chính xác." }
       }
     },
     "t3": {
-      "source": "3.docx (tự thuật, chưa có ảnh hội thoại thật)",
-      "versions": {
-        "v1": { "label": "3.1 · Cơ bản", "tags": ["Không định dạng"], "prompt": "Tạo cho tôi 5 câu hỏi ôn tập về chủ đề giao dịch dân sự vô hiệu.", "output": "5 câu tự luận mở chung chung, ít giá trị luyện thi tình huống." },
-        "v2": { "label": "3.2 · Cải tiến", "tags": ["2 TN + 2 Đ/S"], "prompt": "Hãy tạo một bộ câu hỏi ôn tập gồm 4 câu hỏi về chủ đề \"Giao dịch dân sự vô hiệu theo Bộ luật Dân sự 2015\" dành cho sinh viên đại học ngành Luật. Trong đó gồm 2 câu hỏi trắc nghiệm 4 lựa chọn (A, B, C, D) và 2 câu hỏi nhận định Đúng/Sai. Yêu cầu cung cấp đáp án và giải thích ngắn gọn căn cứ pháp lý ở cuối bài.", "output": "Đúng số lượng và định dạng, nhưng trắc nghiệm dừng ở mức nhớ mốc thời hiệu." },
-        "v3": { "label": "3.3 · Nâng cao", "tags": ["Bloom", "Few-Shot"], "prompt": "Đóng vai Trưởng bộ môn Luật Dân sự đang biên soạn đề thi theo thang nhận thức Bloom về \"Giao dịch dân sự vô hiệu và hậu quả pháp lý (Điều 122 đến Điều 133 BLDS 2015)\":\n- Phần A: 2 câu trắc nghiệm Phân tích & Vận dụng (phương án nhiễu theo lỗi sai tư duy).\n- Phần B: 2 câu Nhận định Đúng/Sai mức Đánh giá theo mẫu Few-Shot:\nNhận định: Mọi giao dịch dân sự do người chưa thành niên xác lập đều đương nhiên vô hiệu. -> Đáp án: Sai. Căn cứ: Điều 21 và Điều 125 BLDS 2015.\nTrình bày đáp án riêng bên dưới kèm phân tích phương án nhiễu.", "output": "Đánh trúng ngoại lệ Điều 129 BLDS 2015 (vi phạm hình thức nhưng đã thực hiện ≥ 2/3 nghĩa vụ). Kiểm chứng Đ.21, Đ.125, Đ.129: Chính xác." }
+      "v": {
+        "v1": { "lbl": "3.1 · Cơ bản", "p": "Tạo cho tôi 5 câu hỏi ôn tập về chủ đề giao dịch dân sự vô hiệu.", "n": "5 câu tự luận mở chung chung, ít giá trị luyện thi tình huống." },
+        "v2": { "lbl": "3.2 · Cải tiến", "p": "Hãy tạo một bộ câu hỏi ôn tập gồm 4 câu hỏi về chủ đề \"Giao dịch dân sự vô hiệu theo Bộ luật Dân sự 2015\" dành cho sinh viên đại học ngành Luật. Trong đó gồm 2 câu hỏi trắc nghiệm 4 lựa chọn (A, B, C, D) và 2 câu hỏi nhận định Đúng/Sai. Yêu cầu cung cấp đáp án và giải thích ngắn gọn căn cứ pháp lý ở cuối bài.", "n": "Đúng định dạng nhưng câu trắc nghiệm mới dừng ở mức nhớ mốc thời hiệu." },
+        "v3": { "lbl": "3.3 · Nâng cao", "p": "Đóng vai Trưởng bộ môn Luật Dân sự đang biên soạn đề thi theo thang nhận thức Bloom về \"Giao dịch dân sự vô hiệu và hậu quả pháp lý (Điều 122 đến Điều 133 BLDS 2015)\":\n- Phần A: 2 câu trắc nghiệm Phân tích & Vận dụng (phương án nhiễu theo lỗi sai tư duy).\n- Phần B: 2 câu Nhận định Đúng/Sai mức Đánh giá theo mẫu Few-Shot:\nNhận định: Mọi giao dịch dân sự do người chưa thành niên xác lập đều đương nhiên vô hiệu. -> Đáp án: Sai. Căn cứ: Điều 21 và Điều 125 BLDS 2015.\nTrình bày đáp án riêng bên dưới kèm phân tích phương án nhiễu.", "n": "Chạm ngoại lệ Đ.129 BLDS 2015 (≥ 2/3 nghĩa vụ); kiểm chứng Đ.21, 125, 129 chính xác." }
       }
     },
     "ext": {
-      "source": "Ví dụ mở rộng từ web cũ (tách biệt 3.docx)",
-      "versions": {
-        "v1": { "label": "Mở rộng · Cơ bản", "tags": ["Mơ hồ"], "prompt": "Giải thích phạt vi phạm và bồi thường thiệt hại trong hợp đồng thương mại giúp tôi.", "output": "Dễ nhầm trần 8% tính trên toàn hợp đồng thay vì phần nghĩa vụ bị vi phạm." },
-        "v2": { "label": "Mở rộng · Cải tiến", "tags": ["LTM 2005"], "prompt": "Phân biệt phạt vi phạm và bồi thường thiệt hại theo Luật Thương mại 2005 cho sinh viên Luật Kinh doanh.", "output": "Dễ bỏ sót ngoại lệ giám định sai (Đ.266) và áp dụng đồng thời (Đ.307)." },
-        "v3": { "label": "Mở rộng · Nâng cao", "tags": ["Role", "Format", "Constraint"], "prompt": "[Role] Trợ giảng môn Luật Thương mại Việt Nam.\n[Task] Phân tích Điều 301 (trần 8% — ngoại lệ Đ.266), Điều 302–304 và Điều 307 LTM 2005.\n[Format] Bảng 5 tiêu chí + ví dụ HĐ 1 tỷ giao thiếu 20% (phạt tối đa 16 triệu, không phải 80 triệu).\n[Constraint] Không tự bịa số hiệu điều luật/án lệ.", "output": "HĐ 1 tỷ giao thiếu 20% (200 triệu) → phạt tối đa 8% × 200 triệu = 16 triệu; ngoại lệ giám định sai Đ.266; áp dụng đồng thời với BTTH theo Đ.307." }
+      "v": {
+        "v1": { "lbl": "Mở rộng · Cơ bản", "p": "Giải thích phạt vi phạm và bồi thường thiệt hại trong hợp đồng thương mại giúp tôi.", "n": "Dễ nhầm trần 8% tính trên toàn bộ giá trị hợp đồng." },
+        "v2": { "lbl": "Mở rộng · Cải tiến", "p": "Phân biệt phạt vi phạm và bồi thường thiệt hại theo Luật Thương mại 2005 cho sinh viên Luật Kinh doanh.", "n": "Dễ bỏ sót ngoại lệ giám định sai (Đ.266) và áp dụng đồng thời (Đ.307)." },
+        "v3": { "lbl": "Mở rộng · Nâng cao", "p": "[Role] Trợ giảng môn Luật Thương mại Việt Nam.\n[Task] Phân tích Điều 301 (trần 8% — ngoại lệ Đ.266), Điều 302–304 và Điều 307 LTM 2005.\n[Format] Bảng 5 tiêu chí + ví dụ HĐ 1 tỷ giao thiếu 20% (phạt tối đa 16 triệu, không phải 80 triệu).\n[Constraint] Không tự bịa số hiệu điều luật/án lệ.", "n": "Ví dụ mở rộng từ web cũ (tách biệt với 3.docx): 8% × 200 triệu = 16 triệu." }
       }
     }
   }

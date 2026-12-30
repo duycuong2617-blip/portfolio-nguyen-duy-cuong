@@ -14,11 +14,11 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
-  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <a href="index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
       <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="index.html" class="nav-link" aria-current="page">Trang chủ</a></li>
@@ -33,181 +33,164 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển giao diện"></button>
-        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-pdf-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
+        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           <span class="pdf-label">PDF A4</span>
         </a>
         <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
-          <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO (5-SECOND IMPACT, ~36 WORDS) -->
-    <section class="hero">
-      <div class="container hero-grid">
+    <!-- 1. HERO -->
+    <section class="home-hero">
+      <div class="container hero-split">
         <div data-reveal>
-          <span class="eyebrow">VNU1001 · QHL4 · ĐH Luật – ĐHQGHN</span>
-          <h1 class="hero-title">Nguyễn Duy <span class="grad-word">Cường</span></h1>
-          <p class="hero-role">Sinh viên Luật Kinh doanh · Nhập môn Công nghệ số và AI</p>
-          <p class="hero-desc">Hành trình kết hợp tư duy pháp lý chuẩn mực với 6 sản phẩm số, nghiên cứu nguồn mở và ứng dụng AI có trách nhiệm.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Khám phá 6 dự án →</a>
-            <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-surface" data-pdf-view="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-pdf-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">Xem Portfolio PDF</a>
+          <span class="hero-meta">VNU1001 · QHL4 · Luật Kinh doanh · ĐH Luật – ĐHQGHN</span>
+          <h1 class="hero-name">Nguyễn Duy <span>Cường</span></h1>
+          <p class="hero-line">Portfolio trưng bày 6 sản phẩm học phần Nhập môn Công nghệ số và AI — tư duy pháp lý đi cùng minh chứng gốc, dữ liệu sạch và thực hành AI có trách nhiệm.</p>
+          <div class="hero-btns">
+            <a href="#gallery" class="btn btn-primary">Xem 6 dự án →</a>
+            <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-outline" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">Mở Portfolio PDF</a>
           </div>
         </div>
-
-        <!-- Abstract Animated SVG Geometry (no fake portrait!) -->
-        <div class="hero-art" data-reveal data-d="1" aria-hidden="true">
-          <svg viewBox="0 0 400 350" width="100%" style="max-width:380px;">
-            <defs>
-              <linearGradient id="gMain" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" style="stop-color:var(--primary)"/>
-                <stop offset="100%" style="stop-color:var(--accent)"/>
-              </linearGradient>
-              <radialGradient id="gCore" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" style="stop-color:var(--accent); stop-opacity:0.35"/>
-                <stop offset="100%" style="stop-color:var(--primary); stop-opacity:0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="200" cy="175" r="140" fill="url(#gCore)" class="svg-pulse"/>
-            <g class="svg-orbit" fill="none" stroke="url(#gMain)" stroke-width="1.2">
-              <ellipse cx="200" cy="175" rx="132" ry="54" transform="rotate(-24 200 175)" opacity="0.65"/>
-              <circle cx="76" cy="134" r="5" fill="var(--accent)" stroke="none"/>
-              <circle cx="322" cy="214" r="4" fill="var(--primary)" stroke="none"/>
-            </g>
-            <g class="svg-orbit-rev" fill="none" stroke="var(--border-hi)" stroke-width="1">
-              <ellipse cx="200" cy="175" rx="112" ry="112" stroke-dasharray="5 9"/>
-              <circle cx="200" cy="63" r="4.5" fill="var(--primary)" stroke="none"/>
-            </g>
-            <!-- Stylized geometric balance + node diamond -->
-            <polygon points="200,98 268,175 200,252 132,175" fill="none" stroke="url(#gMain)" stroke-width="2"/>
-            <polygon points="200,126 244,175 200,224 156,175" fill="var(--primary-soft)" stroke="var(--border-hi)" stroke-width="1"/>
-            <line x1="168" y1="175" x2="232" y2="175" stroke="var(--accent)" stroke-width="2"/>
-            <circle cx="200" cy="175" r="7" fill="url(#gMain)"/>
-            <text x="200" y="302" text-anchor="middle" style="fill:var(--text-2)" font-family="JetBrains Mono" font-size="11" letter-spacing="2">LAW × DIGITAL × AI</text>
-          </svg>
-        </div>
+        <figure class="hero-frame" data-reveal data-d="1" style="margin:0;">
+          <img src="assets/opt/hero-banner.webp" width="1120" height="630" alt="Đồ họa minh họa cột pháp lý, giao diện kính số và cán cân công lý" />
+          <figcaption class="hero-frame-cap">
+            <span>25063062 · Digital &amp; AI Portfolio</span>
+            <span>6 sản phẩm · 41 trang báo cáo</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- SELECTED PROJECTS — ALL 6 WITH REAL PREVIEW IMAGES -->
-    <section class="section" id="projects">
+    <!-- 2. GALLERY — ALL 6 PROJECTS TOGETHER -->
+    <section class="home-gallery" id="gallery">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <div>
-            <span class="eyebrow">Selected Projects · 01–06</span>
-            <h2>Sáu sản phẩm số &amp; minh chứng</h2>
-          </div>
-          <p>Mỗi dự án mở thẳng vào sản phẩm thực tế, kèm trình xem PDF và phần phân tích chi tiết tách riêng.</p>
+        <div class="gallery-head" data-reveal>
+          <h2>Sáu dự án học tập</h2>
+          <span>01 — 06 · Chọn một mục để xem sản phẩm &amp; minh chứng</span>
         </div>
 
-        <div class="bento">
-          <!-- 01 -->
-          <a href="projects/bai-1.html" class="proj span-5" data-reveal>
-            <div class="proj-media"><img src="assets/bai1/step-09-recycle-bin-properties.webp" width="960" height="510" loading="lazy" alt="Minh chứng thực hành File Explorer Bài 1" /></div>
-            <div class="proj-body">
-              <div class="proj-kicker"><b>01</b><span>10 ảnh gốc · 1/</span></div>
-              <h3>Digital Organization</h3>
-              <p>Tổ chức tệp khoa học, phân tích 10 ảnh thực hành Windows và công cụ tạo tên tệp ISO 8601.</p>
-              <div class="proj-foot"><span class="proj-tools">Explorer · ISO 8601</span><span class="proj-cta">Khám phá →</span></div>
+        <div class="work-grid">
+          <a href="projects/bai-1.html" class="work tall" data-reveal>
+            <div class="work-img">
+              <img src="assets/bai1/step-09-recycle-bin-properties.webp" width="960" height="510" loading="lazy" alt="Ảnh minh chứng thực hành File Explorer Bài 1" />
+              <span class="work-idx">01</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Quản lý tệp tin</h3>
+                <p>10 ảnh File Explorer thật &amp; quy tắc ISO 8601.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
 
-          <!-- 02 -->
-          <a href="projects/bai-2.html" class="proj span-7" data-reveal data-d="1">
-            <div class="proj-media"><img src="assets/opt/evidence-bai2-report.webp" width="1100" height="618" loading="lazy" alt="Trang 1 báo cáo tìm kiếm học thuật 2.docx" /></div>
-            <div class="proj-body">
-              <div class="proj-kicker"><b>02</b><span>2.docx · 7 trang</span></div>
-              <h3>Digital Research</h3>
-              <p>Chiến lược 8 toán tử tìm kiếm về Remote Work kèm bộ lọc 12 nguồn đã kiểm chứng độc lập.</p>
-              <div class="proj-foot"><span class="proj-tools">Search Operators · CRAAP</span><span class="proj-cta">Khám phá →</span></div>
+          <a href="projects/bai-2.html" class="work doc-tint wide-crop" data-reveal data-d="1">
+            <div class="work-img">
+              <img src="assets/opt/evidence-bai2-report.webp" width="1100" height="618" loading="lazy" alt="Trang 1 báo cáo tìm kiếm học thuật 2.docx" />
+              <span class="work-idx">02</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Tìm kiếm học thuật</h3>
+                <p>8 toán tử nâng cao &amp; kiểm chứng 12 nguồn.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
 
-          <!-- 03 -->
-          <a href="projects/bai-3.html" class="proj span-7" data-reveal>
-            <div class="proj-media"><img src="assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo Prompt Engineering 3.docx" /></div>
-            <div class="proj-body">
-              <div class="proj-kicker"><b>03</b><span>3.docx · 10 trang</span></div>
-              <h3>AI Prompt Engineering</h3>
-              <p>Giao diện so sánh trực quan 3 tác vụ Luật học × 9 phiên bản Prompt gốc và khung S-C-A-L-E.</p>
-              <div class="proj-foot"><span class="proj-tools">CoT · Few-Shot · Bloom</span><span class="proj-cta">Mở Studio →</span></div>
+          <a href="projects/bai-3.html" class="work doc-tint tall" data-reveal data-d="2">
+            <div class="work-img">
+              <img src="assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo Prompt Engineering 3.docx" />
+              <span class="work-idx">03</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Prompt Engineering</h3>
+                <p>So sánh 3 tác vụ Luật học × 9 Prompt gốc.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
 
-          <!-- 04 -->
-          <a href="projects/bai-4.html" class="proj span-5" data-reveal data-d="1">
-            <div class="proj-media"><img src="assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" loading="lazy" alt="Phiên họp Google Meet Nhóm 19 QHL4" /></div>
-            <div class="proj-body">
-              <div class="proj-kicker"><b>04</b><span>4.docx · Nhóm 19</span></div>
-              <h3>Digital Collaboration</h3>
-              <p>Quy trình Trello, Docs, Drive, Discord cùng ảnh Google Meet thật và Video nhóm 07:47.</p>
-              <div class="proj-foot"><span class="proj-tools">Kanban · RBAC · Video</span><span class="proj-cta">Khám phá →</span></div>
+          <a href="projects/bai-4.html" class="work wide-crop" data-reveal>
+            <div class="work-img">
+              <img src="assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" loading="lazy" alt="Ảnh họp Google Meet Nhóm 19 QHL4" />
+              <span class="work-idx">04</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Hợp tác trực tuyến</h3>
+                <p>Google Meet Nhóm 19, Video 07:47 &amp; <code>4.docx</code>.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
 
-          <!-- 05 -->
-          <a href="projects/bai-5.html" class="proj span-6" data-reveal>
-            <div class="proj-media"><img src="assets/opt/preview-bai5-cover.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo Tiêu dùng xanh 5.pdf" /></div>
-            <div class="proj-body">
-              <div class="proj-kicker"><b>05</b><span>5.pdf · 9 trang</span></div>
-              <h3>AI Creative Studio</h3>
-              <p>Chuyên đề <em>Tiêu dùng xanh</em>, nhật ký Prompt 3A→3B, Infographic tái dựng và Poster hợp đồng bổ sung.</p>
-              <div class="proj-foot"><span class="proj-tools">GPT-4o · DALL-E 3 · Canva</span><span class="proj-cta">Vào Studio →</span></div>
+          <a href="projects/bai-5.html" class="work poster-tint tall" data-reveal data-d="1">
+            <div class="work-img">
+              <img src="assets/opt/preview-bai5-cover.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo Tiêu dùng xanh 5.pdf" />
+              <span class="work-idx">05</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Sáng tạo với AI</h3>
+                <p><em>Tiêu dùng xanh</em>, prompt ảnh &amp; Poster bổ sung.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
 
-          <!-- 06 -->
-          <a href="projects/bai-6.html" class="proj span-6" data-reveal data-d="1">
-            <div class="proj-media"><img src="assets/opt/preview-bai6-cover.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo AI có trách nhiệm 6.pdf" /></div>
-            <div class="proj-body">
-              <div class="proj-kicker"><b>06</b><span>6.pdf · 8 trang</span></div>
-              <h3>Responsible AI</h3>
-              <p>Sơ đồ quyết định 3 bước, so sánh ĐHQGHN/HUST/UEH, Luật 2025 và 6 nguyên tắc cá nhân.</p>
-              <div class="proj-foot"><span class="proj-tools">APA 7 · Luật SHTT · NĐ 356</span><span class="proj-cta">Trải nghiệm →</span></div>
+          <a href="projects/bai-6.html" class="work doc-tint wide-crop" data-reveal data-d="2">
+            <div class="work-img">
+              <img src="assets/opt/preview-bai6-cover.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo AI có trách nhiệm 6.pdf" />
+              <span class="work-idx">06</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>AI có trách nhiệm</h3>
+                <p>6 nguyên tắc, UEH QĐ 4002 &amp; Luật 2025.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- COMPACT SKILLS OVERVIEW (30-SECOND SCAN) -->
-    <section class="section-tight">
-      <div class="container">
-        <div class="skill-row" data-reveal>
-          <div class="skill-item"><small>01 · 02</small><strong>Dữ liệu &amp; Nghiên cứu số</strong><p>Chuẩn ISO 8601, sao lưu 3-2-1, toán tử tìm kiếm nâng cao và kiểm chứng nguồn pháp lý gốc.</p></div>
-          <div class="skill-item"><small>03 · 04</small><strong>Prompting &amp; Hợp tác</strong><p>Thiết kế Prompt có cấu trúc (S-C-A-L-E), quản trị Kanban, Suggesting Mode và phân quyền RBAC.</p></div>
-          <div class="skill-item"><small>05 · 06</small><strong>Sáng tạo &amp; Đạo đức AI</strong><p>Biên tập đa phương tiện giữ dấu ấn cá nhân, trích dẫn minh bạch và tuân thủ pháp luật 2025.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINALE BAND -->
-    <section class="section">
-      <div class="container">
-        <div class="finale-band" data-reveal>
-          <div>
-            <span class="eyebrow">Hồ sơ học thuật hoàn chỉnh</span>
-            <h2 style="font-size:clamp(1.45rem,2.4vw,1.95rem); margin-bottom:8px;">Xem bản PDF A4 &amp; toàn bộ 41 trang báo cáo gốc</h2>
-            <p style="margin:0;">Website tối ưu trải nghiệm khám phá nhanh; PDF A4 (9 trang) lưu đầy đủ phân tích, minh chứng và danh mục tham khảo.</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary" data-pdf-view="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-pdf-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">Mở PDF A4</a>
-            <a href="tong-ket.html" class="btn btn-surface">Hành trình &amp; Tổng kết</a>
+    <!-- 3. LEARNING JOURNEY SUMMARY -->
+    <section class="home-journey">
+      <div class="container journey-layout">
+        <div data-reveal>
+          <h2>Hành trình học tập</h2>
+          <p style="margin-bottom:22px;max-width:44ch;">Sáu bài tập nối tiếp nhau từ kỷ luật lưu trữ tệp đến kiểm chứng thông tin, viết prompt có cấu trúc, làm việc nhóm và thực hành đạo đức AI — nền tảng thiết thực cho nghề Luật Kinh doanh thời đại số.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">Tải / Xem PDF A4 (9 tr.)</a>
+            <a href="tong-ket.html" class="btn btn-outline">Đọc tổng kết &amp; Rubric</a>
           </div>
         </div>
+        <ul class="journey-list" data-reveal data-d="1">
+          <li><b>01</b><div><strong>Quản lý tệp &amp; phiên bản</strong><span>Chuẩn ISO 8601, bật đuôi tệp và sao lưu 3-2-1.</span></div></li>
+          <li><b>02</b><div><strong>Nghiên cứu nguồn mở</strong><span>Toán tử nâng cao và kiểm chứng chéo văn bản gốc.</span></div></li>
+          <li><b>03</b><div><strong>Prompt Engineering</strong><span>Cấu trúc Role, CoT, Few-Shot và thang Bloom.</span></div></li>
+          <li><b>04</b><div><strong>Hợp tác số an toàn</strong><span>Quy trình nhóm, Suggesting Mode và phân quyền RBAC.</span></div></li>
+          <li><b>05</b><div><strong>Sáng tạo có kiểm soát</strong><span>Giữ giọng viết cá nhân, tách lớp tranh AI và chữ Việt.</span></div></li>
+          <li><b>06</b><div><strong>Đạo đức &amp; Pháp lý AI</strong><span>Minh bạch APA 7, Luật SHTT và NĐ 356/2025/NĐ-CP.</span></div></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container foot-row">
-      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
-      <span><a href="tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="tong-ket.html">Tổng kết &amp; AI Disclosure</a> · <a href="https://github.com/duycuong2617-blip/portfolio-nguyen-duy-cuong" target="_blank" rel="noopener">GitHub ↗</a></span>
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — Trường ĐH Luật, ĐHQGHN</span>
+      <span><a href="tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="tong-ket.html">Tổng kết &amp; Minh bạch AI</a> · <a href="https://github.com/duycuong2617-blip/portfolio-nguyen-duy-cuong" target="_blank" rel="noopener">GitHub ↗</a></span>
     </div>
   </footer>
 

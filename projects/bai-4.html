@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 4 · Digital Collaboration — Nguyễn Duy Cường</title>
-  <meta name="description" content="Báo cáo 4.docx (Trello, Docs, Drive, Discord) tách bạch với minh chứng trực tiếp Nhóm 19 · QHL4 (Google Meet 12/11/2026 & Video 07:47)." />
+  <meta name="description" content="Minh chứng trực tiếp Nhóm 19 · QHL4 (ảnh Google Meet 12/11/2026 & Video 07:47) và báo cáo hợp tác trực tuyến 4.docx (7 trang)." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,11 +13,11 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
-  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-dot">NC</span><strong>Nguyễn Duy Cường</strong></a>
+      <a href="../index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
       <nav aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
           <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
@@ -32,134 +32,111 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Đổi giao diện"></button>
-        <a href="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf-view="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-pdf-title="Báo cáo Bài 4 — Hợp tác trực tuyến (7 trang)"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="pdf-label">PDF 7tr</span></a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-title="Báo cáo Bài 4 — Hợp tác trực tuyến (7 trang)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="pdf-label">PDF 7tr</span>
+        </a>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="page-head" data-reveal>
-      <div class="crumbs"><a href="../index.html">Trang chủ</a> / Dự án 04</div>
-      <div class="page-head-row">
+    <section class="proj-header" data-reveal>
+      <a href="../index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
+      <div class="proj-title-row">
         <div>
-          <span class="eyebrow">Bài 4 · Digital Collaboration</span>
-          <h1>Hợp tác trực tuyến &amp; Nhóm 19</h1>
-          <p class="page-lead">Ưu tiên minh chứng nhóm thật (Google Meet &amp; Video 07:47), tách rõ với quy trình tự thuật trong <code>4.docx</code>.</p>
+          <span class="proj-num-label">04 · Digital Collaboration · Nhóm 19 · QHL4</span>
+          <h1>Hợp tác trực tuyến</h1>
+          <p class="proj-goal">Phối hợp 5 thành viên qua Google Meet, Trello, Docs, Drive và Discord; ưu tiên minh chứng thật (ảnh họp &amp; Video 07:47) và nêu rõ trạng thái từng liên kết.</p>
         </div>
-        <span class="tag tag-danger">3/4 link Drive/Docs HTTP 404</span>
-      </div>
-
-      <div class="five-strip">
-        <div class="five-cell"><small>Đã làm gì</small><strong>Phụ trách Kết luận &amp; Định hướng (Phần 5)</strong></div>
-        <div class="five-cell"><small>Công cụ</small><strong>Meet · Trello · Docs · Drive · Discord</strong></div>
-        <div class="five-cell"><small>Sản phẩm</small><strong>Video 07:47 &amp; Báo cáo <code>4.docx</code></strong></div>
-        <div class="five-cell"><small>Kỹ năng</small><strong>Kanban · Suggesting · RBAC</strong></div>
-        <div class="five-cell"><small>Minh chứng</small><strong>Ảnh Meet 12/11 &amp; Video <code>200 OK</code></strong></div>
+        <button type="button" class="btn btn-primary" data-pdf="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-title="Báo cáo Bài 4 — Hợp tác trực tuyến (7 trang)">Xem báo cáo đầy đủ</button>
       </div>
     </section>
 
-    <!-- REAL EVIDENCE FIRST -->
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>Minh chứng trực tiếp · Nhóm 19 (QHL4)</h2></div>
-      <div class="grid-2" style="align-items:start;">
-        <div class="card-clean" style="padding:12px;">
-          <img src="../assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" loading="lazy" alt="Ảnh họp Google Meet Nhóm 19 ngày 12/11/2026" style="border-radius:10px; cursor:zoom-in;" data-lightbox="../assets/opt/evidence-bai4-meet-clean.webp" data-title="Google Meet · 12/11/2026 (22:12)" data-caption="Đã làm mờ mã phòng & Zalo. Lưu ý khách quan: cả 5 thành viên tắt mic/cam khi chụp." />
-          <p style="font-size:0.78rem; margin:8px 0 0;">Họp 22:12 ngày 12/11/2026 (đã ẩn mã phòng &amp; Zalo; cả 5 SV tắt mic/cam).</p>
+    <section class="showcase" data-reveal>
+      <div class="shot-frame">
+        <img src="../assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" alt="Ảnh họp Google Meet Nhóm 19 lúc 22:12 ngày 12/11/2026" data-lightbox="../assets/opt/evidence-bai4-meet-clean.webp" data-title="Google Meet · Nhóm 19 (12/11/2026)" data-caption="Đã làm mờ mã phòng và tab cá nhân/Zalo. Ghi nhận khách quan: cả 5 thành viên đều tắt mic và camera tại thời điểm chụp." />
+        <div class="shot-bar">
+          <span>Google Meet · 22:12 ngày 12/11/2026 (đã ẩn mã phòng &amp; Zalo; cả 5 thành viên tắt mic/cam).</span>
+          <button type="button" class="btn btn-outline btn-sm" data-lightbox="../assets/opt/evidence-bai4-meet-clean.webp" data-title="Google Meet · Nhóm 19 (12/11/2026)">Phóng to</button>
         </div>
+      </div>
+    </section>
+
+    <section class="brief-grid" data-reveal>
+      <div>
+        <h2>Quá trình thực hiện</h2>
+        <ul class="brief-list">
+          <li>Phân chia 5 phần việc rõ ràng giữa 5 thành viên Nhóm 19 (Lớp QHL4).</li>
+          <li><strong>Đóng góp cá nhân:</strong> Nguyễn Duy Cường (<code>25063062</code>) phụ trách Phần 5 — Kết luận &amp; Định hướng.</li>
+          <li>Áp dụng Suggesting Mode, Checklist, nhãn hạn nộp và phân quyền RBAC trên Drive (theo <code>4.docx</code>).</li>
+          <li>Ghi nhận trung thực: <code>4.docx</code> chưa nhúng ảnh Trello/Docs/Discord và còn placeholder <code>[Tên đề tài dự án nhóm]</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Phân công Nhóm 19</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Thành viên</th><th>MSSV</th><th>Phần việc</th></tr></thead>
             <tbody>
-              <tr><td>Vũ Ngọc Diệp</td><td><code>25063065</code></td><td>Điều phối, P1</td></tr>
-              <tr><td>Nguyễn Thị Khánh Chi</td><td><code>25063057</code></td><td>Tra cứu/HĐ, P2</td></tr>
-              <tr><td>Nguyễn Huy Dũng</td><td><code>25063069</code></td><td>Prompt, P3</td></tr>
-              <tr><td>Lê Thế Cường</td><td><code>25063061</code></td><td>Lợi ích/Thách thức, P4</td></tr>
-              <tr style="background:var(--primary-soft);"><td><strong>Nguyễn Duy Cường</strong></td><td><code>25063062</code></td><td><strong>Kết luận &amp; Định hướng, P5</strong></td></tr>
+              <tr><td>Vũ Ngọc Diệp</td><td><code>25063065</code></td><td>Điều phối · P1</td></tr>
+              <tr><td>Nguyễn Thị Khánh Chi</td><td><code>25063057</code></td><td>Tra cứu · P2</td></tr>
+              <tr><td>Nguyễn Huy Dũng</td><td><code>25063069</code></td><td>Prompt · P3</td></tr>
+              <tr><td>Lê Thế Cường</td><td><code>25063061</code></td><td>Lợi ích/Rủi ro · P4</td></tr>
+              <tr><td><strong>Nguyễn Duy Cường</strong></td><td><code>25063062</code></td><td><strong>Kết luận · P5</strong></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- PRODUCT SHELF WITH HONEST HTTP STATUS -->
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head"><h2>Sản phẩm &amp; Trạng thái liên kết (kiểm tra ẩn danh 29/12/2026)</h2></div>
-      <div class="shelf">
-        <div class="product-card">
-          <div class="product-thumb">MP4</div>
-          <div class="product-info">
-            <strong>Video Nhóm 19 (07:47)</strong>
-            <small>Google Drive · HTTP 200 OK</small>
-            <div class="product-actions"><a href="https://drive.google.com/file/d/1WGAnrti5B0h424XMDHwG-BF3KCPYiV4H/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Xem Video ↗</a></div>
+    <section class="evidence-row" data-reveal>
+      <div class="ev-card">
+        <div class="ev-thumb">MP4</div>
+        <div>
+          <strong>Video thuyết trình Nhóm 19 (07:47)</strong>
+          <small><span class="status-txt status-ok">HTTP 200 OK</span> · Google Drive công khai</small>
+          <div class="ev-actions">
+            <a href="https://drive.google.com/file/d/1WGAnrti5B0h424XMDHwG-BF3KCPYiV4H/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Xem Video ↗</a>
           </div>
         </div>
-        <div class="product-card">
-          <div class="product-thumb"><img src="../assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" alt="Ảnh bìa báo cáo 4" /></div>
-          <div class="product-info">
-            <strong>Báo cáo cá nhân (<code>4.docx</code>)</strong>
-            <small>PDF · 7 trang · 255 KB</small>
-            <div class="product-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-pdf-view="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-pdf-title="Báo cáo Bài 4 — Hợp tác trực tuyến (7 trang)">Xem PDF</button>
-              <a href="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" download class="btn btn-surface btn-sm">Tải</a>
-            </div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-thumb"><img src="../assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" loading="lazy" alt="Báo cáo cá nhân 4.docx" /></div>
+        <div>
+          <strong>Báo cáo cá nhân (<code>4.docx</code>)</strong>
+          <small>PDF · 7 trang · 255 KB · ký 10/11/2026</small>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-pdf="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-title="Báo cáo Bài 4 — Hợp tác trực tuyến (7 trang)">Xem PDF</button>
+            <a href="../docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
           </div>
         </div>
-        <div class="product-card broken">
-          <div class="product-thumb">404</div>
-          <div class="product-info">
-            <strong>Thư mục Drive sản phẩm nhóm</strong>
-            <small>HTTP 404 Not Found (không phải lỗi quyền 403)</small>
-          </div>
+      </div>
+      <div class="ev-card dead">
+        <div class="ev-thumb">404</div>
+        <div>
+          <strong>Thư mục Drive sản phẩm nhóm</strong>
+          <small><span class="status-txt status-danger">HTTP 404 Not Found</span> (kiểm tra ẩn danh 29/12/2026 — không phải lỗi 403)</small>
         </div>
-        <div class="product-card broken">
-          <div class="product-thumb">404</div>
-          <div class="product-info">
-            <strong>Kịch bản &amp; Báo cáo Docs chung</strong>
-            <small>Cả 2 link đều trả HTTP 404 Not Found</small>
-          </div>
+      </div>
+      <div class="ev-card dead">
+        <div class="ev-thumb">404</div>
+        <div>
+          <strong>Kịch bản &amp; Báo cáo Google Docs chung</strong>
+          <small><span class="status-txt status-danger">HTTP 404 Not Found</span> (chờ sinh viên cấp lại URL đang hoạt động)</small>
         </div>
       </div>
     </section>
 
-    <!-- RECONSTRUCTED KANBAN / TIMELINE (CLEARLY LABELED) -->
-    <section class="sub-sec" data-reveal>
-      <div class="sub-head">
-        <h2>Quy trình 7 ngày (tái hiện từ <code>4.docx</code>)</h2>
-        <div class="seg">
-          <button type="button" class="seg-btn active" data-ws-tab="wsKanban">Kanban</button>
-          <button type="button" class="seg-btn" data-ws-tab="wsTimeline">Timeline 7 ngày</button>
-        </div>
-      </div>
-      <div class="notice"><strong>Lưu ý minh bạch:</strong> <code>4.docx</code> còn placeholder <code>[Tên đề tài dự án nhóm]</code> và chưa nhúng 9 ảnh Trello/Docs/Discord.</div>
-
-      <div class="ws-view" id="wsKanban">
-        <div class="kanban">
-          <div class="k-col"><h4>KHỞI TẠO</h4>
-            <button type="button" class="k-card" data-title="1. Thiết lập không gian" data-status="Ngày 1" data-due="Cuối Ngày 1" data-out="Cây Drive & thẻ Trello" data-src="Tự thuật 4.docx"><strong>Thiết lập kế hoạch</strong><span>Ngày 1</span></button>
-            <button type="button" class="k-card" data-title="2. Thu thập tài liệu" data-status="Ngày 2" data-due="Cuối Ngày 2" data-out="Nguồn tham khảo" data-src="Tự thuật 4.docx"><strong>Tổng hợp nguồn</strong><span>Ngày 2</span></button>
-          </div>
-          <div class="k-col"><h4>ĐANG LÀM</h4><button type="button" class="k-card" data-title="3. Soạn bản thảo" data-status="Ngày 3–4" data-due="Cuối Ngày 4" data-out="Google Docs chung" data-src="Tự thuật 4.docx"><strong>Soạn thảo chuyên môn</strong><span>Ngày 4</span></button></div>
-          <div class="k-col"><h4>CHỜ DUYỆT</h4><button type="button" class="k-card" data-title="4. Phản biện chéo" data-status="Ngày 5–6" data-due="Trưa Ngày 6" data-out="Suggesting Mode" data-src="Tự thuật 4.docx"><strong>Phản biện chéo</strong><span>Ngày 6</span></button></div>
-          <div class="k-col"><h4>HOÀN THÀNH</h4><button type="button" class="k-card" data-title="5. Khóa quyền & bàn giao" data-status="Ngày 7" data-due="Chiều Ngày 7" data-out="Archive & RBAC" data-src="Tự thuật 4.docx"><strong>Rà soát &amp; Bàn giao</strong><span>Ngày 7</span></button></div>
-        </div>
-      </div>
-
-      <div class="ws-view is-hidden" id="wsTimeline">
-        <div class="tl-list">
-          <div class="tl-item"><b>NGÀY 1–2</b><span>Khởi tạo Trello + Drive → Checkpoint 1 (100% nguồn tham khảo).</span></div>
-          <div class="tl-item"><b>NGÀY 3–4</b><span>Soạn thảo Google Docs → Checkpoint 2 (chuyển Chờ duyệt).</span></div>
-          <div class="tl-item"><b>NGÀY 5–6</b><span>Phản biện qua Suggesting Mode → Checkpoint 3 (đóng comment).</span></div>
-          <div class="tl-item"><b>NGÀY 7</b><span>Chuyển bản cũ vào Archive, khóa quyền Viewer &amp; bàn giao.</span></div>
-        </div>
-      </div>
-
-      <details class="deep-drawer" style="margin-top:16px;">
-        <summary>Xem ma trận phân quyền RBAC &amp; 3 thách thức/giải pháp (4.docx)</summary>
-        <p style="font-size:0.85rem;"><strong>RBAC:</strong> <code>02.1_NguonThamKhao</code> (Viewer), <code>03.1_PhanViec</code> (Commenter/Suggesting), <code>04_SanPham_HoanThien</code> (Viewer qua link), <code>05_LuuTru_BanCu_Archive</code> (Restricted). <strong>3 giải pháp:</strong> Quy tắc đúng kênh Discord; Editing phần mình/Suggesting phần bạn + 3 checkpoint; chuẩn hóa tên tệp.</p>
-      </details>
-    </section>
+    <details class="more-info" data-reveal>
+      <summary>Ghi chú mở rộng: Quy trình 7 ngày, RBAC &amp; 3 giải pháp (tự thuật 4.docx)</summary>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>Lộ trình 7 ngày (theo báo cáo):</strong> Ngày 1–2 thiết lập Trello/Drive &amp; nguồn → Ngày 3–4 soạn thảo Google Docs → Ngày 5–6 phản biện chéo bằng Suggesting Mode → Ngày 7 lưu trữ Archive và khóa quyền Viewer.</p>
+      <p style="font-size:0.88rem;"><strong>Phân quyền RBAC:</strong> <code>02.1_NguonThamKhao</code> (Viewer), <code>03.1_PhanViec</code> (Suggesting), <code>04_SanPham_HoanThien</code> (Viewer qua link), <code>05_LuuTru_Archive</code> (Restricted). Các con số tự thuật (như số lượt tương tác) không gắn nhãn “đã xác minh độc lập” do thiếu ảnh chụp lịch sử Trello/Docs.</p>
+    </details>
 
     <nav class="pager" aria-label="Chuyển dự án">
       <a href="bai-3.html"><small>← Trước đó</small><strong>Bài 3 · AI Prompt Engineering</strong></a>
@@ -167,7 +144,12 @@
     </nav>
   </main>
 
-  <footer class="site-footer"><div class="container foot-row"><span>© 2026 Nguyễn Duy Cường (25063062 · QHL4)</span><span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span></div></footer>
+  <footer class="site-footer">
+    <div class="container foot-row">
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
+      <span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../app.js"></script>
 </body>
