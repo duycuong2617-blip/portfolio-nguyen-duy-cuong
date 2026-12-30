@@ -3,151 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài 1 · Digital Organization — Nguyễn Duy Cường</title>
-  <meta name="description" content="10 ảnh minh chứng thực hành Windows File Explorer gốc (17/10/2026) và quy chuẩn đặt tên tệp ISO 8601." />
+  <title>Bài 1 · Quản lý tệp tin — Nguyễn Duy Cường</title>
+  <meta name="description" content="10 ảnh minh chứng thực hành Windows File Explorer gốc (17/10/2026) và quy chuẩn đặt tên ISO 8601." />
+  <meta name="theme-color" content="#090E1A" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/lenis.css" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"><span class="curtain-label" id="curtainLabel"></span></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
-      <nav aria-label="Điều hướng chính">
+      <a href="../index.html" class="brand" data-curtain="Trang chủ"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
+      <nav class="nav-wrap" aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
-          <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="bai-1.html" class="nav-link" aria-current="page">Bài 1</a></li>
-          <li><a href="bai-2.html" class="nav-link">Bài 2</a></li>
-          <li><a href="bai-3.html" class="nav-link">Bài 3</a></li>
-          <li><a href="bai-4.html" class="nav-link">Bài 4</a></li>
-          <li><a href="bai-5.html" class="nav-link">Bài 5</a></li>
-          <li><a href="bai-6.html" class="nav-link">Bài 6</a></li>
-          <li><a href="../tong-ket.html" class="nav-link">Tổng kết</a></li>
-          <li><a href="../tai-lieu.html" class="nav-link">Tài liệu</a></li>
+          <li class="nav-pill" id="navPill" aria-hidden="true"></li>
+          <li><a href="../index.html" class="nav-link" data-curtain="Trang chủ">Trang chủ</a></li>
+          <li><a href="bai-1.html" class="nav-link" aria-current="page" data-curtain="01 · Quản lý tệp tin">Bài 1</a></li>
+          <li><a href="bai-2.html" class="nav-link" data-curtain="02 · Tìm kiếm học thuật">Bài 2</a></li>
+          <li><a href="bai-3.html" class="nav-link" data-curtain="03 · Prompt Engineering">Bài 3</a></li>
+          <li><a href="bai-4.html" class="nav-link" data-curtain="04 · Hợp tác trực tuyến">Bài 4</a></li>
+          <li><a href="bai-5.html" class="nav-link" data-curtain="05 · Sáng tạo với AI">Bài 5</a></li>
+          <li><a href="bai-6.html" class="nav-link" data-curtain="06 · AI có trách nhiệm">Bài 6</a></li>
+          <li><a href="../tong-ket.html" class="nav-link" data-curtain="Tổng kết">Tổng kết</a></li>
+          <li><a href="../tai-lieu.html" class="nav-link" data-curtain="Kho tài liệu">Tài liệu</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
-        <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
+        <button type="button" class="icon-btn magnetic" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf magnetic" data-pdf="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="pdf-label">PDF A4</span>
+          <span>PDF A4</span>
         </a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="proj-header" data-reveal>
-      <a href="../index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
-      <div class="proj-title-row">
-        <div>
-          <span class="proj-num-label">01 · Digital Organization · Thư mục 1/</span>
-          <h1>Quản lý tệp tin &amp; thư mục</h1>
-          <p class="proj-goal">Thực hành vòng đời tệp trên Windows File Explorer (17/10/2026) và chuẩn hóa quy tắc đặt tên học liệu Luật Kinh doanh theo ISO 8601.</p>
-        </div>
-        <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-outline" data-pdf="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Mục Bài 1">Xem trong PDF A4</a>
-      </div>
+    <section class="cs-hero">
+      <a href="../index.html" class="back-link" data-curtain="Trang chủ">← Về bộ sưu tập 6 dự án</a>
+      <span class="cs-kicker">01 · Digital Organization · Thư mục 1/</span>
+      <h1><span class="mask-line"><span>Quản lý tệp tin &amp; thư mục</span></span></h1>
     </section>
 
-    <section class="showcase" data-reveal>
-      <div class="shot-frame">
-        <img id="bai1Shot" src="../assets/bai1/step-01-tao-thu-muc.webp" width="960" height="510" alt="01 · Tạo thư mục D:\ThucHanh_NguyenDuyCuong" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Minh chứng Bài 1" data-caption="01 · 12:53 PM — Tạo thư mục D:\ThucHanh_NguyenDuyCuong (đã làm mờ 3 thư mục cá nhân)." />
-        <div class="shot-bar">
-          <span id="bai1Cap">01 · 12:53 PM — Tạo thư mục D:\ThucHanh_NguyenDuyCuong (đã làm mờ 3 thư mục cá nhân).</span>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button type="button" class="btn btn-outline btn-sm" id="bai1Prev" aria-label="Ảnh trước">←</button>
-            <button type="button" class="btn btn-outline btn-sm" id="bai1Next" aria-label="Ảnh sau">→</button>
-            <button type="button" class="btn btn-primary btn-sm" id="bai1Zoom" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Minh chứng Bài 1">Phóng to</button>
+    <section class="cs-split">
+      <div class="cs-visual">
+        <div class="shot-frame">
+          <img id="bai1Shot" src="../assets/bai1/step-01-tao-thu-muc.webp" width="960" height="510" alt="01 · Tạo thư mục D:\ThucHanh_NguyenDuyCuong" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Minh chứng Bài 1" data-caption="01 · 12:53 PM — Tạo thư mục D:\ThucHanh_NguyenDuyCuong (đã làm mờ 3 thư mục cá nhân)." />
+          <div class="shot-bar">
+            <span id="bai1Cap">01 · 12:53 PM — Tạo thư mục D:\ThucHanh_NguyenDuyCuong (đã làm mờ 3 thư mục cá nhân).</span>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-outline btn-sm" id="bai1Prev" aria-label="Ảnh trước">←</button>
+              <button type="button" class="btn btn-outline btn-sm" id="bai1Next" aria-label="Ảnh sau">→</button>
+              <button type="button" class="btn btn-primary btn-sm" id="bai1Zoom" data-lightbox="../assets/bai1/step-01-tao-thu-muc.webp" data-title="Minh chứng Bài 1">Phóng to</button>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="filmstrip" role="group" aria-label="Chọn ảnh minh chứng từ 01 đến 10">
-        <button type="button" class="film-btn active">01</button>
-        <button type="button" class="film-btn">02</button>
-        <button type="button" class="film-btn">03</button>
-        <button type="button" class="film-btn">04</button>
-        <button type="button" class="film-btn">05</button>
-        <button type="button" class="film-btn">06</button>
-        <button type="button" class="film-btn">07</button>
-        <button type="button" class="film-btn">08</button>
-        <button type="button" class="film-btn">09</button>
-        <button type="button" class="film-btn">10</button>
-      </div>
-    </section>
-
-    <section class="brief-grid" data-reveal>
-      <div>
-        <h2>Quá trình thực hiện</h2>
-        <ul class="brief-list">
-          <li>Khởi tạo thư mục gốc <code>D:\ThucHanh_NguyenDuyCuong</code> và thư mục con <code>TaiLieu</code>.</li>
-          <li>Thực hiện tạo, đổi tên và di chuyển các tệp <code>GhiChuQuanTrong.txt.</code>, <code>DiChuyen.txt.</code>.</li>
-          <li>Xóa vĩnh viễn tệp trong <code>TaiLieu</code>, kiểm tra <code>Recycle Bin → Properties</code> và khôi phục.</li>
-          <li>Phát hiện lỗi thừa dấu chấm <code>.txt.</code> qua menu WinRAR <code>.txt..rar</code> ở ảnh 07.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Kết quả &amp; kỹ năng</h2>
-        <ul class="brief-list">
-          <li><strong>Minh chứng thật:</strong> 10 ảnh liên tiếp (12:53–13:03 ngày 17/10/2026), đã cắt taskbar.</li>
-          <li><strong>Kỹ năng đạt được:</strong> Phân cấp thư mục học phần, đặt tên ISO 8601 và ý thức bật đuôi tệp.</li>
-          <li><strong>Lưu ý trung thực:</strong> Tệp thực hành gốc rỗng <code>0 KB</code>; không nêu số giây tiết kiệm chưa đo.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="evidence-row" data-reveal>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="../assets/bai1/step-09-recycle-bin-properties.webp" width="960" height="510" loading="lazy" alt="Ảnh Recycle Bin Properties" /></div>
-        <div>
-          <strong>Bộ 10 ảnh gốc thư mục <code>1/</code></strong>
-          <small>WebP dẫn xuất · bảo toàn độ rõ chữ · 17/10/2026</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-lightbox="../assets/bai1/step-09-recycle-bin-properties.webp" data-title="Ảnh 09 — Recycle Bin Properties" data-caption="Khôi phục đúng đường dẫn gốc TaiLieu.">Xem ảnh 09</button>
-            <button type="button" class="btn btn-outline btn-sm" data-lightbox="../assets/bai1/step-07-menu-xoa-tep.webp" data-title="Ảnh 07 — Lỗi .txt..rar" data-caption="WinRAR hiển thị .txt..rar chứng minh tệp bị gõ dư dấu chấm do ẩn đuôi tệp.">Xem ảnh 07</button>
-          </div>
+        <div class="filmstrip" role="group" aria-label="Chọn ảnh minh chứng từ 01 đến 10">
+          <button type="button" class="film-btn active">01</button><button type="button" class="film-btn">02</button><button type="button" class="film-btn">03</button><button type="button" class="film-btn">04</button><button type="button" class="film-btn">05</button>
+          <button type="button" class="film-btn">06</button><button type="button" class="film-btn">07</button><button type="button" class="film-btn">08</button><button type="button" class="film-btn">09</button><button type="button" class="film-btn">10</button>
         </div>
       </div>
-      <div class="ev-card">
-        <div class="ev-thumb">ISO</div>
+
+      <aside class="cs-aside">
         <div>
-          <strong>Quy chuẩn đặt tên tệp đề xuất</strong>
-          <small id="isoSample">20261120_VNU1001_BT_TieuDungXanh_v1.0.pdf</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-outline btn-sm js-copy" data-copy-target="isoSample" data-msg="Đã chép mẫu ISO 8601.">Sao chép mẫu</button>
-            <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-outline btn-sm" data-pdf="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 (9 trang)">Mở PDF A4</a>
+          <h2>Mục tiêu</h2>
+          <p class="cs-goal">Thực hành trọn vòng đời tệp trên Windows File Explorer (17/10/2026) và chuẩn hóa đặt tên theo ISO 8601.</p>
+        </div>
+        <div class="cs-divider"></div>
+        <div>
+          <h2>Quá trình</h2>
+          <ul class="cs-list">
+            <li>Tạo <code>D:\ThucHanh_NguyenDuyCuong\TaiLieu</code>.</li>
+            <li>Tạo, đổi tên và di chuyển <code>GhiChuQuanTrong.txt.</code>, <code>DiChuyen.txt.</code>.</li>
+            <li>Xóa vĩnh viễn tệp và khôi phục từ <code>Recycle Bin</code>.</li>
+            <li>Phát hiện lỗi dư dấu chấm qua <code>.txt..rar</code> (ảnh 07).</li>
+          </ul>
+        </div>
+        <div class="cs-divider"></div>
+        <div>
+          <h2>Kết quả &amp; kỹ năng</h2>
+          <ul class="cs-list">
+            <li><strong>10 ảnh thật</strong> liên tiếp (12:53–13:03), cắt taskbar.</li>
+            <li>Phân cấp thư mục, bật đuôi tệp và sao lưu 3-2-1.</li>
+            <li>Tệp gốc <code>0 KB</code>; không bịa số giây tiết kiệm.</li>
+          </ul>
+        </div>
+        <div class="cs-aside-cta">
+          <a href="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary magnetic" data-pdf="../docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Mục Bài 1">Xem báo cáo PDF</a>
+          <button type="button" class="btn btn-outline js-copy" data-copy="20261120_VNU1001_BT_TieuDungXanh_v1.0.pdf" data-msg="Đã chép mẫu ISO 8601.">Chép mẫu ISO</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="evidence-sec" data-gsap="fade">
+      <h2>Minh chứng tiêu biểu</h2>
+      <div class="ev-grid">
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="../assets/bai1/step-09-recycle-bin-properties.webp" width="960" height="510" loading="lazy" alt="Ảnh Recycle Bin Properties" /></div>
+          <div>
+            <strong>Ảnh 09 · Recycle Bin Properties</strong>
+            <small>Xác minh đường dẫn gốc <code>TaiLieu</code> và nút Restore.</small>
+            <div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-lightbox="../assets/bai1/step-09-recycle-bin-properties.webp" data-title="Ảnh 09 — Recycle Bin Properties">Xem lớn</button></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="../assets/bai1/step-07-menu-xoa-tep.webp" width="960" height="510" loading="lazy" alt="Ảnh 07 lỗi .txt..rar" /></div>
+          <div>
+            <strong>Ảnh 07 · Phát hiện lỗi <code>.txt..rar</code></strong>
+            <small>Minh họa rủi ro khi tắt tùy chọn hiện đuôi tệp.</small>
+            <div class="ev-actions"><button type="button" class="btn btn-outline btn-sm" data-lightbox="../assets/bai1/step-07-menu-xoa-tep.webp" data-title="Ảnh 07 — Lỗi .txt..rar">Xem lớn</button></div>
           </div>
         </div>
       </div>
     </section>
 
-    <details class="more-info" data-reveal>
-      <summary>Ghi chú mở rộng: Cây thư mục đề xuất, quy tắc Đúng/Sai &amp; sao lưu 3-2-1</summary>
-      <p style="font-size:0.88rem;margin-bottom:10px;"><strong>Cấu trúc thực tế (17/10/2026):</strong> <code>D:\ThucHanh_NguyenDuyCuong\TaiLieu\</code>. Cấu trúc đề xuất 3 cấp cho sinh viên Luật Kinh doanh gồm: <code>00_HoSoCaNhan\</code>, <code>01_MonHoc_2026_HK1\VNU1001\</code>, <code>02_VanBanPhapLuat_Goc\</code>, <code>03_DuAn_MootCourt\</code>, <code>99_LuuTru_Archive\</code>.</p>
-      <p style="font-size:0.88rem;margin-bottom:10px;"><strong>Đúng / Sai:</strong> Đúng: <code>20261229_LTM_HD_HopDongMuaBan_v1.0.docx</code> · Sai: <code>GhiChuQuanTrong.txt.</code>, <code>bao cao final??.docx</code>.</p>
-      <p style="font-size:0.88rem;"><strong>Sao lưu 3-2-1:</strong> 3 bản sao · 2 phương tiện (SSD + ổ cứng ngoài) · 1 bản đám mây tách biệt. Tránh mất phiên bản hợp đồng khi rà soát nhiều vòng.</p>
+    <details class="more-info" data-gsap="fade">
+      <summary>Ghi chú mở rộng: Cây thư mục đề xuất 3 cấp, Đúng/Sai &amp; sao lưu 3-2-1</summary>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>Đề xuất 3 cấp cho sinh viên Luật Kinh doanh:</strong> <code>00_HoSoCaNhan\</code> · <code>01_MonHoc_2026_HK1\VNU1001\</code> · <code>02_VanBanPhapLuat_Goc\</code> · <code>03_DuAn_MootCourt\</code> · <code>99_LuuTru_Archive\</code>.</p>
+      <p style="font-size:0.88rem;"><strong>Quy tắc:</strong> Đúng: <code>20261229_LTM_HD_HopDongMuaBan_v1.0.docx</code> · Sai: <code>GhiChuQuanTrong.txt.</code> · <strong>3-2-1:</strong> 3 bản sao · 2 phương tiện · 1 đám mây tách biệt.</p>
     </details>
 
-    <nav class="pager" aria-label="Chuyển dự án">
-      <a href="../index.html"><small>← Trang chủ</small><strong>Bộ sưu tập 6 dự án</strong></a>
-      <a href="bai-2.html" class="next"><small>Tiếp theo →</small><strong>Bài 2 · Digital Research</strong></a>
-    </nav>
+    <a href="bai-2.html" class="next-banner" data-curtain="02 · Tìm kiếm học thuật">
+      <div><small>Dự án tiếp theo</small><strong>02 · Tìm kiếm &amp; đánh giá thông tin</strong></div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer class="site-footer">
     <div class="container foot-row">
-      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
-      <span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span>
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — Trường Đại học Luật, ĐHQGHN</span>
+      <span><a href="../tai-lieu.html" data-curtain="Kho tài liệu">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html" data-curtain="Tổng kết">Tổng kết</a></span>
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../vendor/lenis.min.js"></script>
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/ScrollTrigger.min.js"></script>
   <script src="../app.js"></script>
 </body>
 </html>

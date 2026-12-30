@@ -4,176 +4,127 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tài liệu &amp; PDF — Nguyễn Duy Cường</title>
-  <meta name="description" content="Xem trực tiếp và tải xuống Portfolio PDF A4 (9 trang), 5 báo cáo gốc (41 trang), Video Nhóm 19 và danh mục văn bản pháp luật đã xác minh." />
+  <meta name="description" content="Xem trực tiếp và tải Portfolio PDF A4 (9 trang), 5 báo cáo gốc (41 trang), Video Nhóm 19 và danh mục văn bản pháp luật." />
+  <meta name="theme-color" content="#090E1A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"><span class="curtain-label" id="curtainLabel"></span></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
-      <nav aria-label="Điều hướng chính">
+      <a href="index.html" class="brand" data-curtain="Trang chủ"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
+      <nav class="nav-wrap" aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
-          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="projects/bai-1.html" class="nav-link">Bài 1</a></li>
-          <li><a href="projects/bai-2.html" class="nav-link">Bài 2</a></li>
-          <li><a href="projects/bai-3.html" class="nav-link">Bài 3</a></li>
-          <li><a href="projects/bai-4.html" class="nav-link">Bài 4</a></li>
-          <li><a href="projects/bai-5.html" class="nav-link">Bài 5</a></li>
-          <li><a href="projects/bai-6.html" class="nav-link">Bài 6</a></li>
-          <li><a href="tong-ket.html" class="nav-link">Tổng kết</a></li>
-          <li><a href="tai-lieu.html" class="nav-link" aria-current="page">Tài liệu</a></li>
+          <li class="nav-pill" id="navPill" aria-hidden="true"></li>
+          <li><a href="index.html" class="nav-link" data-curtain="Trang chủ">Trang chủ</a></li>
+          <li><a href="projects/bai-1.html" class="nav-link" data-curtain="01 · Quản lý tệp tin">Bài 1</a></li>
+          <li><a href="projects/bai-2.html" class="nav-link" data-curtain="02 · Tìm kiếm học thuật">Bài 2</a></li>
+          <li><a href="projects/bai-3.html" class="nav-link" data-curtain="03 · Prompt Engineering">Bài 3</a></li>
+          <li><a href="projects/bai-4.html" class="nav-link" data-curtain="04 · Hợp tác trực tuyến">Bài 4</a></li>
+          <li><a href="projects/bai-5.html" class="nav-link" data-curtain="05 · Sáng tạo với AI">Bài 5</a></li>
+          <li><a href="projects/bai-6.html" class="nav-link" data-curtain="06 · AI có trách nhiệm">Bài 6</a></li>
+          <li><a href="tong-ket.html" class="nav-link" data-curtain="Tổng kết">Tổng kết</a></li>
+          <li><a href="tai-lieu.html" class="nav-link" aria-current="page" data-curtain="Kho tài liệu">Tài liệu</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
-        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
+        <button type="button" class="icon-btn magnetic" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf magnetic" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="pdf-label">PDF A4</span>
+          <span>PDF A4</span>
         </a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="proj-header" data-reveal>
-      <a href="index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
-      <div class="proj-title-row">
-        <div>
-          <span class="proj-num-label">Kho lưu trữ · PDF &amp; Liên kết gốc</span>
-          <h1>Tài liệu &amp; sản phẩm đính kèm</h1>
-          <p class="proj-goal">Mở trực tiếp bản Portfolio A4 (9 trang), 5 báo cáo gốc (41 trang) và các liên kết đã kiểm tra thực tế ở chế độ ẩn danh ngày 29/12/2026.</p>
+    <section class="cs-hero">
+      <a href="index.html" class="back-link" data-curtain="Trang chủ">← Về bộ sưu tập 6 dự án</a>
+      <span class="cs-kicker">Archive · PDF &amp; Verified Links</span>
+      <h1><span class="mask-line"><span>Tài liệu &amp; sản phẩm gốc</span></span></h1>
+    </section>
+
+    <section class="evidence-sec" data-gsap="fade">
+      <div class="ev-grid">
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="assets/opt/hero-banner.webp" width="1120" height="630" loading="lazy" alt="Bìa Portfolio A4" /></div>
+          <div><strong>Portfolio A4 độc lập</strong><small>PDF · 9 trang · 3.3 MB · Trang 2–9</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 (9 trang)">Xem</button><a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="assets/opt/evidence-bai2-report.webp" width="1100" height="618" loading="lazy" alt="Báo cáo Bài 2" /></div>
+          <div><strong>Bài 2 · Remote Work (<code>2.docx</code>)</strong><small>PDF · 7 trang · 219 KB</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-2-remote-work.pdf" data-title="Báo cáo Bài 2 (7 trang)">Xem</button><a href="docs/bao-cao-bai-2-remote-work.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Báo cáo Bài 3" /></div>
+          <div><strong>Bài 3 · Prompt Engineering (<code>3.docx</code>)</strong><small>PDF · 10 trang · 157 KB</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 (10 trang)">Xem</button><a href="docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" loading="lazy" alt="Báo cáo Bài 4" /></div>
+          <div><strong>Bài 4 · Hợp tác trực tuyến (<code>4.docx</code>)</strong><small>PDF · 7 trang · 255 KB</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-title="Báo cáo Bài 4 (7 trang)">Xem</button><a href="docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="assets/opt/preview-bai5-cover.webp" width="960" height="600" loading="lazy" alt="Báo cáo Bài 5" /></div>
+          <div><strong>Bài 5 · Tiêu dùng xanh (<code>5.pdf</code>)</strong><small>PDF · 9 trang · 960 KB</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-title="Báo cáo Bài 5 (9 trang)">Xem</button><a href="docs/bao-cao-bai-5-tieu-dung-xanh.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="assets/opt/preview-bai6-cover.webp" width="960" height="600" loading="lazy" alt="Báo cáo Bài 6" /></div>
+          <div><strong>Bài 6 · AI có trách nhiệm (<code>6.pdf</code>)</strong><small>PDF · 8 trang · 806 KB</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-title="Báo cáo Bài 6 (8 trang)">Xem</button><a href="docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb">MP4</div>
+          <div><strong>Video Nhóm 19 (07:47)</strong><small><span class="st-ok">HTTP 200 OK</span> · Google Drive công khai</small><div class="ev-actions"><a href="https://drive.google.com/file/d/1WGAnrti5B0h424XMDHwG-BF3KCPYiV4H/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Xem Video ↗</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb">WEB</div>
+          <div><strong>Phuoc &amp; Partners (domain đúng)</strong><small><span class="st-ok">HTTP 200 OK</span> · thay thế URL lỗi Bài 2</small><div class="ev-actions"><a href="https://phuoc-partner.com/vi/xay-dung-chinh-sach-lam-viec-tu-xa-chia-khoa-lam-viec-hieu-qua/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở bài viết ↗</a></div></div>
         </div>
       </div>
     </section>
 
-    <section class="evidence-row" data-reveal>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="assets/opt/hero-banner.webp" width="1120" height="630" loading="lazy" alt="Bìa Portfolio PDF A4" /></div>
-        <div>
-          <strong>Portfolio A4 độc lập</strong>
-          <small>PDF · 9 trang · 3.3 MB · đánh số Trang 2–9</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 (9 trang)">Xem</button>
-            <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="assets/opt/evidence-bai2-report.webp" width="1100" height="618" loading="lazy" alt="Báo cáo Bài 2" /></div>
-        <div>
-          <strong>Bài 2 · Remote Work (<code>2.docx</code>)</strong>
-          <small>PDF · 7 trang · 219 KB</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-2-remote-work.pdf" data-title="Báo cáo Bài 2 — Remote Work (7 trang)">Xem</button>
-            <a href="docs/bao-cao-bai-2-remote-work.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Báo cáo Bài 3" /></div>
-        <div>
-          <strong>Bài 3 · Prompt Engineering (<code>3.docx</code>)</strong>
-          <small>PDF · 10 trang · 157 KB</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem</button>
-            <a href="docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="assets/opt/evidence-bai4-meet-clean.webp" width="1360" height="765" loading="lazy" alt="Báo cáo Bài 4" /></div>
-        <div>
-          <strong>Bài 4 · Hợp tác trực tuyến (<code>4.docx</code>)</strong>
-          <small>PDF · 7 trang · 255 KB</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" data-title="Báo cáo Bài 4 — Hợp tác trực tuyến (7 trang)">Xem</button>
-            <a href="docs/bao-cao-bai-4-hop-tac-truc-tuyen.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="assets/opt/preview-bai5-cover.webp" width="960" height="600" loading="lazy" alt="Báo cáo Bài 5" /></div>
-        <div>
-          <strong>Bài 5 · Tiêu dùng xanh (<code>5.pdf</code>)</strong>
-          <small>PDF · 9 trang · 960 KB</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-5-tieu-dung-xanh.pdf" data-title="Báo cáo Bài 5 — Tiêu dùng xanh (9 trang)">Xem</button>
-            <a href="docs/bao-cao-bai-5-tieu-dung-xanh.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="assets/opt/preview-bai6-cover.webp" width="960" height="600" loading="lazy" alt="Báo cáo Bài 6" /></div>
-        <div>
-          <strong>Bài 6 · AI có trách nhiệm (<code>6.pdf</code>)</strong>
-          <small>PDF · 8 trang · 806 KB</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" data-title="Báo cáo Bài 6 — AI có trách nhiệm (8 trang)">Xem</button>
-            <a href="docs/bao-cao-bai-6-ai-co-trach-nhiem.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb">MP4</div>
-        <div>
-          <strong>Video Nhóm 19 (07:47)</strong>
-          <small><span class="status-txt status-ok">HTTP 200 OK</span> · Google Drive công khai</small>
-          <div class="ev-actions">
-            <a href="https://drive.google.com/file/d/1WGAnrti5B0h424XMDHwG-BF3KCPYiV4H/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Xem Video ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb">WEB</div>
-        <div>
-          <strong>Phuoc &amp; Partners (domain đã sửa)</strong>
-          <small><span class="status-txt status-ok">HTTP 200 OK</span> · thay thế link lỗi Bài 2</small>
-          <div class="ev-actions">
-            <a href="https://phuoc-partner.com/vi/xay-dung-chinh-sach-lam-viec-tu-xa-chia-khoa-lam-viec-hieu-qua/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở bài viết ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <details class="more-info" open data-reveal>
+    <details class="more-info" open data-gsap="fade">
       <summary>Văn bản pháp luật &amp; nguồn chính thống đã kiểm chứng</summary>
-      <ol style="font-size:0.86rem;line-height:1.75;padding-left:20px;color:var(--text-2);margin:0;">
+      <ol style="font-size:0.86rem;line-height:1.78;padding-left:20px;color:var(--text-2);margin:0;">
         <li>Quốc hội (2005). <em>Luật Thương mại số 36/2005/QH11</em> (Đ.266, 301, 302–304, 307).</li>
         <li>Quốc hội (2015). <em>Bộ luật Dân sự số 91/2015/QH13</em> (Đ.21, 122–133, 125, 129, 601).</li>
         <li>Quốc hội (2015). <em>Bộ luật Hình sự số 100/2015/QH13</em>, sđbs 2017 (K2 Đ.10, K1 Đ.11).</li>
         <li>Quốc hội (2019). <em>Bộ luật Lao động số 45/2019/QH14</em> &amp; <em>Nghị định 145/2020/NĐ-CP</em>.</li>
         <li>Quốc hội (2022). <em>Luật sửa đổi Luật SHTT số 07/2022/QH15</em> (K1 Đ.12a, K3 Đ.14).</li>
-        <li>Quốc hội (2025). <em>Luật CNCN 71/2025/QH15</em>; <em>Luật BVDLCN 91/2025/QH15</em>; <em>Luật AI 134/2025/QH15</em>.</li>
-        <li>Chính phủ (2025). <em>Nghị định 356/2025/NĐ-CP</em> (31/12/2025, hiệu lực 01/01/2026 — thay NĐ 13/2023/NĐ-CP).</li>
+        <li>Quốc hội (2025). <em>Luật CNCN 71/2025/QH15</em> · <em>Luật BVDLCN 91/2025/QH15</em> · <em>Luật AI 134/2025/QH15</em>.</li>
+        <li>Chính phủ (2025). <em>Nghị định 356/2025/NĐ-CP</em> (eff. 01/01/2026 — thay NĐ 13/2023/NĐ-CP).</li>
         <li>ILO (2021). <em>Working from home: From invisibility to decent work</em>. Geneva: ILO.</li>
         <li>UEH (2025). <em>Quyết định 4002/QĐ-ĐHKT-NCPTGKTC ngày 18/12/2025</em>.</li>
         <li>UK Parliament (1988). <em>Copyright, Designs and Patents Act 1988</em>, s.9(3) &amp; s.12(7).</li>
       </ol>
     </details>
 
-    <nav class="pager" aria-label="Chuyển trang">
-      <a href="tong-ket.html"><small>← Trước đó</small><strong>Tổng kết &amp; Đánh giá</strong></a>
-      <a href="index.html" class="next"><small>Về đầu →</small><strong>Trang chủ Portfolio</strong></a>
-    </nav>
+    <a href="index.html" class="next-banner" data-curtain="Trang chủ">
+      <div><small>Quay lại</small><strong>Trang chủ — Bộ sưu tập 6 dự án</strong></div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer class="site-footer">
     <div class="container foot-row">
-      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
-      <span><a href="index.html">Trang chủ</a> · <a href="tong-ket.html">Tổng kết</a></span>
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — Trường Đại học Luật, ĐHQGHN</span>
+      <span><a href="index.html" data-curtain="Trang chủ">Trang chủ</a> · <a href="tong-ket.html" data-curtain="Tổng kết">Tổng kết</a></span>
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

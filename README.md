@@ -1,38 +1,44 @@
-# Digital & AI Portfolio — Nguyễn Duy Cường (V3 Final)
+# Digital Portfolio — Nguyễn Duy Cường (V6 Creative Desktop Experience)
 
-- **Sinh viên:** Nguyễn Duy Cường (`25063062` · Lớp `QHL4` · Ngành Luật Kinh doanh)
-- **Trường:** Trường Đại học Luật – Đại học Quốc gia Hà Nội
-- **Học phần:** `VNU1001` — Nhập môn Công nghệ số và Ứng dụng AI
-- **Website gốc (`main`):** https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/
+Portfolio học phần **Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (`VNU1001` · Lớp `QHL4`)** — ngành **Luật Kinh doanh**, Trường Đại học Luật, Đại học Quốc gia Hà Nội.
 
-## Các mốc nhánh & sao lưu
+- **Sinh viên:** Nguyễn Duy Cường (`MSSV: 25063062`)
+- **Nhánh nâng cấp hiện tại:** `redesign/v5-portfolio` (không merge `main`)
+- **Website gốc (GitHub Pages):** https://duycuong2617-blip.github.io/portfolio-nguyen-duy-cuong/
+- **Mục tiêu thiết bị V6:** Desktop & Laptop (`1366×768` → `2560×1600`, ưu tiên `1920×1200` và `1366×768`)
 
-| Phiên bản | Nhánh | Backup ngoài repo |
-|---|---|---|
-| **Original** | `main` (`c44a737`) | `/home/hai/portfolio-nguyen-duy-cuong-backup-20261229-225356` |
-| **V1 Editorial** | `upgrade/academic-portfolio` (`53b5c39`) | `/home/hai/portfolio-nguyen-duy-cuong-backup-v1-20261229-232211` |
-| **V2 Creative AI** | `redesign/v2-creative-ai` (`cc2d033`) | `/home/hai/portfolio-nguyen-duy-cuong-backup-v2-20261229-234426` |
-| **V3 Final (hiện tại)** | **`redesign/v3-final-portfolio`** | Midnight Aurora (Dark) + Digital Blue (Light), 70/20/10 |
+## Cấu trúc dự án
 
-## Xem trước cục bộ
+- `index.html` — Hero điện ảnh, dải marquee, Gallery 6 dự án (chế độ **Grid** & **Index** kèm ảnh xem trước bay theo chuột), Hành trình học tập.
+- `projects/bai-1.html` … `projects/bai-6.html` — 6 trang case study 2 cột (`sản phẩm` + `tóm tắt 99–119 từ`), dữ liệu gốc giữ nguyên tính trung thực.
+- `tong-ket.html`, `tai-lieu.html` — Tổng kết, Rubric, Minh bạch AI và kho PDF/liên kết đã kiểm tra.
+- `styles.css`, `app.js` — Design system Midnight Aurora (Dark mặc định) / Digital Blue (Light độc lập) và motion engine.
+- `vendor/` — Bản lưu cục bộ `gsap.min.js` (`3.13.0`), `ScrollTrigger.min.js` (`3.13.0`), `lenis.min.js` (`1.3.11`), `lenis.css`.
+- `docs/` — `Portfolio-NguyenDuyCuong-25063062-QHL4.pdf` (A4, 9 trang), 5 báo cáo PDF (41 trang), ảnh so sánh `docs/comparisons/`.
+- `assets/bai1/`, `assets/opt/` — Ảnh minh chứng thực tế (WebP tối ưu, đã ẩn thông tin cá nhân).
+- `1/`, `2.docx`, `3.docx`, `4.docx`, `5.pdf`, `6.pdf` — Tài liệu gốc cục bộ (không push lên Git công khai).
+
+## Khởi chạy local
 
 ```bash
 cd /home/hai/portfolio-nguyen-duy-cuong
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Mở trình duyệt tại **`http://127.0.0.1:4173/`**.
+Mở trình duyệt tại: `http://127.0.0.1:4173/`
 
-## Rollback an toàn (dry-run mặc định)
+## Sao lưu & Rollback
+
+Có đầy đủ **5 bản backup độc lập** bên ngoài repository (chi tiết trong [BACKUP-REPORT.md](BACKUP-REPORT.md) và [ROLLBACK.md](ROLLBACK.md)):
 
 ```bash
-bash rollback.sh --target v2
-bash rollback.sh --target v1
-bash rollback.sh --target original
+bash rollback.sh --target v5                  # dry-run (mặc định, an toàn)
+bash rollback.sh --target v3                  # kiểm tra mốc V3
+bash rollback.sh --target original            # kiểm tra bản gốc
 ```
 
-Thêm `--confirm-restore` khi thực sự muốn khôi phục (xem [ROLLBACK.md](ROLLBACK.md)).
+## Báo cáo đi kèm
 
-## Bộ báo cáo bàn giao
-
-[REDESIGN-REPORT.md](REDESIGN-REPORT.md) · [TEST-REPORT.md](TEST-REPORT.md) · [RUBRIC-MATRIX.md](RUBRIC-MATRIX.md) · [LINK-AUDIT.md](LINK-AUDIT.md) · [MISSING-EVIDENCE.md](MISSING-EVIDENCE.md) · [BACKUP-REPORT.md](BACKUP-REPORT.md) · [ROLLBACK.md](ROLLBACK.md) · [SOURCE-INVENTORY.md](SOURCE-INVENTORY.md)
+- [REDESIGN-REPORT.md](REDESIGN-REPORT.md) · [TEST-REPORT.md](TEST-REPORT.md) · [RUBRIC-MATRIX.md](RUBRIC-MATRIX.md)
+- [LINK-AUDIT.md](LINK-AUDIT.md) · [SOURCE-INVENTORY.md](SOURCE-INVENTORY.md) · [MISSING-EVIDENCE.md](MISSING-EVIDENCE.md)
+- [BACKUP-REPORT.md](BACKUP-REPORT.md) · [ROLLBACK.md](ROLLBACK.md)

@@ -1,17 +1,16 @@
-# MA TRẬN ĐỐI CHIẾU RUBRIC — V3 FINAL (`RUBRIC-MATRIX.md`)
+# MA TRẬN ĐỐI CHIẾU RUBRIC (`RUBRIC-MATRIX.md`)
 
-*(Cập nhật ngày `29/12/2026`. Không có tệp rubric rời trong repo — đối chiếu theo 8 tiêu chí, tổng `10.0` điểm. Không tự chấm `10/10`.)*
+*(Đánh giá trung thực theo sản phẩm thực tế của V6 — không tự chấm 10/10 khi vẫn còn khoảng trống minh chứng gốc.)*
 
-| # | Tiêu chí (Trọng số) | Đáp ứng trên V3 + PDF A4 | Yếu tố còn có thể bị trừ điểm | Dự kiến (Gốc → V3) |
-|---|---|---|---|---|
-| 1 | **Thiết kế & cấu trúc Portfolio** *(3.0đ)* | **Midnight Aurora / Digital Blue** chuẩn 70/20/10, 2 font Việt chuẩn, WCAG AA `9/9` trang cả Dark/Light, **6/6 ảnh preview thật** thẳng hàng, giảm **`-81.2%`** chữ mặc định, PDF Viewer modal tích hợp, `0 px` tràn ngang 6 viewport, **PDF A4 9 trang** đồng bộ | Chưa chạy Lighthouse (thiếu Chromium); chưa kiểm trên điện thoại thật của GV | `2.20` → **`2.85–2.94`** |
-| 2 | **Bài 1** *(1.0đ)* | Explorer 10 ảnh thật `1/`, filmstrip đồng bộ cây trái, ISO 8601 builder, bài học `.txt.`/`0 KB`, 3-2-1 | Tệp thực hành gốc `0 KB`, dính `.txt.` | `0.65` → **`0.85–0.90`** |
-| 3 | **Bài 2** *(1.0đ)* | Query Composer 8 toán tử, lọc 12 nguồn, cảnh báo MS Academic/URL/NXB/số kỳ, trình xem PDF 7 tr. | `2.docx` gốc sai NXB/số kỳ/URL & 4 nguồn chưa xác minh | `0.45` → **`0.68–0.75`** |
-| 4 | **Bài 3** *(1.0đ)* | AI Chat Studio 3×9 Prompt gốc + Diff 3 cột + replay + `S-C-A-L-E` + LTM 2005 + PDF 10 tr. | Chưa có ảnh chụp hội thoại AI thật & ngày chạy | `0.65` → **`0.82–0.88`** |
-| 5 | **Bài 4** *(1.0đ)* | Đưa minh chứng thật Meet `12/11` + Video `200 OK` lên đầu; tái hiện Kanban/Timeline `4.docx`; báo trung thực `404` | **3/4 link Drive/Docs trả `HTTP 404`**; thiếu 9 ảnh Trello/Discord/Docs gốc | `0.55` → **`0.68–0.75`** |
-| 6 | **Bài 5** *(1.0đ)* | *Tiêu dùng xanh* (`5.pdf`), Infographic tái dựng, `3A↔3B`, tỷ trọng `~35%/~65%`, Poster hợp đồng bổ sung (Đ.307) + PDF 9 tr. | Thiếu ảnh gốc DALL-E 3 & Canva AI (tr.6 `5.pdf` trống) | `0.70` → **`0.82–0.88`** |
-| 7 | **Bài 6** *(1.0đ)* | Decision Wizard 3 bước, Infographic 2×3, so sánh 3 trường (`UEH QĐ 4002`), Mini Quiz bổ sung, Luật 2025 (`NĐ 356/2025`), APA 7 + PDF 8 tr. | Ảnh tr.8 `6.pdf` lỗi; chưa có QĐ bắt buộc riêng của VNU/HUST | `0.75` → **`0.86–0.92`** |
-| 8 | **Tổng kết** *(1.0đ)* | 6 thẻ hành trình cô đọng, định hướng Luật sư doanh nghiệp, rubric trung thực & AI disclosure | Đánh giá định tính chủ quan của giảng viên | `0.75` → **`0.86–0.92`** |
+| Tiêu chí | Trọng số | Điểm dự kiến tham khảo | Sản phẩm & minh chứng hiện có (V6) | Yếu tố có thể bị trừ điểm |
+|---|---:|---:|---|---|
+| **1. Thiết kế & cấu trúc Portfolio** | 3.0 | ~2.7–2.9 | Creative Desktop Experience (Midnight Aurora / Digital Blue độc lập), GSAP 3.13 + ScrollTrigger + Lenis + Canvas generative, Grid/Index gallery 6 ảnh thật, 2-col case study ngắn gọn (`86–119` từ tóm tắt), PDF A4 9 trang sắc nét | Chỉ tối ưu desktop/laptop theo yêu cầu V6; chưa đo Lighthouse/GPU thật |
+| **2. Bài tập 1 (Quản lý tệp)** | 1.0 | ~0.85–0.95 | 10 ảnh Windows File Explorer thật (`1/`, `17/10/2026`), filmstrip tương tác, phát hiện lỗi `.txt..rar`, mẫu ISO 8601 copy nhanh, sao lưu 3-2-1 | Hai tệp thực hành gốc rỗng `0 KB` |
+| **3. Bài tập 2 (Tìm kiếm học thuật)** | 1.0 | ~0.75–0.85 | `2.docx` (7 tr.), 4 truy vấn nâng cao (8 toán tử) copy nhanh, bảng lọc kiểm chứng độc lập 12 nguồn, domain `phuoc-partner.com` đã sửa | `2.docx` gốc nhắc Microsoft Academic (đóng 2021), sai NXB/số kỳ/URL & thiếu MSSV trên bìa |
+| **4. Bài tập 3 (Prompt Engineering)** | 1.0 | ~0.85–0.95 | `3.docx` (10 tr.), 3 tác vụ × 9 Prompt gốc (cơ bản → cải tiến → nâng cao) + mở rộng LTM 2005, Prompt Comparison Viewer trực quan, kiểm chứng điều luật | Chưa có ảnh chụp màn hình hội thoại AI thật |
+| **5. Bài tập 4 (Hợp tác trực tuyến)** | 1.0 | ~0.70–0.80 | Ảnh họp Google Meet `12/11/2026` (ẩn mã phòng/Zalo), bảng 5 thành viên Nhóm 19, Video `07:47` (`HTTP 200 OK`), `4.docx` (7 tr.) | `3/4` link Drive/Docs báo `HTTP 404`; `4.docx` còn placeholder & thiếu 9 ảnh Trello/Docs |
+| **6. Bài tập 5 (Sáng tạo với AI)** | 1.0 | ~0.80–0.90 | Chủ đề *Tiêu dùng xanh* (`5.pdf`, 9 tr.), Infographic 4 bước tái dựng ghi nhãn rõ, Prompt DALL-E `3B`, Poster hợp đồng bổ sung (Đ.307) | Khung ảnh Canva AI tr.6 trong `5.pdf` gốc để trống |
+| **7. Bài tập 6 (AI có trách nhiệm)** | 1.0 | ~0.85–0.95 | `6.pdf` (8 tr.), Infographic 2×3 tái dựng, bảng so sánh ĐHQGHN/HUST/UEH (`QĐ 4002`), trích dẫn APA 7, cập nhật Luật `71/91/134` & `NĐ 356/2025` | Ảnh gốc tr.8 `6.pdf` bị lỗi `14×16px`; chưa có QĐ riêng cấp trường của VNU/HUST |
+| **8. Tổng kết & đánh giá bản thân** | 1.0 | ~0.85–0.95 | Hành trình 6 năng lực gắn nghề Luật Kinh doanh, lộ trình ngắn/trung/dài hạn, Rubric trung thực & minh bạch AI coding agent | Tiêu chí định tính mang tính chủ quan |
 
-- **Tổng điểm dự kiến có căn cứ:** Gốc `6.70/10` → V1 `8.20–8.75/10` → V2 `8.42–9.02/10` → **V3 Final `8.42 – 9.04 / 10`**.
-- **Để vững `9.2–9.5+`:** bổ sung các minh chứng gốc tại [MISSING-EVIDENCE.md](MISSING-EVIDENCE.md) (ưu tiên khôi phục 3 link Drive/Docs Bài 4 và đính chính trực tiếp `2.docx`).
+- **Tổng dự kiến tham khảo:** **~8.35 – 9.25 / 10** (phụ thuộc việc giảng viên chấm trọng số thực chất cho các khoảng trống minh chứng gốc như 3 link Drive 404, ảnh chat Bài 3 và tệp thiết kế gốc Bài 5).

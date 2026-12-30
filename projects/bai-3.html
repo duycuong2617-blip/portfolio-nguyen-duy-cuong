@@ -3,150 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài 3 · AI Prompt Engineering — Nguyễn Duy Cường</title>
+  <title>Bài 3 · Prompt Engineering — Nguyễn Duy Cường</title>
   <meta name="description" content="So sánh 3 tác vụ Luật học × 9 Prompt gốc từ báo cáo 3.docx (10 trang) cùng ví dụ mở rộng Luật Thương mại 2005." />
+  <meta name="theme-color" content="#090E1A" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/lenis.css" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"><span class="curtain-label" id="curtainLabel"></span></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="../index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
-      <nav aria-label="Điều hướng chính">
+      <a href="../index.html" class="brand" data-curtain="Trang chủ"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
+      <nav class="nav-wrap" aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
-          <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="bai-1.html" class="nav-link">Bài 1</a></li>
-          <li><a href="bai-2.html" class="nav-link">Bài 2</a></li>
-          <li><a href="bai-3.html" class="nav-link" aria-current="page">Bài 3</a></li>
-          <li><a href="bai-4.html" class="nav-link">Bài 4</a></li>
-          <li><a href="bai-5.html" class="nav-link">Bài 5</a></li>
-          <li><a href="bai-6.html" class="nav-link">Bài 6</a></li>
-          <li><a href="../tong-ket.html" class="nav-link">Tổng kết</a></li>
-          <li><a href="../tai-lieu.html" class="nav-link">Tài liệu</a></li>
+          <li class="nav-pill" id="navPill" aria-hidden="true"></li>
+          <li><a href="../index.html" class="nav-link" data-curtain="Trang chủ">Trang chủ</a></li>
+          <li><a href="bai-1.html" class="nav-link" data-curtain="01 · Quản lý tệp tin">Bài 1</a></li>
+          <li><a href="bai-2.html" class="nav-link" data-curtain="02 · Tìm kiếm học thuật">Bài 2</a></li>
+          <li><a href="bai-3.html" class="nav-link" aria-current="page" data-curtain="03 · Prompt Engineering">Bài 3</a></li>
+          <li><a href="bai-4.html" class="nav-link" data-curtain="04 · Hợp tác trực tuyến">Bài 4</a></li>
+          <li><a href="bai-5.html" class="nav-link" data-curtain="05 · Sáng tạo với AI">Bài 5</a></li>
+          <li><a href="bai-6.html" class="nav-link" data-curtain="06 · AI có trách nhiệm">Bài 6</a></li>
+          <li><a href="../tong-ket.html" class="nav-link" data-curtain="Tổng kết">Tổng kết</a></li>
+          <li><a href="../tai-lieu.html" class="nav-link" data-curtain="Kho tài liệu">Tài liệu</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
-        <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">
+        <button type="button" class="icon-btn magnetic" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" class="btn btn-primary btn-sm header-pdf magnetic" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="pdf-label">PDF 10tr</span>
+          <span>PDF 10tr</span>
         </a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="proj-header" data-reveal>
-      <a href="../index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
-      <div class="proj-title-row">
-        <div>
-          <span class="proj-num-label">03 · AI Prompt Engineering · 3.docx (10 trang)</span>
-          <h1>Thiết kế Prompt hiệu quả</h1>
-          <p class="proj-goal">So sánh 3 tác vụ Luật học qua 9 phiên bản Prompt gốc (cơ bản → cải tiến → nâng cao) kèm ví dụ mở rộng Luật Thương mại 2005.</p>
-        </div>
-        <button type="button" class="btn btn-primary" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem báo cáo đầy đủ</button>
-      </div>
+    <section class="cs-hero">
+      <a href="../index.html" class="back-link" data-curtain="Trang chủ">← Về bộ sưu tập 6 dự án</a>
+      <span class="cs-kicker">03 · AI Prompt Engineering · 3.docx (10 trang)</span>
+      <h1><span class="mask-line"><span>Thiết kế Prompt hiệu quả</span></span></h1>
     </section>
 
-    <section class="showcase" data-reveal>
-      <div class="prompt-viewer">
-        <div class="pv-top">
-          <div class="seg" role="group" aria-label="Chọn tác vụ">
-            <button type="button" class="seg-btn active" data-pt="t1">Tác vụ 1 · Đ.601 BLDS</button>
-            <button type="button" class="seg-btn" data-pt="t2">Tác vụ 2 · Lỗi HS</button>
-            <button type="button" class="seg-btn" data-pt="t3">Tác vụ 3 · GDDS vô hiệu</button>
-            <button type="button" class="seg-btn" data-pt="ext">Mở rộng · LTM 2005</button>
-          </div>
-          <div class="seg" role="group" aria-label="Chọn chế độ xem">
-            <button type="button" class="seg-btn active" data-pm="compare">So sánh 3 cột</button>
-            <button type="button" class="seg-btn" data-pm="v1">Cơ bản</button>
-            <button type="button" class="seg-btn" data-pm="v2">Cải tiến</button>
-            <button type="button" class="seg-btn" data-pm="v3">Nâng cao</button>
-          </div>
-        </div>
-        <div class="pv-body">
-          <div id="pvDiff" class="pv-diff"></div>
-          <div id="pvSingle" class="pv-box" style="display:none;">
-            <div class="pv-box-head">
-              <strong id="pvLbl">1.1 · Cơ bản</strong>
-              <button type="button" class="btn btn-outline btn-sm" id="pvCopy">Sao chép Prompt</button>
+    <section class="cs-split">
+      <div class="cs-visual">
+        <div class="prompt-viewer">
+          <div class="pv-top">
+            <div class="seg" role="group" aria-label="Chọn tác vụ">
+              <button type="button" class="seg-btn active" data-pt="t1">Tác vụ 1 · Đ.601</button>
+              <button type="button" class="seg-btn" data-pt="t2">Tác vụ 2 · Lỗi HS</button>
+              <button type="button" class="seg-btn" data-pt="t3">Tác vụ 3 · GDDS</button>
+              <button type="button" class="seg-btn" data-pt="ext">Mở rộng · LTM</button>
             </div>
-            <pre id="pvText"></pre>
-            <p id="pvNote" style="font-size:0.82rem;margin-top:10px;"></p>
+            <div class="seg" role="group" aria-label="Chọn chế độ xem">
+              <button type="button" class="seg-btn active" data-pm="compare">3 cột</button>
+              <button type="button" class="seg-btn" data-pm="v1">Cơ bản</button>
+              <button type="button" class="seg-btn" data-pm="v2">Cải tiến</button>
+              <button type="button" class="seg-btn" data-pm="v3">Nâng cao</button>
+            </div>
+          </div>
+          <div class="pv-body">
+            <div id="pvDiff" class="pv-diff"></div>
+            <div id="pvSingle" class="pv-box" style="display:none;">
+              <div class="pv-box-head">
+                <strong id="pvLbl">1.1 · Cơ bản</strong>
+                <button type="button" class="btn btn-outline btn-sm" id="pvCopy">Sao chép Prompt</button>
+              </div>
+              <pre id="pvText"></pre>
+              <p id="pvNote" style="font-size:0.8rem;margin-top:10px;"></p>
+            </div>
           </div>
         </div>
+        <p style="font-size:0.78rem;">Dữ liệu tĩnh trích nguyên văn từ <code>3.docx</code> (không kết nối API trực tiếp; chưa kèm ảnh chụp hội thoại AI gốc).</p>
       </div>
-      <p style="font-size:0.78rem;margin-top:8px;">Dữ liệu tĩnh trích nguyên văn từ <code>3.docx</code> (chưa kết nối API trực tiếp và chưa kèm ảnh chụp hội thoại AI gốc).</p>
-    </section>
 
-    <section class="brief-grid" data-reveal>
-      <div>
-        <h2>Quá trình thực hiện</h2>
-        <ul class="brief-list">
-          <li>Chọn 3 tác vụ thực tế: tóm tắt Đ.601 BLDS 2015, phân biệt 2 lỗi Hình sự và tạo đề thi GDDS vô hiệu theo Bloom.</li>
-          <li>Lặp cải tiến mỗi tác vụ qua 3 cấp độ: Cơ bản → Cải tiến → Nâng cao (9 Prompt).</li>
-          <li>Áp dụng Role Prompting, Chain-of-Thought, Few-Shot, Feynman và ràng buộc chống suy diễn.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Kết quả &amp; kỹ năng</h2>
-        <ul class="brief-list">
-          <li><strong>Minh chứng thật:</strong> Báo cáo <code>3.docx</code> (10 trang) đối chiếu đầy đủ 9 Prompt và khung S-C-A-L-E.</li>
-          <li><strong>Kiểm chứng pháp lý:</strong> Đ.601, Đ.21/125/129 BLDS 2015, K2 Đ.10 &amp; K1 Đ.11 BLHS 2015 chính xác.</li>
-          <li><strong>Lưu ý khoa học:</strong> Prompt tốt giúp <em>giảm</em> rủi ro hallucination, không thể loại bỏ hoàn toàn.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="evidence-row" data-reveal>
-      <div class="ev-card">
-        <div class="ev-thumb"><img src="../assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo 3.docx" /></div>
+      <aside class="cs-aside">
         <div>
-          <strong>Báo cáo Prompt Engineering (<code>3.docx</code>)</strong>
-          <small>PDF · 10 trang · 157 KB · đủ 9 Prompt gốc</small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem PDF</button>
-            <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-outline btn-sm">Tải xuống</a>
-          </div>
+          <h2>Mục tiêu</h2>
+          <p class="cs-goal">So sánh 3 tác vụ Luật học qua 9 phiên bản Prompt gốc (cơ bản → cải tiến → nâng cao) theo khung S-C-A-L-E.</p>
         </div>
-      </div>
-      <div class="ev-card">
-        <div class="ev-thumb">EXT</div>
+        <div class="cs-divider"></div>
         <div>
-          <strong>Ví dụ mở rộng: Phạt 8% LTM 2005</strong>
-          <small>Khôi phục từ website cũ · tách bạch với <code>3.docx</code></small>
-          <div class="ev-actions">
-            <button type="button" class="btn btn-outline btn-sm" data-lightbox="../assets/opt/preview-bai3-report.webp" data-title="Trang 1 — Báo cáo 3.docx" data-caption="Lưu ý đánh số: trang 1 tệp gốc ghi 'BÁO CÁO BÀI TẬP 2' theo thứ tự trên lớp; trong Portfolio được xếp là Bài 3 theo rubric.">Xem bìa gốc</button>
-          </div>
+          <h2>Quá trình</h2>
+          <ul class="cs-list">
+            <li>Tóm tắt Đ.601 BLDS 2015 theo cấu trúc Cornell Note.</li>
+            <li>Phân biệt 2 lỗi Hình sự qua kỹ thuật Feynman.</li>
+            <li>Tạo câu hỏi GDDS vô hiệu theo thang Bloom.</li>
+            <li>Giữ tách biệt ví dụ mở rộng LTM 2005 từ web cũ.</li>
+          </ul>
+        </div>
+        <div class="cs-divider"></div>
+        <div>
+          <h2>Kết quả &amp; kỹ năng</h2>
+          <ul class="cs-list">
+            <li><strong>Kiểm chứng luật:</strong> Đ.601, 21, 125, 129 BLDS; K2 Đ.10 &amp; K1 Đ.11 BLHS đúng.</li>
+            <li>Role, CoT, Few-Shot giúp <em>giảm</em> ảo giác (không triệt tiêu hoàn toàn).</li>
+          </ul>
+        </div>
+        <div class="cs-aside-cta">
+          <button type="button" class="btn btn-primary magnetic" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 — Prompt Engineering (10 trang)">Xem báo cáo PDF</button>
+          <a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-outline">Tải PDF</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="evidence-sec" data-gsap="fade">
+      <div class="ev-grid">
+        <div class="ev-card">
+          <div class="ev-thumb"><img src="../assets/opt/preview-bai3-report.webp" width="960" height="600" loading="lazy" alt="Trang 1 báo cáo 3.docx" /></div>
+          <div><strong>Báo cáo Prompt Engineering (<code>3.docx</code>)</strong><small>PDF · 10 trang · 157 KB · đủ 9 Prompt gốc</small><div class="ev-actions"><button type="button" class="btn btn-primary btn-sm" data-pdf="../docs/bao-cao-bai-3-prompt-engineering.pdf" data-title="Báo cáo Bài 3 (10 trang)">Xem PDF</button><a href="../docs/bao-cao-bai-3-prompt-engineering.pdf" download class="btn btn-outline btn-sm">Tải xuống</a></div></div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-thumb">EXT</div>
+          <div><strong>Bìa gốc &amp; Mở rộng LTM 2005</strong><small>Trang 1 tệp gốc ghi “BÁO CÁO BÀI TẬP 2” theo thứ tự trên lớp.</small><div class="ev-actions"><button type="button" class="btn btn-outline btn-sm" data-lightbox="../assets/opt/preview-bai3-report.webp" data-title="Trang 1 — Báo cáo 3.docx">Xem bìa</button></div></div>
         </div>
       </div>
     </section>
 
-    <details class="more-info" data-reveal>
-      <summary>Ghi chú mở rộng: Khung S-C-A-L-E &amp; đính chính thứ tự bài tập</summary>
-      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>Khung S-C-A-L-E:</strong> Specific Role &amp; Context · Chain-of-Thought · Anchor (Few-Shot) · Limit &amp; Constraints · Evaluate &amp; Iterate (kiểm chứng tại <code>vbpl.vn</code>).</p>
-      <p style="font-size:0.88rem;"><strong>Lưu ý đánh số:</strong> Trang 1 tệp <code>3.docx</code> ghi “BÁO CÁO BÀI TẬP 2” theo thứ tự học phần; trong Portfolio xếp là Bài 3 theo rubric. Mục mở rộng LTM 2005 minh họa trần 8% tính trên phần nghĩa vụ bị vi phạm (HĐ 1 tỷ giao thiếu 200 triệu → tối đa 16 triệu), ngoại lệ Đ.266 và áp dụng đồng thời với BTTH theo Đ.307.</p>
+    <details class="more-info" data-gsap="fade">
+      <summary>Ghi chú mở rộng: Khung S-C-A-L-E &amp; ví dụ phạt 8% LTM 2005</summary>
+      <p style="font-size:0.88rem;margin-bottom:8px;"><strong>S-C-A-L-E:</strong> Specific Role &amp; Context · Chain-of-Thought · Anchor (Few-Shot) · Limit &amp; Constraints · Evaluate &amp; Iterate (kiểm chứng tại <code>vbpl.vn</code>).</p>
+      <p style="font-size:0.88rem;"><strong>Ví dụ mở rộng LTM 2005 (tách biệt <code>3.docx</code>):</strong> Trần phạt 8% tính trên <em>phần nghĩa vụ bị vi phạm</em> (HĐ 1 tỷ giao thiếu 200 triệu → tối đa 16 triệu), ngoại lệ giám định sai Đ.266, áp dụng đồng thời với BTTH theo Đ.307.</p>
     </details>
 
-    <nav class="pager" aria-label="Chuyển dự án">
-      <a href="bai-2.html"><small>← Trước đó</small><strong>Bài 2 · Digital Research</strong></a>
-      <a href="bai-4.html" class="next"><small>Tiếp theo →</small><strong>Bài 4 · Digital Collaboration</strong></a>
-    </nav>
+    <a href="bai-4.html" class="next-banner" data-curtain="04 · Hợp tác trực tuyến">
+      <div><small>Dự án tiếp theo</small><strong>04 · Hợp tác trực tuyến &amp; Nhóm 19</strong></div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer class="site-footer">
     <div class="container foot-row">
-      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
-      <span><a href="../tai-lieu.html">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html">Tổng kết</a></span>
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — Trường Đại học Luật, ĐHQGHN</span>
+      <span><a href="../tai-lieu.html" data-curtain="Kho tài liệu">Tài liệu &amp; PDF</a> · <a href="../tong-ket.html" data-curtain="Tổng kết">Tổng kết</a></span>
     </div>
   </footer>
 
@@ -183,6 +183,9 @@
   }
   </script>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../vendor/lenis.min.js"></script>
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/ScrollTrigger.min.js"></script>
   <script src="../app.js"></script>
 </body>
 </html>

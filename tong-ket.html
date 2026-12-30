@@ -4,119 +4,127 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tổng kết &amp; Hành trình — Nguyễn Duy Cường</title>
-  <meta name="description" content="Tổng kết hành trình 6 bài tập học phần Công nghệ số và AI gắn với ngành Luật Kinh doanh, đối chiếu Rubric và minh bạch sử dụng AI." />
+  <meta name="description" content="Tổng kết hành trình 6 bài tập học phần Công nghệ số và AI gắn với ngành Luật Kinh doanh, Rubric và minh bạch AI." />
+  <meta name="theme-color" content="#090E1A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"><span class="curtain-label" id="curtainLabel"></span></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
-      <nav aria-label="Điều hướng chính">
+      <a href="index.html" class="brand" data-curtain="Trang chủ"><span class="brand-mark">NC</span><span>Nguyễn Duy Cường</span></a>
+      <nav class="nav-wrap" aria-label="Điều hướng chính">
         <ul class="nav-list" id="navList">
-          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="projects/bai-1.html" class="nav-link">Bài 1</a></li>
-          <li><a href="projects/bai-2.html" class="nav-link">Bài 2</a></li>
-          <li><a href="projects/bai-3.html" class="nav-link">Bài 3</a></li>
-          <li><a href="projects/bai-4.html" class="nav-link">Bài 4</a></li>
-          <li><a href="projects/bai-5.html" class="nav-link">Bài 5</a></li>
-          <li><a href="projects/bai-6.html" class="nav-link">Bài 6</a></li>
-          <li><a href="tong-ket.html" class="nav-link" aria-current="page">Tổng kết</a></li>
-          <li><a href="tai-lieu.html" class="nav-link">Tài liệu</a></li>
+          <li class="nav-pill" id="navPill" aria-hidden="true"></li>
+          <li><a href="index.html" class="nav-link" data-curtain="Trang chủ">Trang chủ</a></li>
+          <li><a href="projects/bai-1.html" class="nav-link" data-curtain="01 · Quản lý tệp tin">Bài 1</a></li>
+          <li><a href="projects/bai-2.html" class="nav-link" data-curtain="02 · Tìm kiếm học thuật">Bài 2</a></li>
+          <li><a href="projects/bai-3.html" class="nav-link" data-curtain="03 · Prompt Engineering">Bài 3</a></li>
+          <li><a href="projects/bai-4.html" class="nav-link" data-curtain="04 · Hợp tác trực tuyến">Bài 4</a></li>
+          <li><a href="projects/bai-5.html" class="nav-link" data-curtain="05 · Sáng tạo với AI">Bài 5</a></li>
+          <li><a href="projects/bai-6.html" class="nav-link" data-curtain="06 · AI có trách nhiệm">Bài 6</a></li>
+          <li><a href="tong-ket.html" class="nav-link" aria-current="page" data-curtain="Tổng kết">Tổng kết</a></li>
+          <li><a href="tai-lieu.html" class="nav-link" data-curtain="Kho tài liệu">Tài liệu</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
-        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
+        <button type="button" class="icon-btn magnetic" id="themeToggle" aria-pressed="false" aria-label="Chuyển sang Light Mode"></button>
+        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary btn-sm header-pdf magnetic" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="pdf-label">PDF A4</span>
+          <span>PDF A4</span>
         </a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList" aria-label="Mở menu">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
-    <section class="proj-header" data-reveal>
-      <a href="index.html" class="back-link">← Về bộ sưu tập 6 dự án</a>
-      <div class="proj-title-row">
+    <section class="cs-hero">
+      <a href="index.html" class="back-link" data-curtain="Trang chủ">← Về bộ sưu tập 6 dự án</a>
+      <span class="cs-kicker">Reflection · VNU1001 · Luật Kinh doanh</span>
+      <h1><span class="mask-line"><span>Tổng kết hành trình</span></span></h1>
+    </section>
+
+    <section class="cs-split">
+      <div class="cs-visual">
+        <ul class="journey-rows">
+          <li><b>01</b><div><strong>Quản trị tệp &amp; phiên bản</strong><span>ISO 8601, bật đuôi tệp và sao lưu 3-2-1 cho hồ sơ hợp đồng.</span></div></li>
+          <li><b>02</b><div><strong>Nghiên cứu nguồn mở</strong><span>Toán tử nâng cao và kiểm chứng chéo tại <code>vbpl.vn</code>.</span></div></li>
+          <li><b>03</b><div><strong>Prompt Engineering</strong><span>Khung S-C-A-L-E giúp chuẩn hóa phân tích pháp lý.</span></div></li>
+          <li><b>04</b><div><strong>Hợp tác trực tuyến</strong><span>Phối hợp nhóm rõ vai trò, Suggesting Mode và RBAC.</span></div></li>
+          <li><b>05</b><div><strong>Sáng tạo có kiểm soát</strong><span>Giữ giọng viết cá nhân, tách lớp tranh AI và chữ Việt.</span></div></li>
+          <li><b>06</b><div><strong>AI có trách nhiệm</strong><span>Minh bạch APA 7, Luật SHTT, Luật 91/2025 &amp; NĐ 356/2025.</span></div></li>
+        </ul>
+      </div>
+
+      <aside class="cs-aside">
         <div>
-          <span class="proj-num-label">Tổng kết · VNU1001 · Luật Kinh doanh</span>
-          <h1>Hành trình phát triển kỹ năng</h1>
-          <p class="proj-goal">Giống như rèn luyện ở phòng Gym, kỹ thuật nền luôn đi trước mức tạ nặng: dữ liệu sạch, điều luật đúng và đạo đức AI luôn đi trước tốc độ.</p>
+          <h2>Tự phản ánh</h2>
+          <p class="cs-goal">Giống như tập Gym, kỹ thuật nền luôn đi trước mức tạ nặng: dữ liệu sạch, điều luật đúng và đạo đức AI luôn đi trước tốc độ.</p>
         </div>
-        <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 — Nguyễn Duy Cường (9 trang)">Xem PDF A4 (9 tr.)</a>
-      </div>
+        <div class="cs-divider"></div>
+        <div>
+          <h2>Định hướng tiếp theo</h2>
+          <ul class="cs-list">
+            <li><strong>Ngắn hạn:</strong> Đính chính <code>2.docx</code>, dùng Zotero và cấp lại 3 link Drive lỗi <code>404</code>.</li>
+            <li><strong>Trung hạn:</strong> Ứng dụng vào bài tập lớn, Moot Court và kỳ thực tập.</li>
+            <li><strong>Dài hạn:</strong> Tư vấn hợp đồng, bảo vệ dữ liệu &amp; tuân thủ AI.</li>
+          </ul>
+        </div>
+        <div class="cs-aside-cta">
+          <a href="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" class="btn btn-primary magnetic" data-pdf="docs/Portfolio-NguyenDuyCuong-25063062-QHL4.pdf" data-title="Portfolio PDF A4 (9 trang)">Mở PDF A4</a>
+          <a href="tai-lieu.html" class="btn btn-outline" data-curtain="Kho tài liệu">Kho tài liệu</a>
+        </div>
+      </aside>
     </section>
 
-    <section class="brief-grid" data-reveal>
-      <div>
-        <h2>Sáu năng lực đã rèn luyện</h2>
-        <ul class="journey-list">
-          <li><b>01</b><div><strong>Quản trị tệp &amp; phiên bản</strong><span>Chuẩn ISO 8601, bật đuôi tệp và sao lưu 3-2-1 cho hồ sơ hợp đồng.</span></div></li>
-          <li><b>02</b><div><strong>Nghiên cứu &amp; thẩm định nguồn</strong><span>Toán tử nâng cao và kiểm chứng chéo tại <code>vbpl.vn</code>, không tin mù nguồn thứ cấp.</span></div></li>
-          <li><b>03</b><div><strong>Prompt Engineering</strong><span>Khung S-C-A-L-E giúp chuẩn hóa phân tích pháp lý và hạn chế suy diễn.</span></div></li>
-          <li><b>04</b><div><strong>Hợp tác trực tuyến</strong><span>Phối hợp nhóm rõ vai trò, Suggesting Mode và phân quyền RBAC.</span></div></li>
-          <li><b>05</b><div><strong>Sáng tạo có kiểm soát</strong><span>Giữ giọng viết cá nhân, tách lớp minh họa AI và ý thức dấu chân carbon.</span></div></li>
-          <li><b>06</b><div><strong>AI có trách nhiệm</strong><span>Minh bạch APA 7, tuân thủ Luật SHTT, Luật 91/2025 &amp; NĐ 356/2025.</span></div></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Định hướng tiếp theo</h2>
-        <ul class="brief-list" style="margin-bottom:24px;">
-          <li><strong>Ngắn hạn:</strong> Đính chính các nguồn sai lệch trong <code>2.docx</code>, chuẩn hóa quản lý trích dẫn bằng Zotero và cập nhật lại 3 liên kết Drive nhóm lỗi <code>404</code>.</li>
-          <li><strong>Trung hạn:</strong> Ứng dụng nghiên cứu số, lập luận cấu trúc và cộng tác an toàn vào bài tập lớn, Moot Court và kỳ thực tập.</li>
-          <li><strong>Dài hạn:</strong> Hướng tới vai trò tư vấn pháp lý doanh nghiệp thời đại số — hợp đồng thương mại, bảo vệ dữ liệu và tuân thủ AI.</li>
-        </ul>
-        <h2>Điểm còn cần bổ sung minh chứng</h2>
-        <ul class="brief-list">
-          <li>Ảnh chụp hội thoại AI thật cho Bài 3 và tệp thiết kế gốc Canva/DALL-E cho Bài 5.</li>
-          <li>Liên kết mới thay cho 3 URL Drive/Docs báo <code>HTTP 404</code> của Nhóm 19.</li>
-        </ul>
-      </div>
-    </section>
-
-    <details class="more-info" open data-reveal>
+    <details class="more-info" open data-gsap="fade">
       <summary>Đối chiếu Rubric trung thực (8 tiêu chí) &amp; Minh bạch sử dụng AI</summary>
       <div class="table-wrap" style="margin-bottom:14px;">
         <table>
           <thead><tr><th>Tiêu chí</th><th>Trọng số</th><th>Đáp ứng thực tế</th><th>Giới hạn khách quan</th></tr></thead>
           <tbody>
-            <tr><td>1. Thiết kế &amp; cấu trúc</td><td>3.0</td><td>Midnight Aurora / Digital Blue, gallery 6 ảnh thật, PDF A4 9 tr.</td><td>Chưa kiểm Lighthouse / thiết bị thật của GV</td></tr>
-            <tr><td>2. Bài 1</td><td>1.0</td><td>10 ảnh thật thư mục <code>1/</code>, mẫu ISO 8601, lỗi <code>.txt.</code></td><td>Hai tệp thực hành gốc rỗng 0 KB</td></tr>
-            <tr><td>3. Bài 2</td><td>1.0</td><td>4 truy vấn mẫu, lọc 12 nguồn gốc, đính chính URL, PDF 7 tr.</td><td><code>2.docx</code> sai NXB/số kỳ/URL &amp; MS Academic</td></tr>
+            <tr><td>1. Thiết kế &amp; cấu trúc</td><td>3.0</td><td>Desktop Creative Experience, GSAP/Lenis, 6 ảnh thật, PDF A4 9 tr.</td><td>Chưa kiểm Lighthouse / thiết bị thật của GV</td></tr>
+            <tr><td>2. Bài 1</td><td>1.0</td><td>10 ảnh thật <code>1/</code>, mẫu ISO 8601, lỗi <code>.txt.</code></td><td>Hai tệp gốc rỗng 0 KB</td></tr>
+            <tr><td>3. Bài 2</td><td>1.0</td><td>4 truy vấn, lọc 12 nguồn, đính chính URL, PDF 7 tr.</td><td><code>2.docx</code> sai NXB/số kỳ/URL &amp; MS Academic</td></tr>
             <tr><td>4. Bài 3</td><td>1.0</td><td>3 tác vụ × 9 Prompt gốc + LTM 2005, PDF 10 tr.</td><td>Chưa có ảnh chụp hội thoại AI thật</td></tr>
-            <tr><td>5. Bài 4</td><td>1.0</td><td>Ảnh Meet 12/11 + Video <code>200 OK</code> + <code>4.docx</code> 7 tr.</td><td>3/4 link Drive/Docs 404; thiếu 9 ảnh Trello/Docs</td></tr>
-            <tr><td>6. Bài 5</td><td>1.0</td><td><em>Tiêu dùng xanh</em>, Infographic tái dựng, 3B, Poster bổ sung</td><td>Khung ảnh Canva AI tr.6 gốc để trống</td></tr>
+            <tr><td>5. Bài 4</td><td>1.0</td><td>Ảnh Meet 12/11 + Video <code>200 OK</code> + <code>4.docx</code> 7 tr.</td><td>3/4 link Drive/Docs 404; thiếu ảnh Trello/Docs</td></tr>
+            <tr><td>6. Bài 5</td><td>1.0</td><td><em>Tiêu dùng xanh</em>, Infographic tái dựng, 3B, Poster</td><td>Khung Canva AI tr.6 gốc để trống</td></tr>
             <tr><td>7. Bài 6</td><td>1.0</td><td>6 nguyên tắc, UEH QĐ 4002, Luật 2025, APA 7, PDF 8 tr.</td><td>Tr.8 <code>6.pdf</code> lỗi ảnh 14×16px</td></tr>
             <tr><td>8. Tổng kết</td><td>1.0</td><td>Phản ánh thực tế 6 năng lực, không tự nhận 10/10</td><td>Đánh giá định tính mang tính chủ quan</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:0.86rem;"><strong>Minh bạch sử dụng AI:</strong> Toàn bộ tài liệu gốc (thư mục <code>1/</code>, <code>2.docx</code>–<code>6.pdf</code>, ảnh Google Meet và Video Nhóm 19) là sản phẩm học tập của sinh viên. Quá trình thiết kế lại giao diện V5, kiểm tra liên kết/pháp lý, tối ưu ảnh WebP, tái dựng 2 infographic HTML/CSS từ nội dung gốc và xuất PDF A4 có sự hỗ trợ của công cụ lập trình AI (coding agent). Không tạo giả bất kỳ minh chứng, số liệu hay kết quả tìm kiếm nào.</p>
+      <p style="font-size:0.86rem;"><strong>Minh bạch AI:</strong> Toàn bộ tài liệu gốc (<code>1/</code>, <code>2.docx</code>–<code>6.pdf</code>, ảnh Meet, Video Nhóm 19) là sản phẩm của sinh viên. Quá trình thiết kế giao diện V6, motion choreography (GSAP/Lenis/Canvas), kiểm tra liên kết/pháp lý, tối ưu WebP, tái dựng 2 infographic và xuất PDF A4 có sự hỗ trợ của công cụ lập trình AI (coding agent). Không tạo giả minh chứng hay số liệu.</p>
     </details>
 
-    <nav class="pager" aria-label="Chuyển trang">
-      <a href="projects/bai-6.html"><small>← Trước đó</small><strong>Bài 6 · Responsible AI</strong></a>
-      <a href="tai-lieu.html" class="next"><small>Tiếp theo →</small><strong>Kho tài liệu &amp; PDF</strong></a>
-    </nav>
+    <a href="tai-lieu.html" class="next-banner" data-curtain="Kho tài liệu">
+      <div><small>Tiếp theo</small><strong>Kho tài liệu, PDF &amp; Liên kết đã xác minh</strong></div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer class="site-footer">
     <div class="container foot-row">
-      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — ĐH Luật, ĐHQGHN</span>
-      <span><a href="index.html">Trang chủ</a> · <a href="tai-lieu.html">Tài liệu &amp; PDF</a></span>
+      <span>© 2026 Nguyễn Duy Cường (25063062 · Lớp QHL4) — Trường Đại học Luật, ĐHQGHN</span>
+      <span><a href="index.html" data-curtain="Trang chủ">Trang chủ</a> · <a href="tai-lieu.html" data-curtain="Kho tài liệu">Tài liệu &amp; PDF</a></span>
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
